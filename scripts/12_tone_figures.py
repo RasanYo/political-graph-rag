@@ -82,8 +82,9 @@ def instrument(pairs: pd.DataFrame, diag: dict, out: Path) -> None:
     ax[0, 0].set_yticks(y, labels)
     ax[0, 0].set_xlim(0, 1)
     ax[0, 0].set_title("Krippendorff's α (ordinal); bars at 0.667 and 0.80")
-    for yi, v in zip(y, vals, strict=True):
-        ax[0, 0].text(v + 0.01, yi, f"{v:.3f}", va="center")
+    ends = [hi for _, hi in errs] + vals[len(errs):]
+    for yi, v, end in zip(y, vals, ends, strict=True):
+        ax[0, 0].text(max(v, end) + 0.01, yi, f"{v:.3f}", va="center")
 
     # Unmasked vs masked scatter.
     rng = np.random.default_rng(SEED)
@@ -96,7 +97,7 @@ def instrument(pairs: pd.DataFrame, diag: dict, out: Path) -> None:
     ax[0, 1].plot([-2, 2], [-2, 2], color="#191919", ls="--", lw=0.8)
     ax[0, 1].set(xlabel="unmasked median", ylabel="masked median",
                  title=f"Median per pair, {len(s):,} pairs (jittered ±0.15)")  # fmt: skip
-    ax[0, 1].legend(frameon=False, markerscale=3)
+    ax[0, 1].legend(frameon=True, markerscale=3, loc="lower right", fontsize=7)
 
     # Delta by camp.
     bc = diag["name_effect"]["by_camp"]
