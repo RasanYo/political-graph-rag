@@ -24,6 +24,8 @@ ligne, on le fait.
       (A-631), toutes personnes et organisations, ton *envers* l'acteur
       seulement. Quelques modèles choisis à la main par étape, chaque sortie
       lue avant de passer à la suivante.
+- [.] Téléverser sur Supabase les entrées du ton par LLM (A-631, DE) —
+      articles, mentions, entités, manifeste
 - [ ] Prototyper le ton ciblé par fenêtre de mention — Cardiff XLM-R sur ±1
       phrase autour de chaque mention, une fenêtre, une langue, un outlet. Deux
       acteurs dans la même phrase reçoivent le même score : limite admise, pas
