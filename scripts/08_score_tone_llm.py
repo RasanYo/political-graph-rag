@@ -399,6 +399,55 @@ def dry_run(pairs: list[Pair], texts: dict[str, str], system: str) -> None:
               f"{p.article_id}, leak_count={n} =====\n{prompt}")  # fmt: skip
 
 
+def revalidate(pairs: list[Pair], texts: dict[str, str], codebook_sha: str) -> None:
+    """Re-apply the current validity rules to every stored response.
+
+    Calls nothing. A row whose verdict changes (error, label, is_na, valid
+    quote count) is updated in place and flagged `raw._v2.revalidated`. Used
+    once, when the quote check learnt to ignore soft hyphens after the pilot.
+    """
+    from mediapos.tone_store import ToneStore
+
+    store = ToneStore()
+    by_pair = {(p.article_id, p.entity): p for p in pairs}
+    cols = "key, article_id, entity, condition, label, is_na, error, raw"
+    seen, changed = 0, []
+    for r in store.rows(cols, codebook_sha):
+        seen += 1
+        raw = r["raw"]
+        if raw.get("api_error") or not raw.get("response"):
+            continue
+        prompt, _ = build_user_prompt(
+            texts[r["article_id"]],
+            by_pair[(r["article_id"], r["entity"])],
+            r["condition"],
+        )
+        content = raw["response"]["choices"][0]["message"].get("content")
+        new = validate(content, article_of_prompt(prompt))
+        if new.error and new.error.startswith("unparsable"):
+            continue
+        label = None if new.error else new.label
+        is_na = None if new.error else new.is_na
+        old = (r["error"], r["label"], r["is_na"], raw["_v2"].get("n_quotes_valid"))
+        if old == (new.error, label, is_na, new.n_quotes_valid):
+            continue
+        v2 = raw["_v2"] | {"n_quotes_valid": new.n_quotes_valid, "revalidated": True}
+        update = {
+            "error": new.error,
+            "label": label,
+            "is_na": is_na,
+            "quotes_valid": new.n_quotes_valid > 0,
+            "raw": raw | {"_v2": v2},
+        }
+        store.sb.table("tone_calls").update(update).eq("key", r["key"]).execute()
+        changed.append(
+            (r["key"][:12], old, (new.error, label, is_na, new.n_quotes_valid))
+        )
+    print(f"Revalidated {seen:,} rows; {len(changed)} changed verdict:")
+    for c in changed:
+        print(f"  {c[0]}: {c[1]} -> {c[2]}")
+
+
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     mode = ap.add_mutually_exclusive_group(required=True)
@@ -407,6 +456,7 @@ def parse_args() -> argparse.Namespace:
     mode.add_argument("--all", action="store_true")
     mode.add_argument("--replicates", type=int, metavar="N")
     mode.add_argument("--pair", nargs=2, metavar=("ARTICLE_ID", "ENTITY"))
+    mode.add_argument("--revalidate", action="store_true")
     ap.add_argument("--concurrency", type=int, default=8, help="per model")
     ap.add_argument(
         "--models",
@@ -446,6 +496,9 @@ def main() -> None:
 
     if args.dry_run:
         dry_run(pairs, texts, system)
+        return
+    if args.revalidate:
+        revalidate(pairs, texts, codebook_sha)
         return
 
     replicate = 0

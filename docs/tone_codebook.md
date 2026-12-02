@@ -1,8 +1,9 @@
 # Tone codebook — how the article depicts an entity to the reader
 
-**Version:** 1.0-draft. **Status:** to be frozen after the pilot (see
-`docs/tone_llm_spec.md`, phase P3). Any change after freezing is a new version
-with a new hash, recorded in every scored row.
+**Version:** 1.0. **Status:** frozen on 2026-12-02 after an automatic pilot
+gate (30 pairs × 6 calls: invalid ≤ 10 %, quoted labels ≥ 90 %, `n/a` ≤ 60 %
+per model), **without a human read of the pilot outputs**. Any change after
+freezing is a new version with a new hash, recorded in every scored row.
 
 **Used by:** the three scoring models, as their system prompt (verbatim, from
 the line `## The question` to the end of this file), and the report's reader,

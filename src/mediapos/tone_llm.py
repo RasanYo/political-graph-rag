@@ -250,8 +250,14 @@ def call_key(
 # ------------------------------------------------------------- validation ----
 
 
+# Invisible format characters (soft hyphen, zero-width): the cleaned text holds
+# soft hyphens in 14 articles and models never copy them. Dropped on both sides,
+# like whitespace; any visible character must still match exactly.
+INVISIBLE = dict.fromkeys(map(ord, "\u00ad\u200b\u200c\u200d\ufeff"))
+
+
 def collapse_ws(text: str) -> str:
-    return " ".join(text.split())
+    return " ".join(text.translate(INVISIBLE).split())
 
 
 def quote_found(quote: str, text: str) -> bool:

@@ -191,6 +191,13 @@ def test_quote_found_after_collapsing_whitespace():
     assert not quote_found("   ", text)
 
 
+def test_quote_found_ignores_soft_hyphens_only():
+    text = "mit EU-\u00adParlamentariern, etwa"
+    assert quote_found("mit EU-Parlamentariern, etwa", text)
+    assert not quote_found("mit EU-Parlamentariern. etwa", text)
+    assert not quote_found('"mit EU-Parlamentariern"', text)  # verbatim: no wrapping
+
+
 def resp(label, quotes, cues):
     return json.dumps({"label": label, "quotes": quotes, "cues": cues})
 
