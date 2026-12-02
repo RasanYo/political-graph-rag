@@ -1,15 +1,17 @@
 """Apply supabase/migrations/*.sql in order, then smoke-test the tone tables.
 
-    .venv/bin/python scripts/07_apply_migrations.py [--print-sql]
+    .venv/bin/python scripts/07_apply_migrations.py [--print-sql] [--pooler HOST]
 
 The migrations go over SUPABASE_CONNECTION_STRING (direct Postgres, local
 machine only). The smoke test then goes through the `supabase` client with the
 secret key alone -- the path the remote tone run uses: insert a `_smoke` row
 into tone_runs, read it back, delete it.
 
-Every migration is idempotent, so the script reapplies all of them. If the
-connection fails, it stops with the error; `--print-sql` prints the SQL to
-paste into the Supabase SQL editor instead.
+Every migration is idempotent, so the script reapplies all of them.
+`--pooler aws-1-eu-west-1.pooler.supabase.com` goes through the IPv4 session
+pooler, for machines without IPv6 (WSL). If the connection fails, it stops
+with the error; `--print-sql` prints the SQL to paste into the Supabase SQL
+editor instead.
 """
 
 from __future__ import annotations
@@ -54,8 +56,23 @@ def conninfo() -> dict[str, str]:
     }
 
 
+def pooled(info: dict[str, str]) -> dict[str, str]:
+    """Route through the Supabase session pooler when `--pooler HOST` is given.
+
+    The direct host (db.<ref>.supabase.co) is IPv6-only, and WSL has no IPv6.
+    The session pooler speaks IPv4 on the same port and wants the user as
+    `postgres.<ref>`; the password is unchanged.
+    """
+    args = sys.argv[1:]
+    if "--pooler" not in args:
+        return info
+    host = args[args.index("--pooler") + 1]
+    ref = info["host"].split(".")[1]
+    return info | {"host": host, "user": f"{info['user']}.{ref}", "port": "5432"}
+
+
 def apply() -> None:
-    with psycopg.connect(**conninfo(), connect_timeout=15) as conn:
+    with psycopg.connect(**pooled(conninfo()), connect_timeout=15) as conn:
         for path in MIGRATIONS:
             with conn.transaction():
                 conn.execute(path.read_text())
@@ -63,7 +80,9 @@ def apply() -> None:
 
 
 def reload_schema() -> None:
-    with psycopg.connect(**conninfo(), connect_timeout=15, autocommit=True) as conn:
+    with psycopg.connect(
+        **pooled(conninfo()), connect_timeout=15, autocommit=True
+    ) as conn:
         conn.execute("notify pgrst, 'reload schema'")
 
 
@@ -80,6 +99,8 @@ def smoke() -> None:
             "model": SMOKE_ID,
             "condition": "masked",
             "codebook_sha": SMOKE_ID,
+            "prompt_sha": SMOKE_ID,  # NOT NULL once tone_calls_v2 is backfilled
+            "replicate": 0,
             "label": 0,
             "raw": {"smoke": True},
         }
