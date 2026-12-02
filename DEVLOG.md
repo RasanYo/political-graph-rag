@@ -71,7 +71,11 @@ Résultat négatif, contre les barres écrites d'avance :
 - santé : invalides 0,10 % / 2,31 % / 0,18 %, aucun modèle exclu. Fuite après
   masquage dans 1,75 % des lignes ; sans elles, β ne change presque pas.
 **Le ton ne pondère pas le graphe.** Les visualisations existent, marquées
-exploratoires.
+exploratoires, dont un onglet par média qui place chaque entité sur un axe de
+−2 à +2, colorée par camp. Migration v2 appliquée ensuite en local : la vue SQL
+`tone_pairs` retombe exactement sur l'agrégation Python (3 077 / 2 915 / 2 841
+paires, delta moyen 0,0794), et les diagnostics recalculés en local sont
+identiques au chiffre près.
 
 **Décisions à retenir**
 - Pas d'annotateurs humains, et le codebook a été gelé **sans lecture humaine du
@@ -84,9 +88,12 @@ exploratoires.
   vérification des citations, comme les espaces ; `--revalidate` a réappliqué la
   règle aux lignes du pilote (4 changées). Les guillemets que Mistral ajoute
   autour d'une citation ne sont pas retirés : verbatim veut dire verbatim.
-- La migration v2 n'a pas pu être appliquée (pas de connexion Postgres dans la
-  session) : les champs v2 vivent dans `raw._v2`, et `tone_pairs` est recalculé
-  en Python par les mêmes règles.
+- La migration v2 n'a pas pu être appliquée dans la session distante (pas de
+  connexion Postgres) : les champs v2 ont d'abord vécu dans `raw._v2`, puis
+  `13_backfill_v2_columns.py` les a copiés. Depuis WSL, l'hôte direct de
+  Supabase est IPv6 seul : passer par `--pooler aws-1-eu-west-1.pooler.supabase.com`.
+  Et Supabase coupe une connexion HTTP/2 après ~10 000 requêtes : tout appel
+  en boucle doit être réessayé.
 - La régression du nom n'utilise que les paires avec une médiane dans les deux
   conditions, sinon une paire qui devient `n/a` déplace la pente par composition.
 - Code 3 de Swissvotes = « pas de parole », pas « liberté de vote » (c'est 5) :
