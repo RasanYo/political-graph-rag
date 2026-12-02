@@ -24,13 +24,16 @@ ligne, on le fait.
       (A-631), toutes personnes et organisations, ton *envers* l'acteur
       seulement. Quelques modèles choisis à la main par étape, chaque sortie
       lue avant de passer à la suivante.
-- [.] Mesurer par trois LLM comment chaque média dépeint chaque acteur — A-631
-      DE, avec et sans masquage du nom ; spec dans `docs/tone_llm_spec.md`
 
 ## Fait
 
 *On coupe à 3 mois. Plus ancien, ça vit dans le `DEVLOG.md`.*
 
+- [x] 2026-12-02 — Mesurer par trois LLM comment chaque média dépeint chaque
+      acteur — A-631 DE, avec et sans masquage du nom ; spec dans
+      `docs/tone_llm_spec.md`. 18 462 appels + 300 réplicats, 8,16 $. Résultat
+      négatif : α = 0,550 < 0,667 et effet du nom β = −0,079, IC hors de 0. Le ton
+      ne pondère pas le graphe.
 - [x] 2026-12-02 — Téléverser sur Supabase les entrées du ton par LLM (A-631,
       DE) — 343 articles, 9 139 mentions, 621 entités et leur manifeste dans un
       bucket privé, chaque span vérifié contre son texte, hashes identiques
