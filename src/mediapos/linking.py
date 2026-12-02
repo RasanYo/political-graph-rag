@@ -24,6 +24,8 @@ from .relevance import MODEL
 
 WIKIDATA_CACHE = DATA_INTERIM / "wikidata_cache.jsonl"
 LINK_CACHE = DATA_INTERIM / "a631_link_haiku.jsonl"
+MENTIONS_FILE = DATA_INTERIM / "a631_mentions.parquet"
+ENTITIES_FILE = DATA_INTERIM / "a631_entities.parquet"
 API = "https://www.wikidata.org/w/api.php"
 USER_AGENT = "mediapos-semester-project/0.1 (ETH Zurich research; python-requests)"
 SWITZERLAND = "Q39"

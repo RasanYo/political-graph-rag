@@ -18,6 +18,8 @@ dependencies = [
     "de-core-news-lg",
     "sentencepiece>=0.2.2",
     "protobuf>=7.36.2",
+    "supabase>=2.34.1",
+    "psycopg[binary]>=3.3.9",
 ]
 
 [project.optional-dependencies]

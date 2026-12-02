@@ -39,6 +39,11 @@ ligne, on le fait.
 
 *On coupe à 3 mois. Plus ancien, ça vit dans le `DEVLOG.md`.*
 
+- [x] 2026-12-02 — Téléverser sur Supabase les entrées du ton par LLM (A-631,
+      DE) — 343 articles, 9 139 mentions, 621 entités et leur manifeste dans un
+      bucket privé, chaque span vérifié contre son texte, hashes identiques
+      après l'aller-retour. Tables `tone_runs`/`tone_calls` créées, RLS sans
+      policy : seule la clé secrète y entre.
 - [x] 2026-11-04 — Alléger le notebook 02 — le calcul passe dans `mediapos`, le
       notebook garde les étapes et les tableaux, et chaque module a ses tests.
 - [x] 2026-09-14 — Le répertoire d'événements d'amorçage
