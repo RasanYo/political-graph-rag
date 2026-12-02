@@ -30,6 +30,7 @@ from mediapos.tone_viz import (
     PUBLISHER,
     PUBLISHER_ORDER,
     colour_limit,
+    outlet_entities,
     v1_cells,
     v2_points,
 )
@@ -77,6 +78,11 @@ def build() -> dict:
             cells = v1_cells(pairs, f"{prefix}_{s}")
             v1[f"{cond}/{s}"] = cells.to_dict("records")
     limit = colour_limit(pd.DataFrame(v1["unmasked/median"]))
+    ents = entities.reset_index()
+    per_outlet = {
+        cond: outlet_entities(pairs, ents, f"{p}_median").to_dict("records")
+        for p, cond in (("u", "unmasked"), ("m", "masked"))
+    }
     v2 = {
         cond: v2_points(pairs, mentions, camps, f"{p}_median").to_dict("records")
         for p, cond in (("u", "unmasked"), ("m", "masked"))
@@ -136,6 +142,7 @@ def build() -> dict:
         "outlets": outlets,
         "v1": v1,
         "v2": v2,
+        "per_outlet": per_outlet,
         "scatter": pairs[["u_median", "m_median", "camp"]].dropna(
             subset=["u_median", "m_median"]).to_dict("records"),
         "pairs": explorer,
@@ -147,6 +154,11 @@ class Handler(SimpleHTTPRequestHandler):
         if path.split("?", 1)[0] == "/data.json":
             return str(DATA_FILE)
         return super().translate_path(path)
+
+    def end_headers(self) -> None:
+        # Local exploration page: always serve the current file, never a cache.
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
 
     def log_message(self, fmt: str, *args) -> None:
         pass

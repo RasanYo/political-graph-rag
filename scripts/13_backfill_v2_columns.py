@@ -18,7 +18,7 @@ import sys
 
 from postgrest.exceptions import APIError
 
-from mediapos.tone_store import ToneStore
+from mediapos.tone_store import ToneStore, _retry
 
 FIELDS = (
     "cues",
@@ -69,7 +69,13 @@ def flush(store: ToneStore, pending: list[dict]) -> int:
     n = 0
     for row in pending:
         key = row.pop("key")
-        store.sb.table("tone_calls").update(row).eq("key", key).execute()
+        # Retried: Supabase closes an HTTP/2 connection after ~10,000 requests,
+        # and the next call has to reconnect.
+        _retry(
+            lambda row=row, key=key: (
+                store.sb.table("tone_calls").update(row).eq("key", key).execute()
+            )
+        )
         n += 1
     pending.clear()
     return n

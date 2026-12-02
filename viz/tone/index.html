@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A-631 tone map</title>
+<link rel="icon" href="data:,">
 <!-- Local exploration page for the LLM tone run (docs/tone_llm_spec.md § 6).
      No data in this file: it reads /data.json, served by
      scripts/11_serve_tone_viz.py. No network, no CDN, no build step. -->
@@ -64,6 +65,13 @@ details { margin: 2px 0; }
 blockquote { margin: 2px 0 2px 12px; padding-left: 8px; border-left: 2px solid var(--border); color: var(--text-2); }
 .pill { display: inline-block; min-width: 26px; text-align: center; border-radius: 4px; padding: 0 4px; }
 .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); align-items: center; }
+nav.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 12px 0 4px; }
+nav.tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none;
+  padding: 8px 14px; color: var(--text-2); font-weight: 600; }
+nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
+:root { --c-yes: #257de0; --c-no: #ec4647; --c-neutral: #8a8a8a; }
+:root[data-theme="dark"] { --c-yes: #338ced; --c-no: #eb6263; --c-neutral: #9c9c9c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-yes: #338ced; --c-no: #eb6263; --c-neutral: #9c9c9c; } }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 </style>
 </head>
@@ -72,7 +80,12 @@ blockquote { margin: 2px 0 2px 12px; padding-left: 8px; border-left: 2px solid v
   <h1>How Swiss outlets depict the A-631 camps</h1>
   <div class="muted" id="meta">Loading /data.json…</div>
   <div id="banner"></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
+    <button role="tab" aria-selected="false" data-tab="outlet">Per outlet</button>
+  </nav>
 
+  <section id="tab-overview">
   <h2>Instrument panel</h2>
   <div class="row">
     <div class="card"><h3>Agreement (Krippendorff's α, ordinal)</h3><div id="alpha"></div></div>
@@ -111,6 +124,21 @@ blockquote { margin: 2px 0 2px 12px; padding-left: 8px; border-left: 2px solid v
   </div>
   <div class="scroll"><table id="pairs"><thead></thead><tbody></tbody></table></div>
   <div class="controls"><button id="more">Show 50 more</button></div>
+  </section>
+
+  <section id="tab-outlet" hidden>
+  <h2>Per outlet · how one outlet depicts each entity</h2>
+  <p class="muted">One point per entity the outlet names: its depiction score in that outlet, i.e. the mean over the
+    outlet's articles of the pair's median label (−2 clearly negative … +2 clearly positive). Colour is the entity's
+    camp on A-631. Point size: number of articles. Ticks under the axis: each camp's mean in this outlet.</p>
+  <div class="controls">
+    <label>Outlet <select id="poOutlet"></select></label>
+    <label>Condition <select id="poCond"><option>unmasked</option><option>masked</option></select></label>
+    <label><input type="checkbox" id="poNone" checked> entities without a camp</label>
+    <span class="muted" id="poCount"></span>
+  </div>
+  <div class="card"><div id="po"></div><div class="legend" id="poLegend"></div></div>
+  </section>
 </main>
 <div class="tip" id="tip"></div>
 <script>
@@ -317,6 +345,66 @@ function renderPairs() {
   $("more").style.display = rows.length > shown ? "" : "none";
 }
 
+// ------------------------------------------------------------ per outlet ---
+const PO_CAMPS = { yes: "--c-yes", no: "--c-no", neutral: "--c-neutral" };
+function renderPerOutlet() {
+  const code = $("poOutlet").value, cond = $("poCond").value, withNone = $("poNone").checked;
+  const rows = (D.per_outlet[cond] || []).filter((r) => r.outlet === code && (withNone || r.camp in PO_CAMPS));
+  $("poCount").textContent = `${rows.length} entities`;
+  const w = 1000, pad = 40, axisY = 0, r = (n) => 3 + 2.2 * Math.sqrt(n);
+  const x = (v) => pad + (v + 2) / 4 * (w - 2 * pad);
+  // Beeswarm: place each point at the smallest |dy| that does not overlap one already placed.
+  const placed = [], sorted = [...rows].sort((a, b) => b.n_articles - a.n_articles);
+  for (const d of sorted) {
+    const cx = x(d.score), rad = r(d.n_articles);
+    for (let k = 0; k < 400; k++) {
+      const dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 2;
+      if (placed.every((p) => Math.hypot(p.cx - cx, p.dy - dy) >= p.rad + rad + 1)) { placed.push({ d, cx, dy, rad }); break; }
+    }
+  }
+  const half = Math.max(40, ...placed.map((p) => Math.abs(p.dy) + p.rad)) + 8, h = 2 * half + 60;
+  const s = svg(w, h), mid = half + 10;
+  for (let t = -2; t <= 2; t++) {
+    el("line", { x1: x(t), x2: x(t), y1: 10, y2: mid + half, class: "axis", "stroke-dasharray": t ? "2 4" : "" }, s);
+    el("text", { x: x(t), y: mid + half + 16, "text-anchor": "middle", class: "sub" }, s, (t > 0 ? "+" : "") + t);
+  }
+  el("text", { x: x(-2), y: mid + half + 34, class: "sub" }, s, "← depicted negatively");
+  el("text", { x: x(2), y: mid + half + 34, "text-anchor": "end", class: "sub" }, s, "depicted positively →");
+  // Camp means.
+  for (const [camp, v] of Object.entries(PO_CAMPS)) {
+    const g = rows.filter((r) => r.camp === camp); if (!g.length) continue;
+    const m = g.reduce((a, b) => a + b.score, 0) / g.length;
+    el("line", { x1: x(m), x2: x(m), y1: mid + half - 6, y2: mid + half + 4, stroke: css(v), "stroke-width": 3 }, s);
+  }
+  const label = el("text", { class: "sub", style: "font-weight:600;pointer-events:none", "text-anchor": "middle" }, null);
+  for (const p of placed) {
+    const camp = p.d.camp in PO_CAMPS ? p.d.camp : null, col = camp ? css(PO_CAMPS[camp]) : css("--c-neutral");
+    const c = el("circle", { cx: p.cx, cy: mid + p.dy, r: p.rad, fill: camp ? col : "none", stroke: camp ? css("--surface") : col,
+      "stroke-width": camp ? 1 : 1.5, "fill-opacity": 0.85, "pointer-events": "all", style: "cursor:pointer" }, s);
+    c.addEventListener("mousemove", (e) => {
+      c.setAttribute("stroke", css("--text")); c.setAttribute("stroke-width", 2);
+      label.textContent = p.d.label; label.setAttribute("x", p.cx); label.setAttribute("y", mid + p.dy - p.rad - 5); label.style.fill = css("--text");
+      s.appendChild(label);
+      showTip(e, `<b>${esc(p.d.label)}</b>${p.d.kind ? `<br>${p.d.kind}` : ""}<br>camp: ${p.d.camp}<br>score ${sgn(p.d.score)} over ${p.d.n_articles} article${p.d.n_articles > 1 ? "s" : ""}`);
+    });
+    c.addEventListener("mouseleave", () => { hideTip(); label.remove();
+      c.setAttribute("stroke", camp ? css("--surface") : col); c.setAttribute("stroke-width", camp ? 1 : 1.5); });
+  }
+  $("po").replaceChildren(s);
+  const n = (c) => rows.filter((r) => r.camp === c).length;
+  $("poLegend").innerHTML = [["yes", "yes"], ["no", "no"], ["neutral", "neutral"]].map(([c, t]) =>
+    `<span><span class="sw" style="background:var(--c-${c});border-radius:50%"></span>${t} camp (${n(c)})</span>`).join("")
+    + (withNone ? `<span><span class="sw" style="border:1.5px solid var(--c-neutral);background:none;border-radius:50%"></span>without a camp (${rows.filter((r) => !(r.camp in PO_CAMPS)).length})</span>` : "")
+    + `<span>ticks: camp means</span>`;
+}
+
+function showTab(name) {
+  document.querySelectorAll("nav.tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name));
+  $("tab-overview").hidden = name !== "overview"; $("tab-outlet").hidden = name !== "outlet";
+  if (name === "outlet") renderPerOutlet();
+  try { localStorage.setItem("toneTab", name); } catch (e) { /* storage unavailable */ }
+}
+
 // ---------------------------------------------------------------- boot -----
 fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
   D = d; LIMIT = d.meta.colour_limit || 1;
@@ -329,11 +417,17 @@ fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.
   $("fout").innerHTML += d.outlets.map((o) => `<option value="${o.code}">${esc(o.name)}</option>`).join("");
   $("fcamp").innerHTML += [...new Set(d.pairs.map((p) => p.camp))].sort().map((c) => `<option>${c}</option>`).join("");
   renderInstrument(); renderV1(); renderV2(); renderPairs();
+  const byCount = {}; (d.per_outlet.unmasked || []).forEach((r) => byCount[r.outlet] = (byCount[r.outlet] || 0) + 1);
+  $("poOutlet").innerHTML = d.outlets.map((o) => `<option value="${o.code}">${esc(o.name)} (${byCount[o.code] || 0})</option>`).join("");
+  ["poOutlet", "poCond", "poNone"].forEach((id) => $(id).onchange = renderPerOutlet);
+  document.querySelectorAll("nav.tabs button").forEach((b) => b.onclick = () => showTab(b.dataset.tab));
+  let saved = null; try { saved = localStorage.getItem("toneTab"); } catch (e) { /* storage unavailable */ }
+  showTab(saved === "outlet" ? "outlet" : "overview");
   $("v1cond").onchange = () => { renderV1(); renderV2(); }; $("v1score").onchange = renderV1;
   ["fout", "fcamp"].forEach((id) => $(id).onchange = () => { shown = 50; renderPairs(); });
   $("fent").oninput = () => { shown = 50; renderPairs(); };
   $("more").onclick = () => { shown += 50; renderPairs(); };
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { renderInstrument(); renderV1(); renderV2(); renderPairs(); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { renderInstrument(); renderV1(); renderV2(); renderPairs(); renderPerOutlet(); });
 }).catch((e) => { $("meta").textContent = "Could not load /data.json (" + e.message + "). Run scripts/11_serve_tone_viz.py."; });
 </script>
 </body>

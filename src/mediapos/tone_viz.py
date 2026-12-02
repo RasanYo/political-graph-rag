@@ -108,3 +108,24 @@ def colour_limit(cells: pd.DataFrame) -> float:
     to 0.1. Computed once from the unmasked median map and reused everywhere."""
     v = cells.loc[cells["shown"], "value"].abs()
     return float(np.ceil(v.max() * 10) / 10) if len(v) else 1.0
+
+
+def outlet_entities(
+    pairs: pd.DataFrame, entities: pd.DataFrame, column: str
+) -> pd.DataFrame:
+    """Per outlet view: one row per (outlet, entity) with a defined score.
+
+    score = mean over the outlet's articles of the pair score in `column`
+    (one article counts once). Camp, label and kind come along for display.
+    """
+    d = pairs.dropna(subset=[column])
+    out = (
+        d.groupby(["medium_code", "entity"])
+        .agg(score=(column, "mean"), n_articles=("article_id", "nunique"),
+             camp=("camp", "first"))
+        .reset_index()
+    )  # fmt: skip
+    ent = entities.set_index("entity")
+    out["label"] = out["entity"].map(ent["label"]).fillna(out["entity"])
+    out["kind"] = out["entity"].map(ent["kind"]).replace({"mixed": "person"})
+    return out.rename(columns={"medium_code": "outlet"})
