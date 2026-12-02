@@ -24,8 +24,6 @@ ligne, on le fait.
       (A-631), toutes personnes et organisations, ton *envers* l'acteur
       seulement. Quelques modèles choisis à la main par étape, chaque sortie
       lue avant de passer à la suivante.
-- [.] Téléverser sur Supabase les entrées du ton par LLM (A-631, DE) —
-      articles, mentions, entités, manifeste
 - [ ] Prototyper le ton ciblé par fenêtre de mention — Cardiff XLM-R sur ±1
       phrase autour de chaque mention, une fenêtre, une langue, un outlet. Deux
       acteurs dans la même phrase reçoivent le même score : limite admise, pas
@@ -41,6 +39,11 @@ ligne, on le fait.
 
 *On coupe à 3 mois. Plus ancien, ça vit dans le `DEVLOG.md`.*
 
+- [x] 2026-12-02 — Téléverser sur Supabase les entrées du ton par LLM (A-631,
+      DE) — 343 articles, 9 139 mentions, 621 entités et leur manifeste dans un
+      bucket privé, chaque span vérifié contre son texte, hashes identiques
+      après l'aller-retour. Tables `tone_runs`/`tone_calls` créées, RLS sans
+      policy : seule la clé secrète y entre.
 - [x] 2026-11-04 — Alléger le notebook 02 — le calcul passe dans `mediapos`, le
       notebook garde les étapes et les tableaux, et chaque module a ses tests.
 - [x] 2026-09-14 — Le répertoire d'événements d'amorçage
