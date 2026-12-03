@@ -38,6 +38,77 @@ Omettre si aucun.]
 
 ---
 
+## 2026-12-02 — Le ton par trois LLM sur A-631 : mesuré de bout en bout, et il ne passe pas ses barres
+
+**Ce qu'on voulait**
+Savoir comment chaque média dépeint chaque acteur, à partir de l'article entier et
+pas d'une fenêtre de ±1 phrase (la fenêtre lisait l'opinion d'un acteur comme son
+image). Trois modèles de trois labos, avec et sans masquage du nom, sur A-631 DE,
+selon `docs/tone_llm_spec.md`, et des barres fixées avant de voir un seul chiffre.
+
+**Comment on a procédé**
+Entrées tirées du bucket Supabase et revérifiées (hashes, 343 / 9 139 / 621
+lignes, tous les spans). Le scoreur écrit chaque appel dans `tone_calls`, valide
+ou non, et reprend là où il s'est arrêté. Pilote de 30 paires stratifiées × 6
+appels, jugé par une porte automatique (invalides ≤ 10 %, citations valides ≥ 90 %,
+`n/a` ≤ 60 %) : les trois modèles passent. Codebook gelé en 1.0. Puis 18 462 appels,
+300 réplicats, les diagnostics du § 5, les camps (Swissvotes, P102, 6 lignes à la
+main), la page locale et les figures. Session distante, sans l'utilisateur.
+
+**Le résultat**
+18 462 lignes en réplicat 0 (3 077 par modèle et condition), 300 en réplicat 1,
+aucune erreur d'API, aucun jeton de raisonnement facturé, 8,16 $ au total.
+Résultat négatif, contre les barres écrites d'avance :
+- accord entre modèles, α ordinal non masqué = **0,550** [0,526 ; 0,573] : **échoue**
+  (barre 0,667). Masqué 0,561. Par paire : 0,606 / 0,539 / 0,534.
+- effet du nom, β(masqué) = **−0,079** [−0,106 ; −0,053] : |β| < 0,10 tient, mais
+  l'IC exclut 0 : **échoue**. Le nom bouge la médiane dans 37,4 % des paires.
+- par camp, l'effet a un signe : nommer un acteur du oui le rend plus négatif
+  (−0,08), un acteur du non plus positif (+0,18). Les modèles apportent un a priori
+  sur les noms, malgré la règle 9 du codebook.
+- stabilité : α test-retest 0,92 / 0,82 / 0,80, aucun modèle signalé. Les modèles
+  sont stables chacun de leur côté ; c'est entre eux qu'ils divergent.
+- santé : invalides 0,10 % / 2,31 % / 0,18 %, aucun modèle exclu. Fuite après
+  masquage dans 1,75 % des lignes ; sans elles, β ne change presque pas.
+**Le ton ne pondère pas le graphe.** Les visualisations existent, marquées
+exploratoires, dont un onglet par média qui place chaque entité sur un axe de
+−2 à +2, colorée par camp. Migration v2 appliquée ensuite en local : la vue SQL
+`tone_pairs` retombe exactement sur l'agrégation Python (3 077 / 2 915 / 2 841
+paires, delta moyen 0,0794), et les diagnostics recalculés en local sont
+identiques au chiffre près.
+
+**Décisions à retenir**
+- Pas d'annotateurs humains, et le codebook a été gelé **sans lecture humaine du
+  pilote** : la porte ne mesure que la mécanique. Trois modèles d'accord peuvent
+  partager un biais ; ici ils ne sont même pas d'accord.
+- La ligne de version est hors du texte haché : geler n'a pas changé
+  `codebook_sha`, donc les 186 lignes du pilote et du test sont reprises dans le
+  run complet. Mêmes octets envoyés, donc légitime.
+- Les traits d'union conditionnels (U+00AD, 14 articles) sont ignorés dans la
+  vérification des citations, comme les espaces ; `--revalidate` a réappliqué la
+  règle aux lignes du pilote (4 changées). Les guillemets que Mistral ajoute
+  autour d'une citation ne sont pas retirés : verbatim veut dire verbatim.
+- La migration v2 n'a pas pu être appliquée dans la session distante (pas de
+  connexion Postgres) : les champs v2 ont d'abord vécu dans `raw._v2`, puis
+  `13_backfill_v2_columns.py` les a copiés. Depuis WSL, l'hôte direct de
+  Supabase est IPv6 seul : passer par `--pooler aws-1-eu-west-1.pooler.supabase.com`.
+  Et Supabase coupe une connexion HTTP/2 après ~10 000 requêtes : tout appel
+  en boucle doit être réessayé.
+- La régression du nom n'utilise que les paires avec une médiane dans les deux
+  conditions, sinon une paire qui devient `n/a` déplace la pente par composition.
+- Code 3 de Swissvotes = « pas de parole », pas « liberté de vote » (c'est 5) :
+  les deux vont en `neutral`. 480 entités sur 621 restent sans camp.
+
+**Différé, volontairement**
+Les 23 réponses de Mistral tronquées à 400 jetons restent invalides (le
+paramètre est fixé par la spec). L'Aargauischer Gewerbeverband lié au
+Gewerbeverband national est une erreur de liage en amont, pas corrigée ici.
+Le pilote reste à lire à la main, localement.
+
+**Commits :** `c814e0a`, `0aad858`, `56adfcd`, `b8ec498`, `f0110ae`, `92a4fd1`, `21c88bb`, `1217009`, `422518d`, `b5e537b`
+
+---
+
 ## 2026-11-04 — Des articles d'une votation aux comptes par entité Wikidata
 
 **Ce qu'on voulait**

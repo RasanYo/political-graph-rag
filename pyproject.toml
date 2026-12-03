@@ -20,6 +20,8 @@ dependencies = [
     "protobuf>=7.36.2",
     "supabase>=2.34.1",
     "psycopg[binary]>=3.3.9",
+    "openai>=3.62.2",
+    "krippendorff>=0.9.0",
 ]
 
 [project.optional-dependencies]
@@ -53,6 +55,9 @@ select = ["E", "F", "I", "UP", "B"]
 "src/mediapos/relevance.py" = ["E501"]
 "src/mediapos/ner.py" = ["E501"]
 "src/mediapos/linking.py" = ["E501"]
+# Report printers and plotters: long f-strings and plot calls read better unsplit.
+"scripts/10_tone_diagnostics.py" = ["E501"]
+"scripts/12_tone_figures.py" = ["E501"]
 
 # No GPU on the dev machine: take torch from the CPU-only index, so a dependency
 # that pulls torch (gliner) does not swap in the multi-GB CUDA build.
