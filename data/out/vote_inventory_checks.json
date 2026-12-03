@@ -1,0 +1,1491 @@
+{
+  "generated_at": "2026-12-03T17:07:51+00:00",
+  "git_commit": "8872b71717239cb9e5b74c507f5d285459f7e29a",
+  "votes_until": "2026-11-30",
+  "failed": [],
+  "checks": {
+    "ckan_days_equal_b_days": {
+      "passed": true,
+      "detail": {
+        "days": 85,
+        "only_ckan": [],
+        "only_b": []
+      }
+    },
+    "size_b": {
+      "passed": true,
+      "detail": {
+        "proposals": 243,
+        "days": 85,
+        "first": "2000-03-12",
+        "last": "2026-11-29",
+        "tie_breaks": [
+          "465.3",
+          "489.3",
+          "552.3",
+          "682.3"
+        ]
+      }
+    },
+    "size_a": {
+      "passed": true,
+      "detail": {
+        "proposals": 243,
+        "days": 85,
+        "first": "2000-03-12",
+        "last": "2026-11-29",
+        "tie_breaks": [
+          "465.3",
+          "489.3",
+          "552.3",
+          "682.3"
+        ]
+      }
+    },
+    "tie_breaks_are_a_type_6": {
+      "passed": true,
+      "detail": [
+        "465.3",
+        "489.3",
+        "552.3",
+        "682.3"
+      ]
+    },
+    "announced_votes_dropped": {
+      "passed": true,
+      "detail": "5 rows after 2026-11-30 dropped: ['28.02.2027']"
+    },
+    "a_b_same_vote_numbers": {
+      "passed": true,
+      "detail": {
+        "only_a": [],
+        "only_b": [],
+        "bad_bfs_id": []
+      }
+    },
+    "national_counts_a_equal_b": {
+      "passed": true,
+      "detail": {
+        "differences_where_b_has_counts": {
+          "530": [
+            [
+              601070,
+              1282107
+            ],
+            [
+              601071,
+              1282108
+            ]
+          ],
+          "531": [
+            [
+              938742,
+              918990
+            ],
+            [
+              938744,
+              918990
+            ]
+          ],
+          "532": [
+            [
+              804728,
+              1415244
+            ],
+            [
+              804730,
+              1415249
+            ]
+          ],
+          "533": [
+            [
+              538926,
+              1634191
+            ],
+            [
+              538928,
+              1634196
+            ]
+          ],
+          "534": [
+            [
+              661310,
+              1505697
+            ],
+            [
+              661312,
+              1505702
+            ]
+          ],
+          "541": [
+            [
+              1283893,
+              631560
+            ],
+            [
+              1283894,
+              631560
+            ]
+          ],
+          "542": [
+            [
+              953173,
+              947492
+            ],
+            [
+              953173,
+              947493
+            ]
+          ],
+          "562": [
+            [
+              466862,
+              1482667
+            ],
+            [
+              466993,
+              1482536
+            ]
+          ],
+          "665": [
+            [
+              1884096,
+              1350525
+            ],
+            [
+              1884096,
+              1350325
+            ]
+          ]
+        },
+        "unexpected": [],
+        "b_blank_listed_not_asserted": [
+          "667",
+          "668",
+          "669",
+          "670",
+          "671",
+          "672",
+          "673",
+          "674",
+          "675",
+          "676",
+          "677",
+          "678",
+          "679",
+          "680",
+          "681"
+        ],
+        "provisional_votes": 14,
+        "provisional_differences_listed_not_asserted": [
+          {
+            "vote_id": "682.1",
+            "a": [
+              1381191,
+              1646845
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          {
+            "vote_id": "682.2",
+            "a": [
+              2169303,
+              785762
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          {
+            "vote_id": "682.3",
+            "a": [
+              1098341,
+              1841208
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          {
+            "vote_id": "683",
+            "a": [
+              1188459,
+              1934819
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          {
+            "vote_id": "684",
+            "a": [
+              897355,
+              2165868
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          {
+            "vote_id": "685",
+            "a": [
+              1662477,
+              1401322
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          {
+            "vote_id": "686",
+            "a": [
+              1492857,
+              1809246
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          {
+            "vote_id": "687",
+            "a": [
+              1690622,
+              1532160
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          {
+            "vote_id": "688",
+            "a": [
+              789082,
+              1854861
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          {
+            "vote_id": "689",
+            "a": [
+              722943,
+              1908512
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          {
+            "vote_id": "690",
+            "a": [
+              1212497,
+              1494115
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          {
+            "vote_id": "691",
+            "a": [
+              1618563,
+              1089735
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          {
+            "vote_id": "692",
+            "a": [
+              1094546,
+              1567420
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          {
+            "vote_id": "693",
+            "a": [
+              1439924,
+              1212013
+            ],
+            "b": [
+              null,
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "spot_check_631": {
+      "passed": true,
+      "detail": {
+        "yes_votes": 1233995,
+        "no_votes": 1988349,
+        "turnout": 59.49,
+        "cantons_yes": 3.5,
+        "cantons_no": 19.5,
+        "accepted": false
+      }
+    },
+    "cantons_26_and_sum_to_national": {
+      "passed": true,
+      "detail": {
+        "votes": 243,
+        "not_26": {},
+        "missing": [],
+        "sum_mismatch": []
+      }
+    },
+    "recommendation_codes_known": {
+      "passed": true,
+      "detail": {
+        "cells": 11178,
+        "code_counts": {
+          ".": 3990,
+          "2": 2151,
+          "1": 2124,
+          "9999": 1609,
+          "": 1035,
+          "5": 157,
+          "3": 62,
+          "8": 34,
+          "9": 13,
+          "4": 3
+        },
+        "not_a_known_code": {
+          "": 1035
+        },
+        "by_actor": {
+          "p-acs": 53,
+          "p-bpuk": 55,
+          "p-eco": 12,
+          "p-edk": 55,
+          "p-endk": 54,
+          "p-fdk": 55,
+          "p-gdk": 51,
+          "p-gem": 35,
+          "p-kdk": 35,
+          "p-kkjpd": 55,
+          "p-kvp": 27,
+          "p-ldk": 55,
+          "p-lega": 24,
+          "p-mcg": 19,
+          "p-sav": 31,
+          "p-sbk": 48,
+          "p-sbv": 24,
+          "p-sgb": 12,
+          "p-sgv": 6,
+          "p-sodk": 55,
+          "p-ssv": 32,
+          "p-tcs": 53,
+          "p-travs": 8,
+          "p-vcs": 48,
+          "p-vdk": 55,
+          "p-voev": 51,
+          "p-vpod": 27
+        },
+        "by_date": {
+          "03.03.2024": 36,
+          "08.03.2015": 10,
+          "08.03.2026": 113,
+          "09.02.2025": 19,
+          "09.06.2024": 75,
+          "13.02.2022": 89,
+          "13.06.2021": 67,
+          "14.06.2026": 34,
+          "15.05.2022": 61,
+          "18.06.2023": 48,
+          "22.09.2024": 40,
+          "24.11.2024": 71,
+          "25.09.2022": 82,
+          "26.09.2021": 41,
+          "27.09.2026": 43,
+          "28.09.2025": 35,
+          "28.11.2021": 65,
+          "29.11.2026": 71,
+          "30.11.2025": 35
+        },
+        "proposals_affected": 57
+      }
+    },
+    "no_code_66_after_2000": {
+      "passed": true,
+      "detail": 0
+    },
+    "b_c_agreement": {
+      "passed": true,
+      "detail": {
+        "agree": 2700,
+        "cells": 2839,
+        "expected": [
+          2700,
+          2839
+        ],
+        "per_party": {
+          "bdp": {
+            "agree": 102,
+            "cells": 108
+          },
+          "cvp": {
+            "agree": 180,
+            "cells": 181
+          },
+          "edu": {
+            "agree": 199,
+            "cells": 208
+          },
+          "evp": {
+            "agree": 238,
+            "cells": 239
+          },
+          "fdp": {
+            "agree": 238,
+            "cells": 239
+          },
+          "fps": {
+            "agree": 91,
+            "cells": 91
+          },
+          "glp": {
+            "agree": 165,
+            "cells": 166
+          },
+          "gps": {
+            "agree": 238,
+            "cells": 239
+          },
+          "lega": {
+            "agree": 118,
+            "cells": 160
+          },
+          "lps": {
+            "agree": 84,
+            "cells": 91
+          },
+          "mcg": {
+            "agree": 35,
+            "cells": 60
+          },
+          "mitte": {
+            "agree": 58,
+            "cells": 58
+          },
+          "pda": {
+            "agree": 204,
+            "cells": 239
+          },
+          "sd": {
+            "agree": 135,
+            "cells": 141
+          },
+          "sps": {
+            "agree": 238,
+            "cells": 239
+          },
+          "svp": {
+            "agree": 238,
+            "cells": 239
+          },
+          "ucsp": {
+            "agree": 139,
+            "cells": 141
+          }
+        },
+        "disagreements": [
+          {
+            "vote_id": "487",
+            "actor_code": "lega",
+            "c_raw": "•",
+            "c_code": NaN,
+            "b_code": "5"
+          },
+          {
+            "vote_id": "488",
+            "actor_code": "lega",
+            "c_raw": "•",
+            "c_code": NaN,
+            "b_code": "5"
+          },
+          {
+            "vote_id": "489.1",
+            "actor_code": "lega",
+            "c_raw": "•",
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "489.2",
+            "actor_code": "lega",
+            "c_raw": "•",
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "490",
+            "actor_code": "lega",
+            "c_raw": "•",
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "530",
+            "actor_code": "bdp",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "9999"
+          },
+          {
+            "vote_id": "531",
+            "actor_code": "bdp",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "9999"
+          },
+          {
+            "vote_id": "532",
+            "actor_code": "bdp",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "9999"
+          },
+          {
+            "vote_id": "533",
+            "actor_code": "bdp",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "9999"
+          },
+          {
+            "vote_id": "534",
+            "actor_code": "bdp",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "9999"
+          },
+          {
+            "vote_id": "530",
+            "actor_code": "sd",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "5"
+          },
+          {
+            "vote_id": "531",
+            "actor_code": "sd",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "541",
+            "actor_code": "lps",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "9999"
+          },
+          {
+            "vote_id": "542",
+            "actor_code": "lps",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "9999"
+          },
+          {
+            "vote_id": "543",
+            "actor_code": "lps",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "9999"
+          },
+          {
+            "vote_id": "544",
+            "actor_code": "lps",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "9999"
+          },
+          {
+            "vote_id": "545",
+            "actor_code": "lps",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "9999"
+          },
+          {
+            "vote_id": "546",
+            "actor_code": "lps",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "9999"
+          },
+          {
+            "vote_id": "547",
+            "actor_code": "lps",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "9999"
+          },
+          {
+            "vote_id": "543",
+            "actor_code": "pda",
+            "c_raw": "•",
+            "c_code": NaN,
+            "b_code": "3"
+          },
+          {
+            "vote_id": "552.3",
+            "actor_code": "fdp",
+            "c_raw": 2,
+            "c_code": "2",
+            "b_code": "8"
+          },
+          {
+            "vote_id": "552.3",
+            "actor_code": "cvp",
+            "c_raw": 2,
+            "c_code": "2",
+            "b_code": "8"
+          },
+          {
+            "vote_id": "552.3",
+            "actor_code": "sps",
+            "c_raw": 2,
+            "c_code": "2",
+            "b_code": "8"
+          },
+          {
+            "vote_id": "552.3",
+            "actor_code": "svp",
+            "c_raw": 1,
+            "c_code": "1",
+            "b_code": "9"
+          },
+          {
+            "vote_id": "552.3",
+            "actor_code": "evp",
+            "c_raw": 2,
+            "c_code": "2",
+            "b_code": "8"
+          },
+          {
+            "vote_id": "552.3",
+            "actor_code": "ucsp",
+            "c_raw": "•",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "552.3",
+            "actor_code": "glp",
+            "c_raw": 2,
+            "c_code": "2",
+            "b_code": "8"
+          },
+          {
+            "vote_id": "552.3",
+            "actor_code": "bdp",
+            "c_raw": 2,
+            "c_code": "2",
+            "b_code": "8"
+          },
+          {
+            "vote_id": "548",
+            "actor_code": "pda",
+            "c_raw": "•",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "549",
+            "actor_code": "pda",
+            "c_raw": "•",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "552.3",
+            "actor_code": "pda",
+            "c_raw": 2,
+            "c_code": "2",
+            "b_code": "."
+          },
+          {
+            "vote_id": "552.3",
+            "actor_code": "gps",
+            "c_raw": "•",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "552.3",
+            "actor_code": "sd",
+            "c_raw": 1,
+            "c_code": "1",
+            "b_code": "9"
+          },
+          {
+            "vote_id": "552.3",
+            "actor_code": "edu",
+            "c_raw": 1,
+            "c_code": "1",
+            "b_code": "9"
+          },
+          {
+            "vote_id": "548",
+            "actor_code": "lega",
+            "c_raw": "•",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "549",
+            "actor_code": "lega",
+            "c_raw": "•",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "551",
+            "actor_code": "lega",
+            "c_raw": "•",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "552.3",
+            "actor_code": "lega",
+            "c_raw": 1,
+            "c_code": "1",
+            "b_code": "9"
+          },
+          {
+            "vote_id": "566",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "566",
+            "actor_code": "sd",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "569",
+            "actor_code": "ucsp",
+            "c_raw": "Freigabe",
+            "c_code": "5",
+            "b_code": "3"
+          },
+          {
+            "vote_id": "567",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "568",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "569",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "573",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "577",
+            "actor_code": "pda",
+            "c_raw": "nein",
+            "c_code": "2",
+            "b_code": "5"
+          },
+          {
+            "vote_id": "567",
+            "actor_code": "lega",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "568",
+            "actor_code": "lega",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "569",
+            "actor_code": "lega",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "570",
+            "actor_code": "lega",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "571",
+            "actor_code": "lega",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "573",
+            "actor_code": "lega",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "575",
+            "actor_code": "lega",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "577",
+            "actor_code": "lega",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "567",
+            "actor_code": "mcg",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "568",
+            "actor_code": "mcg",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "569",
+            "actor_code": "mcg",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "578",
+            "actor_code": "sd",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "579",
+            "actor_code": "sd",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "5"
+          },
+          {
+            "vote_id": "578",
+            "actor_code": "lega",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "579",
+            "actor_code": "lega",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "580",
+            "actor_code": "lega",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "578",
+            "actor_code": "mcg",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "579",
+            "actor_code": "mcg",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "605",
+            "actor_code": "pda",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "606",
+            "actor_code": "pda",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "607",
+            "actor_code": "pda",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "605",
+            "actor_code": "lega",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "606",
+            "actor_code": "lega",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "607",
+            "actor_code": "lega",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "608",
+            "actor_code": "lega",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "600",
+            "actor_code": "mcg",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "601",
+            "actor_code": "mcg",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "602",
+            "actor_code": "mcg",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "603",
+            "actor_code": "mcg",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "604",
+            "actor_code": "mcg",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "605",
+            "actor_code": "mcg",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "606",
+            "actor_code": "mcg",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "607",
+            "actor_code": "mcg",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "608",
+            "actor_code": "mcg",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "612",
+            "actor_code": "pda",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "613",
+            "actor_code": "pda",
+            "c_raw": "*",
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "609",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "610",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "611",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "612",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "613",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "614",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "615",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "616",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "617",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "618",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "619",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "620",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "621",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "622",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "623",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "624",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "625",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "616",
+            "actor_code": "mcg",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "617",
+            "actor_code": "mcg",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "5"
+          },
+          {
+            "vote_id": "618",
+            "actor_code": "mcg",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "619",
+            "actor_code": "mcg",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "620",
+            "actor_code": "mcg",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "621",
+            "actor_code": "mcg",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "622",
+            "actor_code": "mcg",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "623",
+            "actor_code": "mcg",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "624",
+            "actor_code": "mcg",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "625",
+            "actor_code": "mcg",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "626",
+            "actor_code": "pda",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "626",
+            "actor_code": "lega",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "626",
+            "actor_code": "mcg",
+            "c_raw": "-",
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "631",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "632",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "633",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "634",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "635",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "636",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "637",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "631",
+            "actor_code": "edu",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "632",
+            "actor_code": "edu",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "633",
+            "actor_code": "edu",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "634",
+            "actor_code": "edu",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "635",
+            "actor_code": "edu",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "636",
+            "actor_code": "edu",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "637",
+            "actor_code": "edu",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "641",
+            "actor_code": "pda",
+            "c_raw": "Ja",
+            "c_code": "1",
+            "b_code": "2"
+          },
+          {
+            "vote_id": "648",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "649",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "650",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "652",
+            "actor_code": "edu",
+            "c_raw": "Nein",
+            "c_code": "2",
+            "b_code": "1"
+          },
+          {
+            "vote_id": "667",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "668",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "669",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "2"
+          },
+          {
+            "vote_id": "670",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "1"
+          },
+          {
+            "vote_id": "673",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "674",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "675",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          },
+          {
+            "vote_id": "676",
+            "actor_code": "pda",
+            "c_raw": null,
+            "c_code": NaN,
+            "b_code": "."
+          }
+        ]
+      }
+    }
+  }
+}
