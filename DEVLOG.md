@@ -38,6 +38,62 @@ Omettre si aucun.]
 
 ---
 
+## 2026-12-03 — Inventaire des votations fédérales 2000–2026, avec les mots d'ordre comme vérité terrain
+
+**Ce qu'on voulait**
+
+Un inventaire complet et rejouable de toutes les votations fédérales depuis
+2000 — résultats nationaux et cantonaux, et mots d'ordre des partis et
+associations — pour ancrer le plan centré sur les votations et valider les
+axes latents.
+
+**Comment on a procédé**
+
+Un repérage des sources d'abord (`docs/vote_inventory_sources.md`) : JSON OGD
+de l'OFS pour le calendrier et les résultats, Swissvotes pour les mots
+d'ordre, le tableau OFS T 17.03.01.04 en contrôle croisé. Puis un script
+(`scripts/14_vote_inventory.py`) qui télécharge, vérifie par assertions dures,
+normalise en quatre tables et téléverse, avec un manifeste versionné. Le
+premier passage a échoué sur trois contrôles ; on a tranché chacun
+explicitement plutôt que d'assouplir en silence.
+
+**Le résultat**
+
+243 objets sur 85 dimanches (2000-03-12 → 2026-11-29), tous les contrôles
+passent. Dans Supabase : `votes` (243), `actors` (46), `vote_results`
+(6 561 = 243 × 27), `party_recommendations` (9 569), plus les 88 fichiers
+bruts dans un bucket privé. Hash et nombre de lignes identiques à la
+relecture ; la clé publique est refusée sur les tables.
+
+**Décisions à retenir**
+
+- Les résultats viennent de l'OFS seul. Swissvotes n'a plus de décomptes
+  nationaux depuis 2024-06-09, et 9 objets plus anciens diffèrent de 1 à 200
+  voix (562 et 665 non tranchés) ; ces écarts sont figés, un nouveau fait
+  échouer le script.
+- 1 035 cellules vides chez Swissvotes, non définies par le codebook :
+  stockées `unknown` avec `raw_code = ''`, distinctes de `.`.
+- Accord Swissvotes/OFS : 2 700 sur 2 839 cellules, avec une traduction
+  documentée. Le chiffre du repérage (2 688/2 799) n'était pas rejouable.
+  Piège : Swissvotes cite l'OFS parmi ses sources, donc cet accord montre un
+  codage cohérent, pas une confirmation indépendante.
+- `VOTES_UNTIL` est une constante, pas « aujourd'hui » : une votation
+  postérieure ne change aucun compte.
+- Les QID Wikidata des acteurs restent vides ; le liage d'entités les
+  remplira.
+
+**Différé, volontairement**
+
+- La visualisation (sous-étape 3) : abandonnée.
+- Les élections fédérales : un calendrier séparé, nécessaire avant de fixer
+  la fenêtre d'étude et pour la VARX, pas encore construit.
+- Les migrations ne passent pas depuis une session cloud (pas de connexion
+  Postgres directe) : à appliquer en local.
+
+**Commits :** `46bb89c`, `69d29a4`, `8872b71`, `3c2b983`, `03ec820`
+
+---
+
 ## 2026-12-02 — Le ton par trois LLM sur A-631 : mesuré de bout en bout, et il ne passe pas ses barres
 
 **Ce qu'on voulait**
