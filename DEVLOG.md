@@ -38,6 +38,65 @@ Omettre si aucun.]
 
 ---
 
+## 2026-12-03 — Relevance-method test on A-631: keywords and embeddings are not sufficient; the LLM run is still open
+
+**What we wanted**
+
+Step 3 counts, per vote and outlet, the articles *about* the vote. The regex
+also catches passing mentions (1,086 hits on A-631 DE, 343 kept after review).
+Before running anything over 168 votes, we tested which method is cheap and
+still good enough, against the hand review, with the bar and the verdict rule
+fixed beforehand in `docs/relevance_method_test_spec.md`.
+
+**How we went about it**
+
+`scripts/16_relevance_method_test.py` fetches the staged inputs from the private
+bucket (sha256 checked), runs M0 (old Haiku label), M1 (keyword rule), M2
+(bge-m3 cosine to a fixed reference, threshold by 5-fold CV, out-of-fold only)
+and M3 (Haiku on the full body), and computes every metric of the spec with
+seed 0. Choices the spec left open (week in Europe/Zurich, tie-breaking of the
+M2 threshold, "closest" method) were fixed in the script before the first run
+and are listed in the JSON. M3 could not run: this environment has no
+`ANTHROPIC_API_KEY`. It is recorded as not run, not substituted.
+
+**The result**
+
+Negative for the cheap methods. On the full gold set (473 articles, 343
+positive):
+
+| | P | R | count error | outlets > ±25 % | strong P / R |
+|---|---|---|---|---|---|
+| M0 | 0.725 | 1.000 | +37.9 % | 10 of 14 | 0.482 / 1.000 |
+| M1 | 0.812 | 0.854 | +5.2 % | BU +40 %, NZZ −32 % | 0.572 / 0.752 |
+| M2 | 0.749 | 0.930 | +24.2 % | 5 of 14 | 0.500 / 0.884 |
+
+M1 gets the overall count right only because its errors cancel: precision
+misses the bar and two outlets are off in opposite directions, which is
+exactly the outlet-dependent error the bar is there to catch. M2 ranks poorly
+(AUC 0.767, 0.679 on the strong subset); its CV threshold sits low and it
+calls 557 of the 613 unreviewed articles positive. The verdict is open: no
+method before M3 is sufficient. Every number reproduces from
+`data/out/relevance_method_test_labels.parquet` (checked by recomputing
+P, R and count errors independently).
+
+**Decisions to keep**
+
+The strong subset matters: all methods lose most of their precision without
+the headline-only positives, so any future pass must be read against it. The
+gold set is conditioned on the old Haiku label; recall among the 613
+unreviewed articles stays unmeasured.
+
+**Deferred, on purpose**
+
+M3, until an Anthropic key is set as an environment variable; the script runs
+it and caches labels by prompt hash with a $2 cap. No exploratory variant of
+M1 or M2 was tried: anything tuned after reading these results would not
+enter the verdict.
+
+**Commits:** `fd40a1f`, `79c0515`
+
+---
+
 ## 2026-12-03 — Inventaire des votations fédérales 2000–2026, avec les mots d'ordre comme vérité terrain
 
 **Ce qu'on voulait**
