@@ -2,6 +2,8 @@
 
 `[ ]` to do · `[.]` in progress · `[x]` done → moves to the list at the bottom.
 
+- [ ] Fix the study window and votes per year so no single campaign dominates
+- [ ] Check per-year Swissdox coverage of the 15 outlets in `docs/outlets.md`, thresholds written before the counts
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Run M3 (Haiku on the full text) of the relevance-method test with an Anthropic key, and settle its verdict — `scripts/16_relevance_method_test.py`
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month

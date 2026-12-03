@@ -1,0 +1,21 @@
+rank,outlet,language,group,owner,codes,role
+1,Neue Zürcher Zeitung,de,reference national daily,NZZ,NZZ,core
+2,Le Temps,fr,reference national daily,Fondation Aventinus,TPS,core
+3,Tages-Anzeiger,de,metropolitan daily,TX Group / Tamedia,TA,core
+4,24 heures,fr,metropolitan daily,TX Group / Tamedia,HEU,core
+5,Tribune de Genève,fr,metropolitan daily,TX Group / Tamedia,TDG,core
+6,Blick,de,tabloid,Ringier,BLI,core
+7,Le Matin,fr,tabloid,TX Group / Tamedia,TLM>NNTLM,core
+8,20 Minuten,de,free commuter,TX Group,ZWA>ZWAO,core
+9,20 minutes,fr,free commuter,TX Group,ZWAS>ZWSO,core
+10,SRF,de,public broadcaster,SRG SSR,SRF,core
+11,RTS,fr,public broadcaster,SRG SSR,RTS,core
+12,Aargauer Zeitung,de,regional press,CH Media,AZM,core
+13,Basler Zeitung,de,outlet whose stance changed,Tamedia since 2018,BAZ,core
+14,Die Weltwoche,de,partisan weekly,Roger Köppel,WEW,core
+15,WOZ Die Wochenzeitung,de,partisan weekly,cooperative,WOZ,core
+16,SonntagsBlick,de,Sunday tabloid,Ringier,SBLI,reserve
+17,NZZ am Sonntag,de,Sunday paper,NZZ,NZZS,reserve
+18,St. Galler Tagblatt,de,regional press,CH Media,SGT,reserve
+19,Le Matin Dimanche,fr,Sunday paper,TX Group / Tamedia,TLMD,reserve
+20,Der Bund,de,metropolitan daily,TX Group / Tamedia,BU,check
