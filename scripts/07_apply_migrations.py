@@ -2,8 +2,8 @@
 
     .venv/bin/python scripts/07_apply_migrations.py [--print-sql] [--pooler HOST]
 
-The migrations go over SUPABASE_CONNECTION_STRING (direct Postgres, local
-machine only). The smoke test then goes through the `supabase` client with the
+The migrations go over SUPABASE_CONNECTION_STRING (direct Postgres), from
+any machine that has it. The smoke test then goes through the `supabase` client with the
 secret key alone -- the path the remote tone run uses: insert a `_smoke` row
 into tone_runs, read it back, delete it. It also checks that the four vote
 inventory tables exist and answer through the secret key.

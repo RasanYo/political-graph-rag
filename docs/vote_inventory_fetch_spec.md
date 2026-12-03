@@ -201,14 +201,12 @@ Any schema change from this list is justified in the PR.
 
 ## 5b. Running it, and who holds the keys
 
-- **Migrations** need `SUPABASE_CONNECTION_STRING`, which exists only on the
-  local machine. A cloud session writes the migration and runs
-  `scripts/07_apply_migrations.py --print-sql` to show it, but does not apply
-  it.
+- **Migrations** need `SUPABASE_CONNECTION_STRING`. Any session that has it
+  applies them with `scripts/07_apply_migrations.py`, which creates the tables
+  and turns RLS on.
 - **The upload** needs `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. If the
-  session has them and the tables exist, run the full script. Otherwise run
-  `--dry-run`, paste its check output into the PR, and say plainly that the
-  upload is left to a local run.
+  session has them, run the full script. Otherwise run `--dry-run`, paste its
+  check output into the PR, and say plainly that the upload is still to do.
 
 ## 6. Done when
 

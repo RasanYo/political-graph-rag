@@ -20,7 +20,7 @@ docs/vote_inventory_fetch_spec.md.
 `--dry-run` stops after step 3. `--force` re-downloads every file. The
 manifest and the check report are written to data/out/ in both modes. The
 tables must exist (supabase/migrations/20261203120000_vote_inventory.sql,
-applied with scripts/07_apply_migrations.py from a local machine).
+applied with scripts/07_apply_migrations.py).
 """
 
 from __future__ import annotations
