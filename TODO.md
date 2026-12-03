@@ -1,66 +1,51 @@
 # TODO
 
-`[ ]` à faire · `[.]` en cours · `[x]` fait → descend dans la liste du bas.
+`[ ]` to do · `[.]` in progress · `[x]` done → moves to the list at the bottom.
 
-Une tâche qui tourne sans ligne ici est invisible — pour toi pendant qu'elle
-tourne, pour la session suivante une fois qu'elle s'arrête. Avant de toucher
-quoi que ce soit, cherche la tâche ici ; si elle n'y est pas, ajoute-la, une
-ligne, la même voix que ses voisines, et passe-la `[.]` avant la première
-édition. Terminée : `[x]`, datée, déplacée dans `## Fait`. Abandonnée : la ligne
-revient à `[ ]` — un `[.]` mort est pire que pas de ligne.
+- [ ] Inventory all federal votes since 2000 from Swissvotes, with party recommendations as ground truth
+- [ ] Fix the study window and votes per year so no single campaign dominates
+- [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
+- [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
+- [ ] Extract entities, link them to Wikidata, and tag each as vote actor or other
+- [ ] Score how each article depicts each entity it mentions, towards the actor only
+- [ ] Analyse the yes/no depiction gap per outlet, census the other entities, then decide on Q2/Q3
 
-La barre : ce qui change ce que le système *est* ou *sait faire*. Une question,
-une synchro de config, une coquille, un correctif d'un seul fichier — pas de
-ligne, on le fait.
+## Done
 
-- [ ] Trouver et obtenir le corpus — quelles archives, quelle licence, quelle fenêtre
-- [ ] Récupérer les références de validation (Smartvote, votes nominatifs, MARPOR/CHES)
-- [ ] Poser le squelette du repo — arborescence `src/`, `scripts/`, `data/`
-- [ ] Représenter les résultats en graphe — le biparti média–acteur qui porte la
-      mesure, et sa projection média–média qui porte le résultat. L'arête entre
-      deux médias dit co-positionnement, jamais influence : undirected, et la
-      version résiduelle après VARX à côté de la brute.
-- [.] Explorer pas à pas NER puis ton ciblé — DE seul, une votation du bloc A
-      (A-631), toutes personnes et organisations, ton *envers* l'acteur
-      seulement. Quelques modèles choisis à la main par étape, chaque sortie
-      lue avant de passer à la suivante.
+*Cut off at 3 months. Anything older lives in `DEVLOG.md`.*
 
-## Fait
+- [x] 2026-12-02 — Measure with three LLMs how each outlet depicts each actor —
+      A-631 DE, with and without name masking; spec in
+      `docs/tone_llm_spec.md`. 18,462 calls + 300 replicates, $8.16. Negative
+      result: α = 0.550 < 0.667 and name effect β = −0.079, CI excludes 0. Tone
+      does not weight the graph.
+- [x] 2026-12-02 — Upload the LLM tone inputs to Supabase (A-631, DE) — 343
+      articles, 9,139 mentions, 621 entities and their manifest in a private
+      bucket, every span checked against its text, hashes identical after the
+      round trip. Tables `tone_runs`/`tone_calls` created, RLS with no policy:
+      only the secret key gets in.
+- [x] 2026-11-04 — Slim down notebook 02 — the computation moves into
+      `mediapos`, the notebook keeps the steps and the tables, and each module
+      has its tests.
+- [x] 2026-09-14 — The bootstrap event repertoire
+      20 events (8 popular votes, 4 Federal Council elections, 3 Swiss
+      off-calendar, 1 consensual control, 4 international as diagnostics),
+      chosen by a mechanical rule on polarisation × Röstigraben. 304 entity
+      rows, 65 QIDs, none matched by string. Two runs give byte-identical CSVs.
+      20 Swissdox queries validated, zero articles downloaded.
 
-*On coupe à 3 mois. Plus ancien, ça vit dans le `DEVLOG.md`.*
+- [x] 2026-09-11 — The Python environment and the dependency manifest
+      Python 3.12 in `.venv`, `pyproject.toml` + `uv.lock` versioned, the
+      `mediapos` package under `src/` installed editable. Rebuilt from scratch
+      with `uv sync --frozen` to check the lock is enough.
 
-- [x] 2026-12-02 — Mesurer par trois LLM comment chaque média dépeint chaque
-      acteur — A-631 DE, avec et sans masquage du nom ; spec dans
-      `docs/tone_llm_spec.md`. 18 462 appels + 300 réplicats, 8,16 $. Résultat
-      négatif : α = 0,550 < 0,667 et effet du nom β = −0,079, IC hors de 0. Le ton
-      ne pondère pas le graphe.
-- [x] 2026-12-02 — Téléverser sur Supabase les entrées du ton par LLM (A-631,
-      DE) — 343 articles, 9 139 mentions, 621 entités et leur manifeste dans un
-      bucket privé, chaque span vérifié contre son texte, hashes identiques
-      après l'aller-retour. Tables `tone_runs`/`tone_calls` créées, RLS sans
-      policy : seule la clé secrète y entre.
-- [x] 2026-11-04 — Alléger le notebook 02 — le calcul passe dans `mediapos`, le
-      notebook garde les étapes et les tableaux, et chaque module a ses tests.
-- [x] 2026-09-14 — Le répertoire d'événements d'amorçage
-      20 événements (8 votations, 4 élections du Conseil fédéral, 3 suisses hors
-      calendrier, 1 contrôle consensuel, 4 internationaux en diagnostic), choisis
-      par une règle mécanique sur polarisation × Röstigraben. 304 lignes
-      d'entités, 65 QID, aucune appariée par chaîne de caractères. Deux runs
-      donnent des CSV identiques au byte près. 20 requêtes Swissdox validées,
-      zéro article téléchargé.
-
-- [x] 2026-09-11 — L'environnement Python et le manifeste de dépendances
-      Python 3.12 dans `.venv`, `pyproject.toml` + `uv.lock` versionnés, le
-      paquet `mediapos` sous `src/` installé en editable. Reconstruit depuis
-      zéro avec `uv sync --frozen` pour vérifier que le lock suffit.
-
-- [x] 2026-09-11 — Le sujet est cadré
-      positionnement politique des médias suisses par la *visibilité* des acteurs,
-      pas par le contenu. Le proposal vit dans `docs/proposal.md`, les règles qui
-      en découlent dans `CLAUDE.md` — dont la portée honnête : on caractérise le
-      co-positionnement, on ne prouve aucune contagion.
-- [x] 2026-09-11 — L'outillage porté depuis `ai-trading-algo`
-      `TODO.md` et `DEVLOG.md` comme planche et trace, le `.claude/` générique
-      (commandes, sous-agents, skills `ship-feature`, règles Python, hook
-      DEVLOG après merge), et Ralph activé. Ce qui était propre au trading —
-      skills `strategy-*`, `data-sourcing`, `audit-bias` — n'a pas suivi.
+- [x] 2026-09-11 — The topic is framed
+      political positioning of Swiss media through the *visibility* of actors,
+      not content. The proposal lives in `docs/proposal.md`, the rules that
+      follow from it in `CLAUDE.md` — including the honest scope: we
+      characterise co-positioning, we prove no contagion.
+- [x] 2026-09-11 — Tooling ported from `ai-trading-algo`
+      `TODO.md` and `DEVLOG.md` as board and trace, the generic `.claude/`
+      (commands, sub-agents, `ship-feature` skill, Python rules, DEVLOG hook
+      after merge), and Ralph enabled. What was trading-specific — the
+      `strategy-*`, `data-sourcing`, `audit-bias` skills — did not follow.

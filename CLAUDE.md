@@ -52,8 +52,9 @@ desyncs the lock.
 about the data, write the check that proves it and show the output. Never call
 something verified because it ran.
 
-**English in the repo** — code, comments, docs, commit messages. `TODO.md` and
-`DEVLOG.md` stay in French, like the conversation.
+**Every file in the repo is written in English** — code, comments, docs,
+commit messages, `TODO.md` and `DEVLOG.md` included. The conversation may be in
+French; what lands in the repo is not.
 
 **Git.** Work lands on `develop` through a branch and a PR. `main` holds what is
 defensible.
@@ -80,7 +81,7 @@ work — it decides where the effort goes.
 `TODO.md` is the board: `[ ]` open, `[.]` running, `[x]` done. **Before touching
 anything, look for the task there.** Not there? Add it — one line, the same voice
 as its neighbours — and mark it `[.]` before the first edit. Done: `[x]`, dated,
-moved under `## Fait`. Abandoned: back to `[ ]`. A stale `[.]` is worse than no
+moved under `## Done`. Abandoned: back to `[ ]`. A stale `[.]` is worse than no
 line at all.
 
 `DEVLOG.md` is the trace: one entry per lot of work merged into `develop` that
