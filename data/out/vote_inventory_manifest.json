@@ -1,0 +1,898 @@
+{
+  "generated_at": "2026-12-03T16:59:46+00:00",
+  "notes": {
+    "voting_days_from": "ckan",
+    "a_licences": [
+      "https://opendata.swiss/terms-of-use#terms_ask"
+    ],
+    "votes_from": "2000-01-01",
+    "votes_until": "2026-11-30",
+    "git_commit": "69d29a44b7a7c46a4668f9fc80680c6e132e8825",
+    "git_dirty_code": [],
+    "bucket": "vote-inventory",
+    "stopped": "checks failed, nothing normalised"
+  },
+  "sources": [
+    {
+      "name": "B_swissvotes",
+      "url": "https://swissvotes.ch/page/dataset/swissvotes_dataset.csv",
+      "local_path": "data/raw/vote_inventory/swissvotes_dataset.csv",
+      "fetched_at": "2026-12-03T16:57:15+00:00",
+      "bytes": 2743737,
+      "sha256": "81b6291dadc75a27cb3186c14469709d7644869e5dc2b14cb9f990311786ea77",
+      "role": "B",
+      "licence": "CC BY 4.0 -- Swissvotes, Annee Politique Suisse, University of Bern"
+    },
+    {
+      "name": "C_bfs_recommendations",
+      "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/37036722/master",
+      "local_path": "data/raw/vote_inventory/bfs_t17030104_37036722.xlsx",
+      "fetched_at": "2026-12-03T16:57:16+00:00",
+      "bytes": 465548,
+      "sha256": "5f581436ee8bb455eb599f64e67ad5fe222b11a14fcb894011d7fa73303a7d21",
+      "role": "C",
+      "licence": "OPEN-BY -- Federal Statistical Office (BFS)",
+      "asset_id": 37036722,
+      "last_change": "Letzte Änderung: 18.11.2026"
+    },
+    {
+      "name": "A_ckan_package",
+      "url": "https://ckan.opendata.swiss/api/3/action/package_show?id=echtzeitdaten-am-abstimmungstag-zu-eidgenoessischen-abstimmungsvorlagen",
+      "local_path": "data/raw/vote_inventory/ckan_package_show.json",
+      "fetched_at": "2026-12-03T16:57:19+00:00",
+      "bytes": 452619,
+      "sha256": "f9d802493f0221e02e15155ece3f8b05891b321712a0d1b3ee42917df8cea2f5",
+      "role": "A-index"
+    },
+    {
+      "name": "A_20000312",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20000312-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20000312-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:20+00:00",
+      "bytes": 4854932,
+      "sha256": "7b08626c0e14e34e2f8b2aca2db07585485cc27f696ec8e800e660cd6f94e23b",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20000521",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20000521-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20000521-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:22+00:00",
+      "bytes": 972626,
+      "sha256": "5cb89d180ea158519091d4790b76a25177f5351f9c10a4cb48f287493a167df6",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20000924",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20000924-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20000924-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:24+00:00",
+      "bytes": 5827975,
+      "sha256": "f93fcfe6465fd89ef5dfb0f5c7ddd2213393ca9f35a85b07a96af7205f15588f",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20001126",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20001126-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20001126-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:26+00:00",
+      "bytes": 4852312,
+      "sha256": "f0b8c39bd8db2aefdde38098a796006019d0ac34abf0e0cd30a1aec67acf01d3",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20010304",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20010304-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20010304-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:28+00:00",
+      "bytes": 2913581,
+      "sha256": "c00ede0c4f1d3ebf8f51f79768c66b5761a375c4c82488bbe98bb6933008ca19",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20010610",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20010610-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20010610-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:29+00:00",
+      "bytes": 2912159,
+      "sha256": "35ae787fd8fe4991e96776438771d0dcd5f25109363588578dadc034690375d4",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20011202",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20011202-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20011202-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:31+00:00",
+      "bytes": 4848246,
+      "sha256": "f4565e2c8b2a9ca769c44f315a06c256b9db26bdc41977976c07157c5751b3c6",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20020303",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20020303-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20020303-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:33+00:00",
+      "bytes": 1943809,
+      "sha256": "00e398552ce3b1ae63240674f7f41f6ee909134b72f4332187d86f1585413928",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20020602",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20020602-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20020602-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:34+00:00",
+      "bytes": 1950299,
+      "sha256": "4c99659bd9b68baa147a275b4ca2bcffd1d25fa820460f3c57bc33187047f605",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20020922",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20020922-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20020922-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:36+00:00",
+      "bytes": 3898776,
+      "sha256": "b87fb3299e24bab6e086a71ae2405da583cd38ef960d7fb10022b8981871f265",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20021124",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20021124-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20021124-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:38+00:00",
+      "bytes": 1952280,
+      "sha256": "b5f93ada58694dec93cea73f3e496b223b7e1ce8c73141df8b23af1629cedf11",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20030209",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20030209-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20030209-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:39+00:00",
+      "bytes": 1946875,
+      "sha256": "f99cdcbaf5dedb0ac2f1dc05bf2604af86ff31566ea634e0f5e94f0e9b4a1c2e",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20030518",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20030518-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20030518-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:41+00:00",
+      "bytes": 8784324,
+      "sha256": "44d0d76765c8dcf78acabcbe378c3f57418fb430540086ce27fb84ef8ada7d65",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20040208",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20040208-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20040208-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:43+00:00",
+      "bytes": 2930217,
+      "sha256": "c0cf931bf1b76ae6391fa817476c6e0d83e300c41a7d3aa1751ed893e3d14373",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20040516",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20040516-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20040516-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:47+00:00",
+      "bytes": 2934478,
+      "sha256": "325a8944fabc8e0444a3b70ba5e776dec0955ba12ad8b189760d4fbc97bf26c3",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20040926",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20040926-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20040926-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:48+00:00",
+      "bytes": 3913649,
+      "sha256": "7b947dfcbed25360accc43cf58fea2239e4b1ad00ed928b0507e56046ef1a164",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20041128",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20041128-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20041128-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:50+00:00",
+      "bytes": 2929829,
+      "sha256": "d3f742d60bbe77a5e13bf91a6c4864b864d285c2d104172772e45428f69508c6",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20050605",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20050605-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20050605-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:51+00:00",
+      "bytes": 1957822,
+      "sha256": "69e256ecb07aabd4e8297f7178b385f39b0e0f3c80d32c8acce221c1f9f0ef57",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20050925",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20050925-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20050925-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:53+00:00",
+      "bytes": 979198,
+      "sha256": "e18c8a571a15650b8345c44d75369572af71b52657cd8c27fa00654226ac56d7",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20051127",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20051127-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20051127-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:55+00:00",
+      "bytes": 1955085,
+      "sha256": "6318b4bd95c381f6d0094ba5e2721c3df0099a7ed497514ad755434b8eea9b05",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20060521",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20060521-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20060521-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:56+00:00",
+      "bytes": 975060,
+      "sha256": "69ef1460bbef2293b5639db2fd9f4e412b3842a6e7256429cc18fcfef0aed807",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20060924",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20060924-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20060924-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:58+00:00",
+      "bytes": 2933291,
+      "sha256": "13504f5177e3da97786f43f3a395f9512bcc5e36e323737432231c6377893b27",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20061126",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20061126-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20061126-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:57:59+00:00",
+      "bytes": 1955428,
+      "sha256": "8bb1b4c9ce6a6386f11eede8fcec57d8754a92244a9b27f45c3df660cd3bf8d8",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20070311",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20070311-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20070311-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:01+00:00",
+      "bytes": 977717,
+      "sha256": "d238129a9348401cd99c05958d597b4ab6e3255a5ee5ca99205826d3e88ef31f",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20070617",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20070617-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20070617-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:02+00:00",
+      "bytes": 976921,
+      "sha256": "fff67e8e096b9d4a4d9fd0d7149bf719e570ebeffcdf69e7fa6a221ffa74c185",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20080224",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20080224-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20080224-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:04+00:00",
+      "bytes": 1960815,
+      "sha256": "28ee17bf1d1c52927b5ab90adc1e9f4157cb9ff881628fd07b37c632c8a8d8f4",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20080601",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20080601-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20080601-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:05+00:00",
+      "bytes": 2941975,
+      "sha256": "0e280d8795a4ad4ad730c82ee578a80d943d6684ed89af3b0db67776c17936f3",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20081130",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20081130-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20081130-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:07+00:00",
+      "bytes": 4905760,
+      "sha256": "703a27bc6a8f05eee757649ba87023b83d2990e522f3c547db6aa42b3e5b4817",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20090208",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20090208-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20090208-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:08+00:00",
+      "bytes": 982430,
+      "sha256": "239a0e1ba367ddad87ec6b43ad1acd7d38ac6f7b3871effea21463ca6e783abc",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20090517",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20090517-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20090517-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:10+00:00",
+      "bytes": 1961599,
+      "sha256": "99e3d90bfbbaa404246d8c392ea459b55498352fa3a44150d9bf54e1a30c5535",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20090927",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20090927-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20090927-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:12+00:00",
+      "bytes": 1961434,
+      "sha256": "1efb1ca002044daaf5dc80690462dbab3aec7612afaa9c6ddf14f6ef9645fdf6",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20091129",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20091129-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20091129-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:14+00:00",
+      "bytes": 2944814,
+      "sha256": "153bf9e36548d793e3cc5b17727d7f83d85c8015cefd624e7dcf796c6545d541",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20100307",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20100307-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20100307-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:15+00:00",
+      "bytes": 2950469,
+      "sha256": "00020131faf7b10e34ab1255d9151f43d14832c94e9e5cdc5d9d4fd7878c4b76",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20100926",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20100926-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20100926-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:17+00:00",
+      "bytes": 983783,
+      "sha256": "964c9e29f51609f104e39c2ada924fcd0f5a6560bbf2f1a92563f0c256a7d313",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20101128",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20101128-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20101128-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:18+00:00",
+      "bytes": 3939956,
+      "sha256": "73e993aa93831363cbb850a5485c2aced94a74be53a5b8641aa79d700b5141a5",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20110213",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20110213-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20110213-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:20+00:00",
+      "bytes": 985040,
+      "sha256": "d9f9d0e46e632a518f2a476db7ba84b4eaf2280fbbbedd2b6962b0bf1e6bbb92",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20120311",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20120311-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20120311-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:22+00:00",
+      "bytes": 4926071,
+      "sha256": "eb1222a4a2be6d5737a904516a3bd24ce5beef0b71f4bb6850bac2004b9922af",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20120617",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20120617-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20120617-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:23+00:00",
+      "bytes": 2952621,
+      "sha256": "94f2d2abb687e4833f02b18b1af7b97c41ba98bd52278fb6f086d4e000c0481d",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20120923",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20120923-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20120923-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:25+00:00",
+      "bytes": 2957151,
+      "sha256": "610627840966bbe9a2ff4b98e2df031dfd069628d74dc1eb1d39561b7b1ed9db",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20121125",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20121125-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20121125-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:26+00:00",
+      "bytes": 983819,
+      "sha256": "7125a306f56118680598f8fcabf4abf0b316f6e05ab0961ee3acaed3e9529f1a",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20130303",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20130303-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20130303-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:28+00:00",
+      "bytes": 2958688,
+      "sha256": "ad59855d0d99c6657ee4efc932184dc882ed7a5361b90db116cc4e197db020ef",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20130609",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20130609-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20130609-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:30+00:00",
+      "bytes": 1970459,
+      "sha256": "549b3aa9a5663fefcfccbad9a6089b3b7d14c8ae217f92a88e4adb609fbae264",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20130922",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20130922-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20130922-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:31+00:00",
+      "bytes": 2958977,
+      "sha256": "23d0088a2a1a1ed370e860c673b51f91d283e84123bafb745b2dca105eb2b3de",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20131124",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20131124-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20131124-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:33+00:00",
+      "bytes": 2961085,
+      "sha256": "4814a67a7d3bc55ee33ca971cad18b4809ebb20c205c6e12b41b9f7ef477142b",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20140209",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20140209-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20140209-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:34+00:00",
+      "bytes": 2962150,
+      "sha256": "03a1b588701a1d4212a28e439b06e16863166edfab5cfc2f3563066ca6070b0b",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20140518",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20140518-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20140518-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:36+00:00",
+      "bytes": 3947701,
+      "sha256": "35a5250080904640a7fce94d9a87c49550f7fdf1be7f00e1c0bde85635b2439e",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20140928",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20140928-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20140928-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:38+00:00",
+      "bytes": 1972674,
+      "sha256": "9bd5208c956abca0d4299387fe3707a209b38053d43d100a3b6d984790e486b7",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20141130",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20141130-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20141130-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:40+00:00",
+      "bytes": 2962091,
+      "sha256": "eac49ee7dfa95e7c801e801b781f56f65377f60a2e4322f30441022d2036a485",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20150308",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20150308-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20150308-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:41+00:00",
+      "bytes": 1970304,
+      "sha256": "df07e251ce82192a5eb2dc1b4c919258207f4146cc12fa6115eabc160f754c9d",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20150614",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20150614-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20150614-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:43+00:00",
+      "bytes": 3947213,
+      "sha256": "d84a73ebda2f4caf85bc43de3aed507da23625122c0a5c5021d71d381ee61bb8",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20160228",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20160228-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20160228-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:45+00:00",
+      "bytes": 3954589,
+      "sha256": "210cf4d3552ba0cfd0cfcac32806f1f96154f8de6b402305870336a269a6b5cb",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20160605",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20160605-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20160605-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:47+00:00",
+      "bytes": 4934826,
+      "sha256": "3a6b2dc5e26c3eca0c2389b2748ef86ee87ea0b71ba003841dd709909c671ba9",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20160925",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20160925-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20160925-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:48+00:00",
+      "bytes": 2960670,
+      "sha256": "7ef186ab5e3802e392add03a05191a4dff8051e8262da4e6a26d58ad409e607f",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20161127",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20161127-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20161127-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:50+00:00",
+      "bytes": 987634,
+      "sha256": "b75bae88ac2a36d0b44bd3c65930f28b14f87755ee713db076ec811e8fceff3c",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20170212",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20170212-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20170212-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:52+00:00",
+      "bytes": 2962299,
+      "sha256": "d5291f1d1f287da3a487b90b5e703fd1b827db64793a4189adcc28a07e8539da",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20170521",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20170521-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20170521-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:54+00:00",
+      "bytes": 987080,
+      "sha256": "63218be9c919634935b3e9b293da2bef96f5c5469c2d212b7fa64c2f89af4a07",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20170924",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20170924-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20170924-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:55+00:00",
+      "bytes": 2961904,
+      "sha256": "c26fb69adcd35f3279150a56c989d76f1ac3a55e5733f3b69ea2156a98ca05de",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20180304",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20180304-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20180304-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:57+00:00",
+      "bytes": 1976345,
+      "sha256": "6096c5d07b1acc148728ac6332c16e8d66f4483fe527a9c48c5ed1f6d363fdd3",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20180610",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20180610-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20180610-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:58:58+00:00",
+      "bytes": 1972480,
+      "sha256": "46955875f0676b2e640bfc59be235cf059857698cefbf7819fe068c03bb8f430",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20180923",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20180923-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20180923-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:00+00:00",
+      "bytes": 2960979,
+      "sha256": "dc1665a4af2171f3170a0b0a4f6d6ec59abbe9eaa8f47fd7d9ce1c18030f005c",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20181125",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20181125-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20181125-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:01+00:00",
+      "bytes": 2964168,
+      "sha256": "333b75dab1ce93597e57aeba75939c22d4696e354201593d898290d1dab08538",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20190210",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20190210-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20190210-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:03+00:00",
+      "bytes": 987399,
+      "sha256": "b0888c7032e25ad39c23a44810653bb326e115d833c1ed3f3e59e3247e21666d",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20190519",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20190519-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20190519-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:05+00:00",
+      "bytes": 1976003,
+      "sha256": "ed1df0434de8c3f7ede1c7aad17e5f24c4aca99ead676dda7d01c6f104f2e1e5",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20200209",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20200209-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20200209-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:06+00:00",
+      "bytes": 1974718,
+      "sha256": "70701ce1aa90e295bec8b8985635931a5113df826c888681c3085be85499bc3a",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20200927",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20200927-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20200927-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:08+00:00",
+      "bytes": 4945114,
+      "sha256": "f1d5b0296c98e8bbd3a6627e724d533dfc3609c221f84f7a9cdbe8e9dd4bf094",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20201129",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20201129-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20201129-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:09+00:00",
+      "bytes": 1976034,
+      "sha256": "fcc4f6959797cdc2518b76b43fb722c331388d6be8f0e18c025ed884011c5bba",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20210307",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20210307-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20210307-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:11+00:00",
+      "bytes": 2966278,
+      "sha256": "c63f83b797325c85db9544622f26715f45e759b26dc7ab4df6f8ec3b48170a7e",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20210613",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20210613-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20210613-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:13+00:00",
+      "bytes": 4948016,
+      "sha256": "7f160ca7b120f51f50142952c3545b258703726c10498edaafe43e3a666d6b53",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20210926",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20210926-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20210926-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:17+00:00",
+      "bytes": 1977438,
+      "sha256": "f00a5d895a43f2fe9edb6308691bc4ef3063ee40e3b7c2da4f62c6e6b4edac2d",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20211128",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20211128-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20211128-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:19+00:00",
+      "bytes": 2969677,
+      "sha256": "adbabc863cb7c804b9b3c3755c900961d0de4979d1650e7031c70ddd73209718",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20220213",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20220213-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20220213-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:20+00:00",
+      "bytes": 3952380,
+      "sha256": "8901364f7f7f75fd5022505b471f24a45984b7518d7b641b2b138fc644a32eaf",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20220515",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20220515-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20220515-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:22+00:00",
+      "bytes": 2962771,
+      "sha256": "632de5c74adcab4b89554be94dbb906168eea9f0db5b968f8f5522ac8650ea85",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20220925",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20220925-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20220925-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:24+00:00",
+      "bytes": 3955829,
+      "sha256": "2c40dcc8f234436e36932d0ae242de38cd622217d520c39312547b442d77b9a9",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20230618",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20230618-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20230618-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:25+00:00",
+      "bytes": 2964587,
+      "sha256": "a9dce3c30fbf859e2c801332d4559fdbf7b9593c7675ef2cb0a37a981a28c0fe",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20240303",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20240303-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20240303-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:27+00:00",
+      "bytes": 1978759,
+      "sha256": "8931fcc9358961f181593adf3582442111f341bb0b97e64d812a6dd2f405cd03",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20240609",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20240609-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20240609-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:29+00:00",
+      "bytes": 3953823,
+      "sha256": "7bf3e268c46ed9c19cf6fdd97611155e739381bd501acbf9678361365431bec1",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20240922",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20240922-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20240922-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:31+00:00",
+      "bytes": 1977268,
+      "sha256": "fb09870c326bfc9199e5b53d3f85b8387285fd59168dfafe7cadca24b3497668",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20241124",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20241124-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20241124-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:33+00:00",
+      "bytes": 3952953,
+      "sha256": "ad04ad35c9ecb6bebc08ac2b60942b06a368f641bdcb38262dbb78a611bb891d",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20250209",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20250209-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20250209-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:34+00:00",
+      "bytes": 987867,
+      "sha256": "8f233cbe90608a3635461c036033a9549515c6b21feb8c2134062252661e50c8",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20250928",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20250928-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20250928-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:36+00:00",
+      "bytes": 1977806,
+      "sha256": "f6d28110a13f9754e8b50d2288075e5f9a3aad4665d6128a0f93aad485f6fba3",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20251130",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20251130-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20251130-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:37+00:00",
+      "bytes": 1974808,
+      "sha256": "fb67ce111645b5ad3f65217cf71b05e84c47501858217ac6595ef4c9432e3d54",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20260308",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20260308-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20260308-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:39+00:00",
+      "bytes": 6171195,
+      "sha256": "e5432f8301cc5bcd233a29545f7492e09c08ef308795830d5e3ad911c31f1e31",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20260614",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20260614-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20260614-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:41+00:00",
+      "bytes": 2057822,
+      "sha256": "04a69f0d7b154ac63ee4a7090622b5808edbfc48c8862fbf366cd32293cc1b58",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20260927",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20260927-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20260927-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:42+00:00",
+      "bytes": 2056409,
+      "sha256": "a73eaa0b9571af73d1d65ec77a7f19f25ba99ca3a8b874e4a954a0c13820e737",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    },
+    {
+      "name": "A_20261129",
+      "url": "https://ogd-static.voteinfo-app.ch/v1/ogd/sd-t-17-02-20261129-eidgAbstimmung.json",
+      "local_path": "data/raw/vote_inventory/a/sd-t-17-02-20261129-eidgAbstimmung.json",
+      "fetched_at": "2026-12-03T16:59:44+00:00",
+      "bytes": 4112457,
+      "sha256": "8f46567ba3242ddb5a28936ec02f66f6babb67eda8ddefb5c24cd7ea49c89176",
+      "role": "A",
+      "licence": "https://opendata.swiss/terms-of-use#terms_ask"
+    }
+  ]
+}
