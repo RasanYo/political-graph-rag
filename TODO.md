@@ -2,7 +2,6 @@
 
 `[ ]` to do · `[.]` in progress · `[x]` done → moves to the list at the bottom.
 
-- [.] Inventory all federal votes since 2000 from Swissvotes, with party recommendations as ground truth
 - [ ] Fix the study window and votes per year so no single campaign dominates
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
@@ -14,6 +13,12 @@
 
 *Cut off at 3 months. Anything older lives in `DEVLOG.md`.*
 
+- [x] 2026-12-03 — Inventory all federal votes since 2000 from Swissvotes,
+      with party recommendations as ground truth — 243 proposals on 85 days
+      (2000-03-12 → 2026-11-29), results from BFS, recommendations of 46
+      actors from Swissvotes, cross-checked against BFS T 17.03.01.04 (2,700
+      of 2,839 cells agree). Four tables + raw files in Supabase, read back
+      identical. Sub-step 3 (visualisation) dropped.
 - [x] 2026-12-02 — Measure with three LLMs how each outlet depicts each actor —
       A-631 DE, with and without name masking; spec in
       `docs/tone_llm_spec.md`. 18,462 calls + 300 replicates, $8.16. Negative
