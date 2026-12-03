@@ -2,8 +2,8 @@
 
 `[ ]` to do · `[.]` in progress · `[x]` done → moves to the list at the bottom.
 
-- [ ] Fix the study window and votes per year so no single campaign dominates
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
+- [.] Test which relevance method (keywords, embeddings, full-text LLM) is good enough on the A-631 review — spec in `docs/relevance_method_test_spec.md`
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
 - [ ] Extract entities, link them to Wikidata, and tag each as vote actor or other
 - [ ] Score how each article depicts each entity it mentions, towards the actor only
@@ -13,6 +13,8 @@
 
 *Cut off at 3 months. Anything older lives in `DEVLOG.md`.*
 
+- [x] 2026-12-03 — Fix the study window: 2008–2026, every federal vote kept —
+      168 votes on 60 voting days (2008-02-24 → 2026-11-29).
 - [x] 2026-12-03 — Inventory all federal votes since 2000 from Swissvotes,
       with party recommendations as ground truth — 243 proposals on 85 days
       (2000-03-12 → 2026-11-29), results from BFS, recommendations of 46
