@@ -646,7 +646,10 @@ def main() -> None:
         "runtime_s": round(time.time() - started, 1),
     }
     DATA_OUT.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    OUT_JSON.write_text(
+        json.dumps(report, indent=2, ensure_ascii=False, default=lambda o: o.item())
+        + "\n"
+    )
     labels.drop(columns=["week"]).to_parquet(OUT_LABELS, index=False)
     assert not {"head", "subhead", "body", "text", "captions", "boxes"} & set(
         labels.columns
