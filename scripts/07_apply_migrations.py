@@ -1,11 +1,12 @@
-"""Apply supabase/migrations/*.sql in order, then smoke-test the tone tables.
+"""Apply supabase/migrations/*.sql in order, then smoke-test the tables.
 
     .venv/bin/python scripts/07_apply_migrations.py [--print-sql] [--pooler HOST]
 
-The migrations go over SUPABASE_CONNECTION_STRING (direct Postgres, local
-machine only). The smoke test then goes through the `supabase` client with the
+The migrations go over SUPABASE_CONNECTION_STRING (direct Postgres), from
+any machine that has it. The smoke test then goes through the `supabase` client with the
 secret key alone -- the path the remote tone run uses: insert a `_smoke` row
-into tone_runs, read it back, delete it.
+into tone_runs, read it back, delete it. It also checks that the four vote
+inventory tables exist and answer through the secret key.
 
 Every migration is idempotent, so the script reapplies all of them.
 `--pooler aws-1-eu-west-1.pooler.supabase.com` goes through the IPv4 session
@@ -29,6 +30,7 @@ from mediapos.remote_inputs import client
 
 MIGRATIONS = sorted((REPO_ROOT / "supabase" / "migrations").glob("*.sql"))
 SMOKE_ID = "_smoke"
+VOTE_TABLES = ("votes", "actors", "vote_results", "party_recommendations")
 
 
 def conninfo() -> dict[str, str]:
@@ -118,6 +120,11 @@ def smoke() -> None:
     left_runs = runs.select("run_id").eq("run_id", SMOKE_ID).execute().data
     assert left_calls == [] and left_runs == [], (left_calls, left_runs)
     print("  deleted; no _smoke row left in either table")
+
+    for name in VOTE_TABLES:
+        count = sb.table(name).select("*", count="exact", head=True).execute().count
+        assert count is not None, f"{name}: no count returned"
+        print(f"  {name} exists: {count:,} rows")
 
 
 def main() -> None:
