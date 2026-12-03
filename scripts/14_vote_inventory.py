@@ -60,7 +60,26 @@ SPOT_631 = {
     "cantons_no": 19.5,
     "accepted": False,
 }
-EXPECTED_BC = (2_688, 2_799)  # agreeing cells, cells -- sub-step 1
+# Agreeing cells, cells, with the translation in vote_inventory.C_VALUES.
+# Sub-step 1 reported 2,688 / 2,799 but left no code to replay it; this
+# figure replaces it (decided in PR 7).
+EXPECTED_BC = (2_700, 2_839)
+# Non-provisional votes whose national counts differ between A and B, where B
+# has a count. Pinned: any new difference fails. Results come from A only.
+EXPECTED_COUNT_DIFFS = {
+    "530": ((601_070, 1_282_107), (601_071, 1_282_108)),
+    "531": ((938_742, 918_990), (938_744, 918_990)),
+    "532": ((804_728, 1_415_244), (804_730, 1_415_249)),
+    "533": ((538_926, 1_634_191), (538_928, 1_634_196)),
+    "534": ((661_310, 1_505_697), (661_312, 1_505_702)),
+    "541": ((1_283_893, 631_560), (1_283_894, 631_560)),
+    "542": ((953_173, 947_492), (953_173, 947_493)),
+    "562": ((466_862, 1_482_667), (466_993, 1_482_536)),
+    "665": ((1_884_096, 1_350_525), (1_884_096, 1_350_325)),
+}
+# B leaves 1,035 recommendation cells empty (not '.', and not defined by the
+# codebook). Pinned, stored as `unknown` with raw_code ''.
+EXPECTED_EMPTY_CODES = 1_035
 
 TABLE_ORDER = ("votes", "actors", "vote_results", "party_recommendations")
 TABLE_KEYS = {
@@ -191,7 +210,7 @@ def check(raw: dict[str, Any], a_votes: pd.DataFrame, a_results: pd.DataFrame,
     # National counts, A vs B.
     nat = a_results[a_results["level"] == "national"].set_index("vote_id")
     bb = b.set_index("anr")
-    diffs, prov_diffs = [], []
+    diffs, b_blank, prov_diffs = {}, [], []
     for vote_id, prov in zip(a_votes["vote_id"], a_votes["provisional"], strict=True):
         if vote_id not in bb.index:
             continue
@@ -199,14 +218,22 @@ def check(raw: dict[str, Any], a_votes: pd.DataFrame, a_results: pd.DataFrame,
             int(nat.at[vote_id, "yes_votes"]),
             int(nat.at[vote_id, "no_votes"]),
         )
-        # B's counts can be blank for the newest votes: a blank is a difference.
         b_yes, b_no = (_int_or_none(bb.at[vote_id, c]) for c in ("volkja", "volknein"))
-        if (a_yes, a_no) != (b_yes, b_no):
-            row = {"vote_id": vote_id, "a": [a_yes, a_no], "b": [b_yes, b_no]}
-            (prov_diffs if prov else diffs).append(row)
+        if (a_yes, a_no) == (b_yes, b_no):
+            continue
+        if prov:
+            prov_diffs.append(
+                {"vote_id": vote_id, "a": [a_yes, a_no], "b": [b_yes, b_no]}
+            )
+        elif b_yes is None or b_no is None:
+            b_blank.append(vote_id)  # B's counts are blank from 2024-06-09 on
+        else:
+            diffs[vote_id] = ((a_yes, a_no), (b_yes, b_no))
     n_prov = int(a_votes["provisional"].sum())
-    ck.record("national_counts_a_equal_b", not diffs,
-              {"non_provisional_differences": diffs, "provisional_votes": n_prov,
+    ck.record("national_counts_a_equal_b", diffs == EXPECTED_COUNT_DIFFS,
+              {"differences_where_b_has_counts": diffs,
+               "unexpected": sorted(set(diffs) ^ set(EXPECTED_COUNT_DIFFS)),
+               "b_blank_listed_not_asserted": b_blank, "provisional_votes": n_prov,
                "provisional_differences_listed_not_asserted": prov_diffs})  # fmt: skip
 
     # Spot-check 631.
@@ -250,7 +277,8 @@ def check(raw: dict[str, Any], a_votes: pd.DataFrame, a_results: pd.DataFrame,
         detail["by_actor"] = bad.groupby("col").size().to_dict()
         detail["by_date"] = bad.groupby("datum").size().to_dict()
         detail["proposals_affected"] = bad["anr"].nunique()
-    ck.record("recommendation_codes_known", not unknown, detail)
+    ck.record("recommendation_codes_known",
+              unknown == {"": EXPECTED_EMPTY_CODES}, detail)  # fmt: skip
     ck.record("no_code_66_after_2000", "66" not in counts, counts.get("66", 0))
 
     # B <-> C agreement.

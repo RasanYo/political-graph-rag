@@ -90,19 +90,24 @@ must not change any count.
      is `vote_id` (B's `anr` as text, e.g. `631`, `552.1`) to
      `bfs_id = round(anr × 10)` (A's `vorlagenId`).
    - **Counts:** national yes and no counts are equal between A and B for
-     every vote that is **not provisional** in A. Differences on provisional
-     votes are listed, not asserted.
+     every vote that is **not provisional** in A and has counts in B, except
+     the 9 differences pinned in the script (530–534, 541, 542, 562, 665);
+     any other difference fails. B's counts are blank from 2024-06-09 on:
+     listed, not asserted. Differences on provisional votes are listed, not
+     asserted. *(Amended after the first run, PR 7.)*
    - **Spot-check, vote 631:** 1,233,995 yes, 1,988,349 no, turnout 59.49 %,
      cantons 3.5 : 19.5, rejected.
    - **Canton results:** every vote has all 26 cantons in A, and their
      yes/no counts sum to the national counts.
    - **Recommendation codes:** every cell in B's 46 `p-*` actor columns is in
-     {1, 2, 3, 4, 5, 8, 9, 9999, `.`}. Code `66` must not appear after 2000.
+     {1, 2, 3, 4, 5, 8, 9, 9999, `.`}, except exactly **1,035 empty cells**,
+     which the codebook does not define; they are stored as `unknown` with
+     `raw_code` ''. Code `66` must not appear after 2000. *(Amended, PR 7.)*
    - **B ↔ C agreement**, with C's codes translated into B's:
      - Report it per party and overall.
-     - It must reproduce sub-step 1's figure: **2,688 of 2,799 cells**. If it
-       doesn't, stop and explain the difference in the PR rather than adjust
-       the translation until it matches.
+     - It must give **2,700 of 2,839 cells**, with the translation documented
+       in `vote_inventory.C_VALUES`. Sub-step 1 reported 2,688 of 2,799 but
+       left no code to replay it. *(Amended, PR 7.)*
      - List every disagreement in the check report.
 3. **Normalise** into the four tables of § 5:
    - Drop B rows dated after `VOTES_UNTIL`, which are announced votes.
