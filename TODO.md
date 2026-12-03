@@ -2,7 +2,7 @@
 
 `[ ]` to do · `[.]` in progress · `[x]` done → moves to the list at the bottom.
 
-- [ ] Inventory all federal votes since 2000 from Swissvotes, with party recommendations as ground truth
+- [.] Inventory all federal votes since 2000 from Swissvotes, with party recommendations as ground truth
 - [ ] Fix the study window and votes per year so no single campaign dominates
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
