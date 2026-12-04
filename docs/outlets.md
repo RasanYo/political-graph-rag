@@ -1,7 +1,9 @@
 # The outlet set
 
-Status: chosen 2026-12-03, **pending the coverage check** (below). The
-machine-readable list is `data/out/outlets.csv`.
+Status: chosen 2026-12-03, **final for 2017–2026** since 2026-12-04: all 15
+outlets, the 4 reserves and Der Bund pass the coverage check (below), so no
+outlet is replaced. 2008–2016 is not checked yet. The machine-readable list is
+`data/out/outlets.csv`.
 
 We follow 15 outlets over the study window 2008–2026: 9 German-language and
 6 French-language. The set is built for variety in four respects: historical
@@ -92,6 +94,44 @@ in writing before those counts are read**, in the spec of the coverage check.
 
 An outlet that fails is replaced by the first reserve of the same kind and the
 same language. If there is none, it is dropped, and the report states the gap.
+
+### Verdict, 2026-12-04
+
+Run on the continuous pull (`docs/continuous_pull_spec.md`, § 8), months
+2017-01 → 2026-09, with the thresholds fixed in that spec before the counts
+were read: median ≥ 100 articles a month, no empty month, no run of 3 or more
+thin months (below 0.25 × the 13-month local median), at most 6 thin months.
+Every number below comes from `data/out/outlet_coverage.json`, written by
+`scripts/18_corpus_to_parquet.py`.
+
+| # | Outlet | Role | Series | Splice | Median / month | Thin months | Empty months | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Neue Zürcher Zeitung | core | `NZZ` | – | 1,371 | 0 | 0 | pass |
+| 2 | Le Temps | core | `TPS` | – | 1,215 | 0 | 0 | pass |
+| 3 | Tages-Anzeiger | core | `TA` | – | 1,505 | 0 | 0 | pass |
+| 4 | 24 heures | core | `HEU` | – | 1,278 | 0 | 0 | pass |
+| 5 | Tribune de Genève | core | `TDG` | – | 1,216 | 0 | 0 | pass |
+| 6 | Blick | core | `BLI` | – | 1,101 | 0 | 0 | pass |
+| 7 | Le Matin | core | `TLM → NNTLM` | 2018-08 | 2,004 | 0 | 0 | pass |
+| 8 | 20 Minuten | core | `ZWA → ZWAO` | 2026-01 | 1,454 | 0 | 0 | pass |
+| 9 | 20 minutes | core | `ZWAS → ZWSO` | 2026-01 | 1,226 | 0 | 0 | pass |
+| 10 | SRF | core | `SRF` | – | 2,485 | 0 | 0 | pass |
+| 11 | RTS | core | `RTS` | – | 1,033 | 0 | 0 | pass |
+| 12 | Aargauer Zeitung | core | `AZM` | – | 2,629 | 0 | 0 | pass |
+| 13 | Basler Zeitung | core | `BAZ` | – | 1,439 | 0 | 0 | pass |
+| 14 | Die Weltwoche | core | `WEW` | – | 271 | 0 | 0 | pass |
+| 15 | WOZ Die Wochenzeitung | core | `WOZ` | – | 149 | 0 | 0 | pass |
+| 16 | SonntagsBlick | reserve | `SBLI` | – | 374 | 0 | 0 | pass |
+| 17 | NZZ am Sonntag | reserve | `NZZS` | – | 396 | 0 | 0 | pass |
+| 18 | St. Galler Tagblatt | reserve | `SGT` | – | 1,840 | 0 | 0 | pass |
+| 19 | Le Matin Dimanche | reserve | `TLMD` | – | 316 | 0 | 0 | pass |
+| 20 | Der Bund | check | `BU` | – | 1,426 | 0 | 0 | pass |
+
+Every series passes with no thin month at all. What this does **not** show:
+2008–2016, which is outside the pull; and whether the online codes of
+20 Minuten / 20 minutes (`ZWAO`, `ZWSO`), present alongside the print codes
+for 108 months, should count before the 2026-01 splice. The series rule above
+leaves them out until then; that choice belongs to the vote filter.
 
 Reserve list, in order:
 

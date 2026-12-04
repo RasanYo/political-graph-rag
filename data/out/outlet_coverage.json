@@ -1,0 +1,501 @@
+{
+  "spec": "docs/continuous_pull_spec.md § 8",
+  "test_period": [
+    "2017-01",
+    "2026-09"
+  ],
+  "thresholds": {
+    "min_median": 100,
+    "local_median_months": 13,
+    "min_window_months": 7,
+    "thin_ratio": 0.25,
+    "fail_run_of": 3,
+    "max_thin": 6
+  },
+  "dates": "local calendar month of pubtime, as Swissdox filters",
+  "outlets": {
+    "Neue Zürcher Zeitung": {
+      "rank": 1,
+      "language": "de",
+      "group": "reference national daily",
+      "role": "core",
+      "codes": [
+        "NZZ"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 1371.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "Le Temps": {
+      "rank": 2,
+      "language": "fr",
+      "group": "reference national daily",
+      "role": "core",
+      "codes": [
+        "TPS"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 1215.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "Tages-Anzeiger": {
+      "rank": 3,
+      "language": "de",
+      "group": "metropolitan daily",
+      "role": "core",
+      "codes": [
+        "TA"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 1505.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "24 heures": {
+      "rank": 4,
+      "language": "fr",
+      "group": "metropolitan daily",
+      "role": "core",
+      "codes": [
+        "HEU"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 1278.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "Tribune de Genève": {
+      "rank": 5,
+      "language": "fr",
+      "group": "metropolitan daily",
+      "role": "core",
+      "codes": [
+        "TDG"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 1216.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "Blick": {
+      "rank": 6,
+      "language": "de",
+      "group": "tabloid",
+      "role": "core",
+      "codes": [
+        "BLI"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 1101.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "Le Matin": {
+      "rank": 7,
+      "language": "fr",
+      "group": "tabloid",
+      "role": "core",
+      "codes": [
+        "TLM",
+        "NNTLM"
+      ],
+      "splice_month": "2018-08",
+      "n_months": 117,
+      "M": 2004.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "20 Minuten": {
+      "rank": 8,
+      "language": "de",
+      "group": "free commuter",
+      "role": "core",
+      "codes": [
+        "ZWA",
+        "ZWAO"
+      ],
+      "splice_month": "2026-01",
+      "n_months": 117,
+      "M": 1454.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "20 minutes": {
+      "rank": 9,
+      "language": "fr",
+      "group": "free commuter",
+      "role": "core",
+      "codes": [
+        "ZWAS",
+        "ZWSO"
+      ],
+      "splice_month": "2026-01",
+      "n_months": 117,
+      "M": 1226.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "SRF": {
+      "rank": 10,
+      "language": "de",
+      "group": "public broadcaster",
+      "role": "core",
+      "codes": [
+        "SRF"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 2485.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "RTS": {
+      "rank": 11,
+      "language": "fr",
+      "group": "public broadcaster",
+      "role": "core",
+      "codes": [
+        "RTS"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 1033.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "Aargauer Zeitung": {
+      "rank": 12,
+      "language": "de",
+      "group": "regional press",
+      "role": "core",
+      "codes": [
+        "AZM"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 2629.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "Basler Zeitung": {
+      "rank": 13,
+      "language": "de",
+      "group": "outlet whose stance changed",
+      "role": "core",
+      "codes": [
+        "BAZ"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 1439.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "Die Weltwoche": {
+      "rank": 14,
+      "language": "de",
+      "group": "partisan weekly",
+      "role": "core",
+      "codes": [
+        "WEW"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 271.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "WOZ Die Wochenzeitung": {
+      "rank": 15,
+      "language": "de",
+      "group": "partisan weekly",
+      "role": "core",
+      "codes": [
+        "WOZ"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 149.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "SonntagsBlick": {
+      "rank": 16,
+      "language": "de",
+      "group": "Sunday tabloid",
+      "role": "reserve",
+      "codes": [
+        "SBLI"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 374.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "NZZ am Sonntag": {
+      "rank": 17,
+      "language": "de",
+      "group": "Sunday paper",
+      "role": "reserve",
+      "codes": [
+        "NZZS"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 396.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "St. Galler Tagblatt": {
+      "rank": 18,
+      "language": "de",
+      "group": "regional press",
+      "role": "reserve",
+      "codes": [
+        "SGT"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 1840.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "Le Matin Dimanche": {
+      "rank": 19,
+      "language": "fr",
+      "group": "Sunday paper",
+      "role": "reserve",
+      "codes": [
+        "TLMD"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 316.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    },
+    "Der Bund": {
+      "rank": 20,
+      "language": "de",
+      "group": "metropolitan daily",
+      "role": "check",
+      "codes": [
+        "BU"
+      ],
+      "splice_month": null,
+      "n_months": 117,
+      "M": 1426.0,
+      "zero_months": [],
+      "n_thin": 0,
+      "longest_thin_run": 0,
+      "thin_months": [],
+      "rules": {
+        "1_median_at_least_100": true,
+        "2_no_zero_month": true,
+        "3_no_run_of_3_thin": true,
+        "4_at_most_6_thin": true
+      },
+      "failed_rules": [],
+      "verdict": "pass"
+    }
+  }
+}

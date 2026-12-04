@@ -71,7 +71,7 @@ def build_query(
     date_from: date,
     date_to: date,
     sources: tuple[str, ...] = SOURCES,
-    languages: tuple[str, ...] = ("de", "fr"),
+    languages: tuple[str, ...] | None = ("de", "fr"),
     content: list[str] | None = None,
 ) -> str:
     """Build the YAML for one event's coverage window.
@@ -82,12 +82,17 @@ def build_query(
     query per event keeps each window's keywords separable; the API does accept
     several date ranges in one query, but `content` would then be global to all
     of them.
+
+    `sources` is the code list. `languages=None` leaves the language filter out
+    of the YAML, which the API reads as "every language"; the default keeps the
+    de/fr filter the event windows were pulled with.
     """
     query: dict[str, Any] = {
         "sources": list(sources),
         "dates": [{"from": date_from.isoformat(), "to": date_to.isoformat()}],
-        "languages": list(languages),
     }
+    if languages is not None:
+        query["languages"] = list(languages)
     if content:
         query["content"] = list(content)
     return yaml.safe_dump(
@@ -186,19 +191,26 @@ POLL_FIRST_SECONDS = 20
 POLL_MAX_SECONDS = 300
 
 
-def submit(yaml_text: str, *, name: str, comment: str = "") -> str:
+def submit(
+    yaml_text: str,
+    *,
+    name: str,
+    comment: str = "",
+    expiration_date: date | None = None,
+) -> str:
     """Submit a query for compilation. Returns the query id.
 
     This is the only call in the module that costs anything. `name` and
     `comment` are the only labels the account will carry afterwards, and the
     web UI auto-names queries by timestamp, which makes them unidentifiable --
-    so always set both.
+    so always set both. `expiration_date`, when given, is sent as
+    `expirationDate` (YYYY-MM-DD); left out, the server's default applies.
     """
+    data = {"query": yaml_text, "name": name, "comment": comment}
+    if expiration_date is not None:
+        data["expirationDate"] = expiration_date.isoformat()
     resp = requests.post(
-        f"{API_BASE}/query",
-        headers=_credentials(),
-        data={"query": yaml_text, "name": name, "comment": comment},
-        timeout=180,
+        f"{API_BASE}/query", headers=_credentials(), data=data, timeout=180
     )
     resp.raise_for_status()
     payload = resp.json()
