@@ -2,7 +2,7 @@
 
 `[ ]` to do · `[.]` in progress · `[x]` done → moves to the list at the bottom.
 
-- [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
+- [.] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
 - [ ] Analyse the yes/no depiction gap per outlet, census the other entities, then decide on Q2/Q3
 
