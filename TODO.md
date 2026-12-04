@@ -3,6 +3,7 @@
 `[ ]` to do · `[.]` in progress · `[x]` done → moves to the list at the bottom.
 
 - [ ] Fix the study window and votes per year so no single campaign dominates
+- [.] Pull every article of the outlet set continuously, 2017-01 → 2026-11, and store it as Parquet and in Supabase — `docs/continuous_pull_spec.md`
 - [ ] Check per-year Swissdox coverage of the 15 outlets in `docs/outlets.md`, thresholds written before the counts
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
