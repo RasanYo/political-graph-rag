@@ -7068,5 +7068,173 @@
       "n_rows_of_repeated_ids": 871,
       "out_of_bounds_by_code": {}
     }
+  },
+  "2026Q4": {
+    "quarter": "2026Q4",
+    "state": "done",
+    "date_from": "2026-10-01",
+    "date_to": "2026-12-02",
+    "query_name": "mediapos-cont-2026Q4-until20261202",
+    "query_id": "a699e92a-df65-4831-9f28-3d2426438d6e",
+    "query_yaml": "query:\n  sources:\n  - NZZ\n  - TPS\n  - TA\n  - HEU\n  - TDG\n  - BLI\n  - TLM\n  - NNTLM\n  - ZWA\n  - ZWAO\n  - ZWAS\n  - ZWSO\n  - SRF\n  - RTS\n  - AZM\n  - BAZ\n  - WEW\n  - WOZ\n  - SBLI\n  - NZZS\n  - SGT\n  - TLMD\n  - BU\n  dates:\n  - from: '2026-10-01'\n    to: '2026-12-02'\nresult:\n  format: TSV\n  maxResults: 1000000\n  columns:\n  - id\n  - pubtime\n  - medium_code\n  - medium_name\n  - rubric\n  - regional\n  - doctype\n  - doctype_description\n  - language\n  - char_count\n  - dateline\n  - head\n  - subhead\n  - article_link\n  - content_id\n  - content\nversion: 1.2\n",
+    "codes": [
+      "NZZ",
+      "TPS",
+      "TA",
+      "HEU",
+      "TDG",
+      "BLI",
+      "TLM",
+      "NNTLM",
+      "ZWA",
+      "ZWAO",
+      "ZWAS",
+      "ZWSO",
+      "SRF",
+      "RTS",
+      "AZM",
+      "BAZ",
+      "WEW",
+      "WOZ",
+      "SBLI",
+      "NZZS",
+      "SGT",
+      "TLMD",
+      "BU"
+    ],
+    "submitted_at": "2026-12-04T03:00:34+00:00",
+    "expiration_date": "2027-02-02",
+    "git_commit": "7d927286f03b7a656b7b8952eddf64fb0e69fb7b",
+    "added_on": "2026-12-04T04:00:33.457209",
+    "finished_on": "2026-12-04T04:01:19.250803",
+    "actual_results": 49770,
+    "n_articles": 49770,
+    "truncated": false,
+    "archive_bytes": 62241488,
+    "archive_sha256": "e922896b9ddf2ae6cda67fd2bea20d733d5ba457c098b1b6ad5a2a08c0b67a55",
+    "local_path": "data/corpus/continuous/2026Q4.tsv.xz",
+    "downloaded_at": "2026-12-04T03:01:42+00:00",
+    "measured": {
+      "n_articles": 49770,
+      "by_code_month": {
+        "AZM": {
+          "2026-10": 2924,
+          "2026-11": 2851,
+          "2026-12": 207
+        },
+        "BAZ": {
+          "2026-10": 1065,
+          "2026-11": 1030,
+          "2026-12": 89
+        },
+        "BLI": {
+          "2026-10": 1008,
+          "2026-11": 904,
+          "2026-12": 70
+        },
+        "BU": {
+          "2026-10": 1277,
+          "2026-11": 1209,
+          "2026-12": 95
+        },
+        "HEU": {
+          "2026-10": 1070,
+          "2026-11": 975,
+          "2026-12": 82
+        },
+        "NNTLM": {
+          "2026-10": 1278,
+          "2026-11": 1344,
+          "2026-12": 110
+        },
+        "NZZ": {
+          "2026-10": 1291,
+          "2026-11": 1170,
+          "2026-12": 96
+        },
+        "NZZS": {
+          "2026-10": 303,
+          "2026-11": 446
+        },
+        "RTS": {
+          "2026-10": 1057,
+          "2026-11": 1027,
+          "2026-12": 76
+        },
+        "SBLI": {
+          "2026-10": 269,
+          "2026-11": 280
+        },
+        "SGT": {
+          "2026-10": 1765,
+          "2026-11": 1597,
+          "2026-12": 121
+        },
+        "SRF": {
+          "2026-10": 2605,
+          "2026-11": 2684,
+          "2026-12": 194
+        },
+        "TA": {
+          "2026-10": 1232,
+          "2026-11": 1131,
+          "2026-12": 96
+        },
+        "TDG": {
+          "2026-10": 1125,
+          "2026-11": 1012,
+          "2026-12": 84
+        },
+        "TLMD": {
+          "2026-10": 242,
+          "2026-11": 313
+        },
+        "TPS": {
+          "2026-10": 1270,
+          "2026-11": 1167,
+          "2026-12": 83
+        },
+        "WEW": {
+          "2026-10": 305,
+          "2026-11": 243
+        },
+        "WOZ": {
+          "2026-10": 166,
+          "2026-11": 146
+        },
+        "ZWAO": {
+          "2026-10": 2060,
+          "2026-11": 1916,
+          "2026-12": 156
+        },
+        "ZWSO": {
+          "2026-10": 2139,
+          "2026-11": 2144,
+          "2026-12": 171
+        }
+      },
+      "by_language": {
+        "de": 33001,
+        "fr": 16769
+      },
+      "by_doctype": {
+        "WWE": 18961,
+        "PND": 15500,
+        "PRD": 12596,
+        "PJO": 2713
+      },
+      "local_date_min": "2026-10-01",
+      "local_date_max": "2026-12-02",
+      "codes_absent": [
+        "TLM",
+        "ZWA",
+        "ZWAS"
+      ],
+      "codes_unexpected": [],
+      "n_ids": 49519,
+      "n_repeated_ids": 244,
+      "n_rows_of_repeated_ids": 495,
+      "out_of_bounds_by_code": {}
+    }
   }
 }

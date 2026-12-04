@@ -60,6 +60,9 @@ bucket, downloaded back and hashed, and its counts written to two tables.
 
 **The result**
 
+- *Amended the same day:* `PULL_UNTIL` moved to 2026-12-02 so the window of
+  the last voting day (2026-11-29, J+3) is whole; 2026Q4 was pulled again
+  (+1,730 articles for Dec 1–2, Oct–Nov identical), now 3,731,269 articles.
 - 3,729,539 articles, 4.08 GB of `.tsv.xz`, 5.0 GB of Parquet, every quarter
   far below the 1 M cap (max 134,271). The spec's estimate (3.75 M) held.
 - Hard checks pass: 23 known codes; 40 contiguous quarters; no truncation;

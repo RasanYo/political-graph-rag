@@ -1,6 +1,6 @@
 {
-  "created_at": "2026-12-04T02:23:51+00:00",
-  "git_commit": "5f9235e11b3869ec0d080e4ef84a214be26c7c90",
+  "created_at": "2026-12-04T03:47:46+00:00",
+  "git_commit": "7d927286f03b7a656b7b8952eddf64fb0e69fb7b",
   "git_dirty_code": [],
   "dates": "local calendar date of pubtime, as Swissdox filters",
   "checks": {
@@ -12,7 +12,7 @@
     "2_completeness": {
       "hard": true,
       "passed": true,
-      "detail": "40/40 quarters done, 2017-01-01 -> 2026-11-30, contiguous"
+      "detail": "40/40 quarters done, 2017-01-01 -> 2026-12-02, contiguous"
     },
     "3_truncation": {
       "hard": true,
@@ -27,7 +27,7 @@
     "4b_parquet_rows": {
       "hard": true,
       "passed": true,
-      "detail": "3,729,539 rows; parquet == archive == receipt in 40/40 quarters"
+      "detail": "3,731,269 rows; parquet == archive == receipt in 40/40 quarters"
     },
     "5_bounds": {
       "hard": true,
@@ -2877,8 +2877,8 @@
         "n_rows_of_repeated_ids": 871
       },
       "2026Q4": {
-        "n_repeated_ids": 234,
-        "n_rows_of_repeated_ids": 475
+        "n_repeated_ids": 244,
+        "n_rows_of_repeated_ids": 495
       }
     },
     "splices": {

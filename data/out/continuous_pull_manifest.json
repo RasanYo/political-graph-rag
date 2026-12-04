@@ -1,10 +1,10 @@
 {
-  "created_at": "2026-12-04T02:23:51+00:00",
-  "git_commit": "5f9235e11b3869ec0d080e4ef84a214be26c7c90",
+  "created_at": "2026-12-04T03:47:46+00:00",
+  "git_commit": "7d927286f03b7a656b7b8952eddf64fb0e69fb7b",
   "git_dirty_code": [],
   "spec": "docs/continuous_pull_spec.md",
   "pull_from": "2017-01-01",
-  "pull_until": "2026-11-30",
+  "pull_until": "2026-12-02",
   "codes": [
     "NZZ",
     "TPS",
@@ -32,9 +32,9 @@
   ],
   "bucket": "corpus",
   "parser_version": "split_content@b3c9183773ee",
-  "n_articles": 3729539,
-  "archive_bytes": 4076558228,
-  "parquet_bytes": 5302350633,
+  "n_articles": 3731269,
+  "archive_bytes": 4078573812,
+  "parquet_bytes": 5304915571,
   "quarters": {
     "2017Q1": {
       "date_from": "2017-01-01",
@@ -545,14 +545,14 @@
     },
     "2026Q4": {
       "date_from": "2026-10-01",
-      "date_to": "2026-11-30",
-      "query_id": "b97ad1cc-7159-401e-b3b2-8d96e9afbb80",
-      "n_articles": 48040,
-      "archive_bytes": 60225904,
-      "archive_sha256": "cabc89148dbb3e3f5addfc28d6f12a9001f41092c79ac75a96f30defcfb0a7aa",
-      "parquet_rows": 48040,
-      "parquet_bytes": 77737422,
-      "parquet_sha256": "fada093c94d6f67cab756b1aba79667ad7fb229ddfb909b18b18e1400ef07545",
+      "date_to": "2026-12-02",
+      "query_id": "a699e92a-df65-4831-9f28-3d2426438d6e",
+      "n_articles": 49770,
+      "archive_bytes": 62241488,
+      "archive_sha256": "e922896b9ddf2ae6cda67fd2bea20d733d5ba457c098b1b6ad5a2a08c0b67a55",
+      "parquet_rows": 49770,
+      "parquet_bytes": 80302360,
+      "parquet_sha256": "63970750473625501614468a0330a2e1f35d1a7049df4f1b22290b0d686a54d4",
       "parser_version": "split_content@b3c9183773ee",
       "storage_path": "corpus/parquet/2026Q4.parquet"
     }
