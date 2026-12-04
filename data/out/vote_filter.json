@@ -5318,5 +5318,11 @@
     "full_usd": 3.4286,
     "keywords_usd": 0.5004,
     "wall_clock_h": 0.84
+  },
+  "user_decision": {
+    "date": "2026-12-04",
+    "decision": "The user accepts the exploratory labels (Haiku 5.5, cut 4,000, prompt v2) as the vote filter for 2020-2024, knowing they fail the recall bar on the A-631 test half (0.849 < 0.85).",
+    "verdict_unchanged": "The spec's verdict stays 'no candidate passes the bar'. The labels carry no validated precision/recall; any claim in the report still needs a stratified hand-labelled sample.",
+    "labels": "data/out/vote_filter_labels_exploratory.parquet"
   }
 }

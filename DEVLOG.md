@@ -97,9 +97,10 @@ Cost $6.61 (keywords 0.50, validation 2.68 of 5, full run and probe 3.43 of
 
 **Decisions to keep**
 
-- The exploratory labels are usable for profiling, not for a claim: they carry
-  no validated precision or recall, and the measured recall sits just under
-  the bar on one German vote.
+- **The user accepted the exploratory labels as the vote filter for
+  2020–2024**, knowing they miss the recall bar (0.849 < 0.85). The verdict
+  is not rewritten: the labels carry no validated precision or recall, and
+  the report cannot claim one without a hand-labelled sample.
 - Paired proposals are the main weakness of "main subject, roundups excluded":
   twin initiatives covered together lose most of their articles. Any count for
   such a pair must say so, or be reported for the pair.
