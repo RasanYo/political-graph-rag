@@ -101,10 +101,19 @@ class Quarter:
 
     @property
     def name(self) -> str:
+        # Swissdox query names are unique per account. A quarter cut short by
+        # PULL_UNTIL carries its end date, so moving the bound gives a new name.
+        natural_end = quarter_start(*_next(self.year, self.n)) - timedelta(days=1)
+        if self.date_to != natural_end:
+            return f"{NAME_PREFIX}{self.label}-until{self.date_to:%Y%m%d}"
         return f"{NAME_PREFIX}{self.label}"
 
     def contains(self, day: date) -> bool:
         return self.date_from <= day <= self.date_to
+
+
+def _next(year: int, n: int) -> tuple[int, int]:
+    return (year + 1, 1) if n == 4 else (year, n + 1)
 
 
 def quarter_start(year: int, n: int) -> date:
