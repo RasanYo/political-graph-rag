@@ -38,6 +38,59 @@ Omettre si aucun.]
 
 ---
 
+## 2026-12-04 — Weekly keyword-hit profile per outlet around every vote, 2018-2026
+
+**What we wanted**
+
+Before selecting votes, see who covers which vote and when. The vote-filter
+labels cannot answer it: they stop at J-56 .. J+3 and cover 2020-2024 only.
+
+**How we went about it**
+
+Scanned the whole Parquet corpus with the frozen stage-1 keyword lists over
+weeks -20 .. +5 around each of the 28 voting days that have a list (80
+proposals), for the 15 core outlets. Per outlet and week: hits anywhere,
+hits in head or subhead, and every article the outlet published (the
+baseline). A notebook reads only those counts and shows them as raw counts,
+timing (share of the outlet's own hits) and attention (share of its output):
+heatmaps, small multiples, a ridgeline, 4-week blocks, and outlets x proposals.
+Prototyped on synthetic counts while the scan ran, then run on the real ones.
+
+**The result**
+
+`data/out/vote_coverage_profile.parquet` (42,120 rows, no text) and its
+manifest; notebook 04. Rerun from the committed script gives the same sha256.
+Three consistency checks pass (head <= any <= total; the day's union lies
+between the max and the sum of its proposals). 82 outlet-weeks have no article
+at all: WOZ and Weltwoche holiday weeks, not archive holes.
+
+The trap: a keyword hit is not an article about the vote. Two proposals are
+inflated by short keywords that let letters follow them: E-ID (2025-09-28,
+8,208 hits, 4.5 % in headlines, German only: 2,558 de vs 69 fr in weeks
+-8..-1) and the film law (2022-05-15, `FiG`, 7,342 hits, 3.6 %). The two
+weeklies lead attention on almost every vote, partly because their
+denominator is small (36 and 64 articles a week).
+
+**Decisions to keep**
+
+- Keyword hits, not the vote-filter labels: wider window and every year, at
+  the price of noise far from the vote. Hits in head or subhead are kept as
+  the stricter signal.
+- Weeks counted from the voting Sunday, not calendar months, so a vote on the
+  3rd and one on the 25th line up. Months are four-week blocks that never
+  straddle the voting day.
+- The keyword lists stay frozen; inflation is flagged in the notebook's trust
+  table, not fixed.
+
+**Deferred, on purpose**
+
+Fixing the over-matching keywords, and any vote-selection criterion: the next
+task fixes its criteria before reading the outlets x proposals figure.
+
+**Commits:** `76ac520`, `c593aea`
+
+---
+
 ## 2026-12-04 — Itemised, masked depiction of the 2021 vote actors: the gate passes only for a two-item index; the six-item index fails
 
 **What we wanted**
