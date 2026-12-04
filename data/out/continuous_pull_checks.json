@@ -1,0 +1,3645 @@
+{
+  "created_at": "2026-12-04T02:23:51+00:00",
+  "git_commit": "5f9235e11b3869ec0d080e4ef84a214be26c7c90",
+  "git_dirty_code": [],
+  "dates": "local calendar date of pubtime, as Swissdox filters",
+  "checks": {
+    "1_codes": {
+      "hard": true,
+      "passed": true,
+      "detail": "23 codes in sources list"
+    },
+    "2_completeness": {
+      "hard": true,
+      "passed": true,
+      "detail": "40/40 quarters done, 2017-01-01 -> 2026-11-30, contiguous"
+    },
+    "3_truncation": {
+      "hard": true,
+      "passed": true,
+      "detail": "max 134,271 < maxResults 1,000,000"
+    },
+    "4a_archive_sha256": {
+      "hard": true,
+      "passed": true,
+      "detail": "40/40 archives match"
+    },
+    "4b_parquet_rows": {
+      "hard": true,
+      "passed": true,
+      "detail": "3,729,539 rows; parquet == archive == receipt in 40/40 quarters"
+    },
+    "5_bounds": {
+      "hard": true,
+      "passed": true,
+      "detail": "0 rows outside their quarter (local date)"
+    },
+    "6_reproducibility": {
+      "hard": false,
+      "passed": true,
+      "detail": "19 windows, 805 days, de/fr rows: 2 code x window differences above 1%",
+      "report": {
+        "n_windows": 19,
+        "n_days": 805,
+        "languages_compared": [
+          "de",
+          "fr"
+        ],
+        "threshold": 0.01,
+        "n_flagged": 2,
+        "flagged": [
+          {
+            "window": "2023-02-17_2023-04-02",
+            "code": "NZZ",
+            "old": 1606,
+            "new": 1988,
+            "diff": 382,
+            "rel": 0.23785803237858033
+          },
+          {
+            "window": "2023-02-17_2023-04-02",
+            "code": "NZZS",
+            "old": 408,
+            "new": 624,
+            "diff": 216,
+            "rel": 0.5294117647058824
+          }
+        ],
+        "windows": {
+          "2018-07-05_2018-08-18": {
+            "NZZ": {
+              "old": 3463,
+              "new": 3463,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1506,
+              "new": 1506,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2753,
+              "new": 2753,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 2280,
+              "new": 2280,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 1846,
+              "new": 1846,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1778,
+              "new": 1778,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 462,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 3960,
+              "new": 3960,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 3067,
+              "new": 3067,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 3843,
+              "new": 3843,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 2454,
+              "new": 2454,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 5216,
+              "new": 5216,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3253,
+              "new": 3253,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1633,
+              "new": 1633,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 2777,
+              "new": 2777,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 3980,
+              "new": 3980,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 347,
+              "new": 347,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 168,
+              "new": 168,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 539,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 660,
+              "new": 660,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 3408,
+              "new": 3408,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 476,
+              "new": 476,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2487,
+              "new": 2487,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2018-11-05_2018-12-19": {
+            "NZZ": {
+              "old": 3598,
+              "new": 3598,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1854,
+              "new": 1854,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 3075,
+              "new": 3075,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 2737,
+              "new": 2737,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 2438,
+              "new": 2438,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1867,
+              "new": 1867,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 4159,
+              "new": 4159,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 3194,
+              "new": 3194,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 3232,
+              "new": 3232,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 2668,
+              "new": 2668,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 5316,
+              "new": 5316,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3614,
+              "new": 3614,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1400,
+              "new": 1400,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 4295,
+              "new": 4295,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 4318,
+              "new": 4318,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 417,
+              "new": 417,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 245,
+              "new": 245,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 589,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 755,
+              "new": 755,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 4107,
+              "new": 4107,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 739,
+              "new": 739,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2629,
+              "new": 2629,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2019-04-19_2019-06-02": {
+            "NZZ": {
+              "old": 2928,
+              "new": 2928,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1805,
+              "new": 1805,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2680,
+              "new": 2680,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 2487,
+              "new": 2487,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 2107,
+              "new": 2107,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1591,
+              "new": 1591,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 4346,
+              "new": 4346,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 2596,
+              "new": 2596,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 3070,
+              "new": 3070,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 2257,
+              "new": 2257,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 5327,
+              "new": 5327,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 4605,
+              "new": 4605,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1405,
+              "new": 1405,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 3586,
+              "new": 3586,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2589,
+              "new": 2589,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 338,
+              "new": 338,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 230,
+              "new": 230,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 661,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 833,
+              "new": 833,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 3717,
+              "new": 3717,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 743,
+              "new": 743,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2261,
+              "new": 2261,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2019-05-15_2019-06-28": {
+            "NZZ": {
+              "old": 3155,
+              "new": 3155,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1824,
+              "new": 1824,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2902,
+              "new": 2902,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 2589,
+              "new": 2589,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 2268,
+              "new": 2268,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1717,
+              "new": 1717,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 4380,
+              "new": 4380,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 2996,
+              "new": 2996,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 3271,
+              "new": 3271,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 2633,
+              "new": 2633,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 5544,
+              "new": 5544,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 4921,
+              "new": 4921,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1382,
+              "new": 1382,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 4094,
+              "new": 4094,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2855,
+              "new": 2855,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 395,
+              "new": 395,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 267,
+              "new": 267,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 589,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 726,
+              "new": 726,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 3775,
+              "new": 3775,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 655,
+              "new": 655,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2450,
+              "new": 2450,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2019-11-11_2019-12-25": {
+            "NZZ": {
+              "old": 3040,
+              "new": 3040,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1843,
+              "new": 1843,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2848,
+              "new": 2848,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 2395,
+              "new": 2395,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 2086,
+              "new": 2086,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1788,
+              "new": 1788,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 4368,
+              "new": 4368,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 2788,
+              "new": 2788,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 3095,
+              "new": 3095,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 2462,
+              "new": 2462,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 5812,
+              "new": 5812,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3656,
+              "new": 3656,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1808,
+              "new": 1808,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 3595,
+              "new": 3595,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2815,
+              "new": 2815,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 411,
+              "new": 411,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 225,
+              "new": 225,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 609,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 637,
+              "new": 637,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 3837,
+              "new": 3837,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 691,
+              "new": 691,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2468,
+              "new": 2468,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2020-01-01_2020-02-14": {
+            "NZZ": {
+              "old": 2937,
+              "new": 2937,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1689,
+              "new": 1689,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2715,
+              "new": 2715,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 2288,
+              "new": 2288,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 2032,
+              "new": 2032,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1704,
+              "new": 1704,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 4425,
+              "new": 4425,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 2910,
+              "new": 2910,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 2759,
+              "new": 2759,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 2358,
+              "new": 2358,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 5608,
+              "new": 5608,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3770,
+              "new": 3770,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1863,
+              "new": 1863,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 4407,
+              "new": 4407,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2744,
+              "new": 2744,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 365,
+              "new": 365,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 233,
+              "new": 233,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 539,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 583,
+              "new": 583,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 3590,
+              "new": 3590,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 586,
+              "new": 586,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2340,
+              "new": 2340,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2020-08-28_2020-10-11": {
+            "NZZ": {
+              "old": 2082,
+              "new": 2082,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1711,
+              "new": 1711,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2495,
+              "new": 2495,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 1915,
+              "new": 1915,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 1841,
+              "new": 1841,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1624,
+              "new": 1624,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 4439,
+              "new": 4439,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 1947,
+              "new": 1947,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 3148,
+              "new": 3148,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 1634,
+              "new": 1634,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 5004,
+              "new": 5004,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3602,
+              "new": 3602,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1422,
+              "new": 1422,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 4575,
+              "new": 4575,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2237,
+              "new": 2237,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 395,
+              "new": 395,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 234,
+              "new": 234,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 644,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 649,
+              "new": 649,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 2794,
+              "new": 2794,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 518,
+              "new": 518,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2187,
+              "new": 2187,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2020-10-04_2020-11-17": {
+            "NZZ": {
+              "old": 2125,
+              "new": 2125,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1642,
+              "new": 1642,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2425,
+              "new": 2425,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 1831,
+              "new": 1831,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 1777,
+              "new": 1777,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1608,
+              "new": 1608,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 3961,
+              "new": 3961,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 2102,
+              "new": 2102,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 3217,
+              "new": 3217,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 1728,
+              "new": 1728,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 4567,
+              "new": 4567,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3270,
+              "new": 3270,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1317,
+              "new": 1317,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 4455,
+              "new": 4455,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2250,
+              "new": 2250,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 422,
+              "new": 422,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 219,
+              "new": 219,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 621,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 580,
+              "new": 580,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 2646,
+              "new": 2646,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 501,
+              "new": 501,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2187,
+              "new": 2187,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2020-10-30_2020-12-13": {
+            "NZZ": {
+              "old": 2176,
+              "new": 2176,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1499,
+              "new": 1499,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2453,
+              "new": 2453,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 1903,
+              "new": 1903,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 1824,
+              "new": 1824,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1625,
+              "new": 1625,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 3976,
+              "new": 3976,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 2030,
+              "new": 2030,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 3067,
+              "new": 3067,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 1771,
+              "new": 1771,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 4682,
+              "new": 4682,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3330,
+              "new": 3330,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1272,
+              "new": 1272,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 4735,
+              "new": 4735,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2298,
+              "new": 2298,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 393,
+              "new": 393,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 220,
+              "new": 220,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 639,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 594,
+              "new": 594,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 2726,
+              "new": 2726,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 499,
+              "new": 499,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2188,
+              "new": 2188,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2021-05-14_2021-06-27": {
+            "NZZ": {
+              "old": 2168,
+              "new": 2168,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1800,
+              "new": 1800,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2426,
+              "new": 2426,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 2051,
+              "new": 2051,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 2071,
+              "new": 2071,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1691,
+              "new": 1691,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 3576,
+              "new": 3576,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 2007,
+              "new": 2007,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 2928,
+              "new": 2928,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 1844,
+              "new": 1844,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 3870,
+              "new": 3870,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3544,
+              "new": 3544,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1517,
+              "new": 1517,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 5312,
+              "new": 5312,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2293,
+              "new": 2293,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 405,
+              "new": 405,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 214,
+              "new": 214,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 734,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 763,
+              "new": 763,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 2940,
+              "new": 2940,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 666,
+              "new": 666,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2218,
+              "new": 2218,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2021-10-29_2021-12-12": {
+            "NZZ": {
+              "old": 2125,
+              "new": 2125,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1998,
+              "new": 1998,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2224,
+              "new": 2224,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 1909,
+              "new": 1909,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 1973,
+              "new": 1973,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1612,
+              "new": 1612,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 3689,
+              "new": 3689,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 2046,
+              "new": 2046,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 2688,
+              "new": 2688,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 1715,
+              "new": 1715,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 4082,
+              "new": 4082,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3533,
+              "new": 3533,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1444,
+              "new": 1445,
+              "diff": 1,
+              "rel": 0.0006925207756232687
+            },
+            "AZM": {
+              "old": 4535,
+              "new": 4535,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2088,
+              "new": 2088,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 429,
+              "new": 429,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 225,
+              "new": 225,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 734,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 647,
+              "new": 647,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 2656,
+              "new": 2656,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 519,
+              "new": 519,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2088,
+              "new": 2088,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2022-01-14_2022-02-27": {
+            "NZZ": {
+              "old": 2088,
+              "new": 2088,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 2046,
+              "new": 2046,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2198,
+              "new": 2198,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 1769,
+              "new": 1769,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 1759,
+              "new": 1759,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1699,
+              "new": 1699,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 3570,
+              "new": 3570,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 2060,
+              "new": 2060,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 2644,
+              "new": 2644,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 1822,
+              "new": 1822,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 4035,
+              "new": 4035,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3799,
+              "new": 3799,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1639,
+              "new": 1639,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 4173,
+              "new": 4173,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2064,
+              "new": 2064,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 480,
+              "new": 480,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 226,
+              "new": 226,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 709,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 567,
+              "new": 567,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 2846,
+              "new": 2846,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 573,
+              "new": 573,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2163,
+              "new": 2163,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2022-08-26_2022-10-09": {
+            "NZZ": {
+              "old": 1997,
+              "new": 1997,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 2190,
+              "new": 2190,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2166,
+              "new": 2166,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 2004,
+              "new": 2004,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 1968,
+              "new": 1968,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1541,
+              "new": 1541,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 3258,
+              "new": 3258,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 2012,
+              "new": 2012,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 2488,
+              "new": 2488,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 1704,
+              "new": 1704,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 3587,
+              "new": 3587,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3625,
+              "new": 3625,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1676,
+              "new": 1676,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 4281,
+              "new": 4281,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2054,
+              "new": 2054,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 451,
+              "new": 451,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 230,
+              "new": 230,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 963,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 648,
+              "new": 648,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 2929,
+              "new": 2929,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 522,
+              "new": 522,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2107,
+              "new": 2107,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2022-11-07_2022-12-21": {
+            "NZZ": {
+              "old": 2029,
+              "new": 2029,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 2129,
+              "new": 2129,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2263,
+              "new": 2263,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 2103,
+              "new": 2103,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 2073,
+              "new": 2073,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1780,
+              "new": 1780,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 3663,
+              "new": 3663,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 2104,
+              "new": 2104,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 2877,
+              "new": 2877,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 1842,
+              "new": 1842,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 4145,
+              "new": 4145,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3470,
+              "new": 3470,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1786,
+              "new": 1786,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 4142,
+              "new": 4142,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2190,
+              "new": 2190,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 470,
+              "new": 470,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 228,
+              "new": 228,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 592,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 609,
+              "new": 609,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 2713,
+              "new": 2713,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 454,
+              "new": 454,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2215,
+              "new": 2215,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2023-01-07_2023-02-20": {
+            "NZZ": {
+              "old": 1955,
+              "new": 1955,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1979,
+              "new": 1979,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2095,
+              "new": 2095,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 1942,
+              "new": 1942,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 1881,
+              "new": 1881,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1781,
+              "new": 1781,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 3507,
+              "new": 3507,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 1833,
+              "new": 1833,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 2800,
+              "new": 2800,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 1643,
+              "new": 1643,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 3945,
+              "new": 3945,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3572,
+              "new": 3572,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1644,
+              "new": 1644,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 3852,
+              "new": 3852,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2119,
+              "new": 2119,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 451,
+              "new": 451,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 234,
+              "new": 234,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 555,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 561,
+              "new": 561,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 2599,
+              "new": 2599,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 489,
+              "new": 489,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2063,
+              "new": 2063,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2023-02-17_2023-04-02": {
+            "NZZ": {
+              "old": 1606,
+              "new": 1988,
+              "diff": 382,
+              "rel": 0.23785803237858033
+            },
+            "TPS": {
+              "old": 2010,
+              "new": 2010,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 1999,
+              "new": 1999,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 1961,
+              "new": 1961,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 1863,
+              "new": 1863,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1733,
+              "new": 1733,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 3544,
+              "new": 3544,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 1873,
+              "new": 1873,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 2765,
+              "new": 2765,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 1678,
+              "new": 1678,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 4033,
+              "new": 4033,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3517,
+              "new": 3517,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1669,
+              "new": 1669,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 3306,
+              "new": 3306,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2021,
+              "new": 2021,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 451,
+              "new": 451,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 231,
+              "new": 231,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 576,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 408,
+              "new": 624,
+              "diff": 216,
+              "rel": 0.5294117647058824
+            },
+            "SGT": {
+              "old": 2167,
+              "new": 2167,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 474,
+              "new": 474,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2067,
+              "new": 2067,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2023-11-13_2023-12-27": {
+            "NZZ": {
+              "old": 1882,
+              "new": 1882,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1923,
+              "new": 1923,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 1944,
+              "new": 1944,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 1882,
+              "new": 1882,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 1770,
+              "new": 1770,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1518,
+              "new": 1518,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 826,
+              "new": 826,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 2096,
+              "new": 2096,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 3054,
+              "new": 3054,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 1537,
+              "new": 1537,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 3528,
+              "new": 3528,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3542,
+              "new": 3542,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1412,
+              "new": 1412,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 3869,
+              "new": 3869,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 1996,
+              "new": 1996,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 426,
+              "new": 426,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 211,
+              "new": 211,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 564,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 490,
+              "new": 490,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 2493,
+              "new": 2493,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 367,
+              "new": 367,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2017,
+              "new": 2017,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2024-02-02_2024-03-17": {
+            "NZZ": {
+              "old": 1935,
+              "new": 1935,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1997,
+              "new": 1997,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 2000,
+              "new": 2000,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 1916,
+              "new": 1916,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 1854,
+              "new": 1854,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1667,
+              "new": 1667,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 2769,
+              "new": 2769,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 2188,
+              "new": 2188,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 3180,
+              "new": 3180,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 1481,
+              "new": 1481,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 3118,
+              "new": 3118,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3919,
+              "new": 3919,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1820,
+              "new": 1820,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 4071,
+              "new": 4071,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 2091,
+              "new": 2091,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 437,
+              "new": 437,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 212,
+              "new": 212,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 513,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 415,
+              "new": 415,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 2657,
+              "new": 2657,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 436,
+              "new": 436,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 2092,
+              "new": 2092,
+              "diff": 0,
+              "rel": 0.0
+            }
+          },
+          "2024-10-06_2024-11-19": {
+            "NZZ": {
+              "old": 1885,
+              "new": 1885,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TPS": {
+              "old": 1885,
+              "new": 1885,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TA": {
+              "old": 1906,
+              "new": 1906,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "HEU": {
+              "old": 1811,
+              "new": 1811,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TDG": {
+              "old": 1783,
+              "new": 1783,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BLI": {
+              "old": 1606,
+              "new": 1606,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLM": {
+              "old": null,
+              "new": 0,
+              "note": "not in the old query"
+            },
+            "NNTLM": {
+              "old": 2345,
+              "new": 2345,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWA": {
+              "old": 1999,
+              "new": 1999,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAO": {
+              "old": 3426,
+              "new": 3426,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWAS": {
+              "old": 1503,
+              "new": 1503,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "ZWSO": {
+              "old": 2982,
+              "new": 2982,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SRF": {
+              "old": 3925,
+              "new": 3925,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "RTS": {
+              "old": 1577,
+              "new": 1577,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "AZM": {
+              "old": 4069,
+              "new": 4069,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BAZ": {
+              "old": 1986,
+              "new": 1986,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WEW": {
+              "old": 457,
+              "new": 457,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "WOZ": {
+              "old": 214,
+              "new": 214,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SBLI": {
+              "old": null,
+              "new": 570,
+              "note": "not in the old query"
+            },
+            "NZZS": {
+              "old": 438,
+              "new": 438,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "SGT": {
+              "old": 2596,
+              "new": 2596,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "TLMD": {
+              "old": 411,
+              "new": 411,
+              "diff": 0,
+              "rel": 0.0
+            },
+            "BU": {
+              "old": 1979,
+              "new": 1979,
+              "diff": 0,
+              "rel": 0.0
+            }
+          }
+        }
+      }
+    },
+    "codes_outside_the_23": {
+      "hard": false,
+      "passed": true,
+      "detail": []
+    },
+    "repeated_ids_by_quarter": {
+      "hard": false,
+      "passed": true,
+      "detail": "see report"
+    },
+    "splices": {
+      "hard": false,
+      "passed": true,
+      "detail": "see report"
+    },
+    "ingestion_lag": {
+      "hard": false,
+      "passed": true,
+      "detail": "see report"
+    },
+    "4c_storage_round_trip": {
+      "hard": true,
+      "passed": true,
+      "detail": "41/41 objects match their sha256"
+    }
+  },
+  "reports": {
+    "codes_outside_the_23": [],
+    "repeated_ids_by_quarter": {
+      "2017Q1": {
+        "n_repeated_ids": 0,
+        "n_rows_of_repeated_ids": 0
+      },
+      "2017Q2": {
+        "n_repeated_ids": 0,
+        "n_rows_of_repeated_ids": 0
+      },
+      "2017Q3": {
+        "n_repeated_ids": 0,
+        "n_rows_of_repeated_ids": 0
+      },
+      "2017Q4": {
+        "n_repeated_ids": 0,
+        "n_rows_of_repeated_ids": 0
+      },
+      "2018Q1": {
+        "n_repeated_ids": 0,
+        "n_rows_of_repeated_ids": 0
+      },
+      "2018Q2": {
+        "n_repeated_ids": 0,
+        "n_rows_of_repeated_ids": 0
+      },
+      "2018Q3": {
+        "n_repeated_ids": 0,
+        "n_rows_of_repeated_ids": 0
+      },
+      "2018Q4": {
+        "n_repeated_ids": 0,
+        "n_rows_of_repeated_ids": 0
+      },
+      "2019Q1": {
+        "n_repeated_ids": 1,
+        "n_rows_of_repeated_ids": 2
+      },
+      "2019Q2": {
+        "n_repeated_ids": 0,
+        "n_rows_of_repeated_ids": 0
+      },
+      "2019Q3": {
+        "n_repeated_ids": 1,
+        "n_rows_of_repeated_ids": 2
+      },
+      "2019Q4": {
+        "n_repeated_ids": 0,
+        "n_rows_of_repeated_ids": 0
+      },
+      "2020Q1": {
+        "n_repeated_ids": 1,
+        "n_rows_of_repeated_ids": 2
+      },
+      "2020Q2": {
+        "n_repeated_ids": 0,
+        "n_rows_of_repeated_ids": 0
+      },
+      "2020Q3": {
+        "n_repeated_ids": 7,
+        "n_rows_of_repeated_ids": 14
+      },
+      "2020Q4": {
+        "n_repeated_ids": 8,
+        "n_rows_of_repeated_ids": 17
+      },
+      "2021Q1": {
+        "n_repeated_ids": 580,
+        "n_rows_of_repeated_ids": 1177
+      },
+      "2021Q2": {
+        "n_repeated_ids": 1964,
+        "n_rows_of_repeated_ids": 3995
+      },
+      "2021Q3": {
+        "n_repeated_ids": 1851,
+        "n_rows_of_repeated_ids": 3774
+      },
+      "2021Q4": {
+        "n_repeated_ids": 1655,
+        "n_rows_of_repeated_ids": 3359
+      },
+      "2022Q1": {
+        "n_repeated_ids": 1531,
+        "n_rows_of_repeated_ids": 3161
+      },
+      "2022Q2": {
+        "n_repeated_ids": 1986,
+        "n_rows_of_repeated_ids": 4106
+      },
+      "2022Q3": {
+        "n_repeated_ids": 2067,
+        "n_rows_of_repeated_ids": 4270
+      },
+      "2022Q4": {
+        "n_repeated_ids": 1880,
+        "n_rows_of_repeated_ids": 3904
+      },
+      "2023Q1": {
+        "n_repeated_ids": 491,
+        "n_rows_of_repeated_ids": 1137
+      },
+      "2023Q2": {
+        "n_repeated_ids": 583,
+        "n_rows_of_repeated_ids": 1291
+      },
+      "2023Q3": {
+        "n_repeated_ids": 659,
+        "n_rows_of_repeated_ids": 1490
+      },
+      "2023Q4": {
+        "n_repeated_ids": 573,
+        "n_rows_of_repeated_ids": 1332
+      },
+      "2024Q1": {
+        "n_repeated_ids": 560,
+        "n_rows_of_repeated_ids": 1319
+      },
+      "2024Q2": {
+        "n_repeated_ids": 592,
+        "n_rows_of_repeated_ids": 1385
+      },
+      "2024Q3": {
+        "n_repeated_ids": 478,
+        "n_rows_of_repeated_ids": 1187
+      },
+      "2024Q4": {
+        "n_repeated_ids": 732,
+        "n_rows_of_repeated_ids": 1658
+      },
+      "2025Q1": {
+        "n_repeated_ids": 461,
+        "n_rows_of_repeated_ids": 1028
+      },
+      "2025Q2": {
+        "n_repeated_ids": 536,
+        "n_rows_of_repeated_ids": 1155
+      },
+      "2025Q3": {
+        "n_repeated_ids": 439,
+        "n_rows_of_repeated_ids": 973
+      },
+      "2025Q4": {
+        "n_repeated_ids": 1988,
+        "n_rows_of_repeated_ids": 4062
+      },
+      "2026Q1": {
+        "n_repeated_ids": 1494,
+        "n_rows_of_repeated_ids": 3063
+      },
+      "2026Q2": {
+        "n_repeated_ids": 379,
+        "n_rows_of_repeated_ids": 827
+      },
+      "2026Q3": {
+        "n_repeated_ids": 411,
+        "n_rows_of_repeated_ids": 871
+      },
+      "2026Q4": {
+        "n_repeated_ids": 234,
+        "n_rows_of_repeated_ids": 475
+      }
+    },
+    "splices": {
+      "TLM>NNTLM": {
+        "months_both_present": [
+          "2017-01",
+          "2017-02",
+          "2017-03",
+          "2017-04",
+          "2017-05",
+          "2017-06",
+          "2017-07",
+          "2017-08",
+          "2017-09",
+          "2017-10",
+          "2017-11",
+          "2017-12",
+          "2018-01",
+          "2018-02",
+          "2018-03",
+          "2018-04",
+          "2018-05",
+          "2018-06",
+          "2018-07"
+        ],
+        "print_rows_with_head": 18771,
+        "print_rows_empty_head": 0,
+        "print_heads_found_online_same_week": 1,
+        "share": 5.327366682648767e-05,
+        "by_iso_year": {
+          "2017": {
+            "rows": 12228,
+            "found": 0,
+            "share": 0.0
+          },
+          "2018": {
+            "rows": 6543,
+            "found": 1,
+            "share": 0.0001528350909368791
+          }
+        }
+      },
+      "ZWA>ZWAO": {
+        "months_both_present": [
+          "2017-01",
+          "2017-02",
+          "2017-03",
+          "2017-04",
+          "2017-05",
+          "2017-06",
+          "2017-07",
+          "2017-08",
+          "2017-09",
+          "2017-10",
+          "2017-11",
+          "2017-12",
+          "2018-01",
+          "2018-02",
+          "2018-03",
+          "2018-04",
+          "2018-05",
+          "2018-06",
+          "2018-07",
+          "2018-08",
+          "2018-09",
+          "2018-10",
+          "2018-11",
+          "2018-12",
+          "2019-01",
+          "2019-02",
+          "2019-03",
+          "2019-04",
+          "2019-05",
+          "2019-06",
+          "2019-07",
+          "2019-08",
+          "2019-09",
+          "2019-10",
+          "2019-11",
+          "2019-12",
+          "2020-01",
+          "2020-02",
+          "2020-03",
+          "2020-04",
+          "2020-05",
+          "2020-06",
+          "2020-07",
+          "2020-08",
+          "2020-09",
+          "2020-10",
+          "2020-11",
+          "2020-12",
+          "2021-01",
+          "2021-02",
+          "2021-03",
+          "2021-04",
+          "2021-05",
+          "2021-06",
+          "2021-07",
+          "2021-08",
+          "2021-09",
+          "2021-10",
+          "2021-11",
+          "2021-12",
+          "2022-01",
+          "2022-02",
+          "2022-03",
+          "2022-04",
+          "2022-05",
+          "2022-06",
+          "2022-07",
+          "2022-08",
+          "2022-09",
+          "2022-10",
+          "2022-11",
+          "2022-12",
+          "2023-01",
+          "2023-02",
+          "2023-03",
+          "2023-04",
+          "2023-05",
+          "2023-06",
+          "2023-07",
+          "2023-08",
+          "2023-09",
+          "2023-10",
+          "2023-11",
+          "2023-12",
+          "2024-01",
+          "2024-02",
+          "2024-03",
+          "2024-04",
+          "2024-05",
+          "2024-06",
+          "2024-07",
+          "2024-08",
+          "2024-09",
+          "2024-10",
+          "2024-11",
+          "2024-12",
+          "2025-01",
+          "2025-02",
+          "2025-03",
+          "2025-04",
+          "2025-05",
+          "2025-06",
+          "2025-07",
+          "2025-08",
+          "2025-09",
+          "2025-10",
+          "2025-11",
+          "2025-12"
+        ],
+        "print_rows_with_head": 173885,
+        "print_rows_empty_head": 0,
+        "print_heads_found_online_same_week": 4516,
+        "share": 0.025971187854041466,
+        "by_iso_year": {
+          "2017": {
+            "rows": 27644,
+            "found": 1059,
+            "share": 0.038308493705686585
+          },
+          "2018": {
+            "rows": 25500,
+            "found": 1206,
+            "share": 0.04729411764705883
+          },
+          "2019": {
+            "rows": 24015,
+            "found": 969,
+            "share": 0.04034978138663335
+          },
+          "2020": {
+            "rows": 15901,
+            "found": 408,
+            "share": 0.0256587635997736
+          },
+          "2021": {
+            "rows": 16955,
+            "found": 152,
+            "share": 0.008964907107048068
+          },
+          "2022": {
+            "rows": 16264,
+            "found": 8,
+            "share": 0.0004918839153959665
+          },
+          "2023": {
+            "rows": 16922,
+            "found": 63,
+            "share": 0.0037229641886301857
+          },
+          "2024": {
+            "rows": 15993,
+            "found": 293,
+            "share": 0.018320515225411116
+          },
+          "2025": {
+            "rows": 14691,
+            "found": 358,
+            "share": 0.024368661085018038
+          }
+        }
+      },
+      "ZWAS>ZWSO": {
+        "months_both_present": [
+          "2017-01",
+          "2017-02",
+          "2017-03",
+          "2017-04",
+          "2017-05",
+          "2017-06",
+          "2017-07",
+          "2017-08",
+          "2017-09",
+          "2017-10",
+          "2017-11",
+          "2017-12",
+          "2018-01",
+          "2018-02",
+          "2018-03",
+          "2018-04",
+          "2018-05",
+          "2018-06",
+          "2018-07",
+          "2018-08",
+          "2018-09",
+          "2018-10",
+          "2018-11",
+          "2018-12",
+          "2019-01",
+          "2019-02",
+          "2019-03",
+          "2019-04",
+          "2019-05",
+          "2019-06",
+          "2019-07",
+          "2019-08",
+          "2019-09",
+          "2019-10",
+          "2019-11",
+          "2019-12",
+          "2020-01",
+          "2020-02",
+          "2020-03",
+          "2020-04",
+          "2020-05",
+          "2020-06",
+          "2020-07",
+          "2020-08",
+          "2020-09",
+          "2020-10",
+          "2020-11",
+          "2020-12",
+          "2021-01",
+          "2021-02",
+          "2021-03",
+          "2021-04",
+          "2021-05",
+          "2021-06",
+          "2021-07",
+          "2021-08",
+          "2021-09",
+          "2021-10",
+          "2021-11",
+          "2021-12",
+          "2022-01",
+          "2022-02",
+          "2022-03",
+          "2022-04",
+          "2022-05",
+          "2022-06",
+          "2022-07",
+          "2022-08",
+          "2022-09",
+          "2022-10",
+          "2022-11",
+          "2022-12",
+          "2023-01",
+          "2023-02",
+          "2023-03",
+          "2023-04",
+          "2023-05",
+          "2023-06",
+          "2023-07",
+          "2023-08",
+          "2023-09",
+          "2023-10",
+          "2023-11",
+          "2023-12",
+          "2024-01",
+          "2024-02",
+          "2024-03",
+          "2024-04",
+          "2024-05",
+          "2024-06",
+          "2024-07",
+          "2024-08",
+          "2024-09",
+          "2024-10",
+          "2024-11",
+          "2024-12",
+          "2025-01",
+          "2025-02",
+          "2025-03",
+          "2025-04",
+          "2025-05",
+          "2025-06",
+          "2025-07",
+          "2025-08",
+          "2025-09",
+          "2025-10",
+          "2025-11",
+          "2025-12"
+        ],
+        "print_rows_with_head": 141213,
+        "print_rows_empty_head": 0,
+        "print_heads_found_online_same_week": 4014,
+        "share": 0.028425144993732873,
+        "by_iso_year": {
+          "2017": {
+            "rows": 20645,
+            "found": 757,
+            "share": 0.036667473964640346
+          },
+          "2018": {
+            "rows": 20695,
+            "found": 841,
+            "share": 0.040637835225899976
+          },
+          "2019": {
+            "rows": 20124,
+            "found": 931,
+            "share": 0.04626316835619161
+          },
+          "2020": {
+            "rows": 14402,
+            "found": 482,
+            "share": 0.03346757394806277
+          },
+          "2021": {
+            "rows": 14974,
+            "found": 209,
+            "share": 0.013957526379057032
+          },
+          "2022": {
+            "rows": 14474,
+            "found": 53,
+            "share": 0.0036617382893464143
+          },
+          "2023": {
+            "rows": 12885,
+            "found": 125,
+            "share": 0.009701202949165696
+          },
+          "2024": {
+            "rows": 11977,
+            "found": 349,
+            "share": 0.029139183434916924
+          },
+          "2025": {
+            "rows": 11037,
+            "found": 267,
+            "share": 0.02419135634683338
+          }
+        }
+      }
+    },
+    "ingestion_lag": {
+      "NZZ": {
+        "median_previous_12": 1260.0,
+        "last_3": {
+          "2026-09": {
+            "count": 1294,
+            "ratio": 1.0269841269841269
+          },
+          "2026-10": {
+            "count": 1291,
+            "ratio": 1.0246031746031745
+          },
+          "2026-11": {
+            "count": 1170,
+            "ratio": 0.9285714285714286
+          }
+        }
+      },
+      "TPS": {
+        "median_previous_12": 1126.5,
+        "last_3": {
+          "2026-09": {
+            "count": 1163,
+            "ratio": 1.0324012427873945
+          },
+          "2026-10": {
+            "count": 1270,
+            "ratio": 1.1273857079449623
+          },
+          "2026-11": {
+            "count": 1167,
+            "ratio": 1.0359520639147803
+          }
+        }
+      },
+      "TA": {
+        "median_previous_12": 1207.0,
+        "last_3": {
+          "2026-09": {
+            "count": 1236,
+            "ratio": 1.024026512013256
+          },
+          "2026-10": {
+            "count": 1232,
+            "ratio": 1.020712510356255
+          },
+          "2026-11": {
+            "count": 1131,
+            "ratio": 0.9370339685169843
+          }
+        }
+      },
+      "HEU": {
+        "median_previous_12": 991.0,
+        "last_3": {
+          "2026-09": {
+            "count": 1014,
+            "ratio": 1.0232088799192736
+          },
+          "2026-10": {
+            "count": 1070,
+            "ratio": 1.0797174571140262
+          },
+          "2026-11": {
+            "count": 975,
+            "ratio": 0.9838546922300706
+          }
+        }
+      },
+      "TDG": {
+        "median_previous_12": 1025.5,
+        "last_3": {
+          "2026-09": {
+            "count": 1031,
+            "ratio": 1.0053632374451487
+          },
+          "2026-10": {
+            "count": 1125,
+            "ratio": 1.0970258410531448
+          },
+          "2026-11": {
+            "count": 1012,
+            "ratio": 0.9868356899073623
+          }
+        }
+      },
+      "BLI": {
+        "median_previous_12": 952.5,
+        "last_3": {
+          "2026-09": {
+            "count": 968,
+            "ratio": 1.016272965879265
+          },
+          "2026-10": {
+            "count": 1008,
+            "ratio": 1.058267716535433
+          },
+          "2026-11": {
+            "count": 904,
+            "ratio": 0.9490813648293963
+          }
+        }
+      },
+      "TLM": {
+        "median_previous_12": 0.0,
+        "last_3": {
+          "2026-09": {
+            "count": 0,
+            "ratio": null
+          },
+          "2026-10": {
+            "count": 0,
+            "ratio": null
+          },
+          "2026-11": {
+            "count": 0,
+            "ratio": null
+          }
+        }
+      },
+      "NNTLM": {
+        "median_previous_12": 1078.5,
+        "last_3": {
+          "2026-09": {
+            "count": 1169,
+            "ratio": 1.0839128419100603
+          },
+          "2026-10": {
+            "count": 1278,
+            "ratio": 1.1849791376912377
+          },
+          "2026-11": {
+            "count": 1344,
+            "ratio": 1.2461752433936022
+          }
+        }
+      },
+      "ZWA": {
+        "median_previous_12": 0.0,
+        "last_3": {
+          "2026-09": {
+            "count": 0,
+            "ratio": null
+          },
+          "2026-10": {
+            "count": 0,
+            "ratio": null
+          },
+          "2026-11": {
+            "count": 0,
+            "ratio": null
+          }
+        }
+      },
+      "ZWAO": {
+        "median_previous_12": 2064.5,
+        "last_3": {
+          "2026-09": {
+            "count": 1934,
+            "ratio": 0.9367885686606927
+          },
+          "2026-10": {
+            "count": 2060,
+            "ratio": 0.9978202954710583
+          },
+          "2026-11": {
+            "count": 1916,
+            "ratio": 0.9280697505449261
+          }
+        }
+      },
+      "ZWAS": {
+        "median_previous_12": 0.0,
+        "last_3": {
+          "2026-09": {
+            "count": 0,
+            "ratio": null
+          },
+          "2026-10": {
+            "count": 0,
+            "ratio": null
+          },
+          "2026-11": {
+            "count": 0,
+            "ratio": null
+          }
+        }
+      },
+      "ZWSO": {
+        "median_previous_12": 1974.0,
+        "last_3": {
+          "2026-09": {
+            "count": 2228,
+            "ratio": 1.1286727456940222
+          },
+          "2026-10": {
+            "count": 2139,
+            "ratio": 1.0835866261398177
+          },
+          "2026-11": {
+            "count": 2144,
+            "ratio": 1.0861195542046607
+          }
+        }
+      },
+      "SRF": {
+        "median_previous_12": 2614.0,
+        "last_3": {
+          "2026-09": {
+            "count": 2618,
+            "ratio": 1.0015302218821729
+          },
+          "2026-10": {
+            "count": 2605,
+            "ratio": 0.9965570007651109
+          },
+          "2026-11": {
+            "count": 2684,
+            "ratio": 1.026778882938026
+          }
+        }
+      },
+      "RTS": {
+        "median_previous_12": 985.5,
+        "last_3": {
+          "2026-09": {
+            "count": 1047,
+            "ratio": 1.0624048706240488
+          },
+          "2026-10": {
+            "count": 1057,
+            "ratio": 1.0725520040588534
+          },
+          "2026-11": {
+            "count": 1027,
+            "ratio": 1.0421106037544394
+          }
+        }
+      },
+      "AZM": {
+        "median_previous_12": 2677.0,
+        "last_3": {
+          "2026-09": {
+            "count": 2947,
+            "ratio": 1.1008591707134852
+          },
+          "2026-10": {
+            "count": 2924,
+            "ratio": 1.0922674635786327
+          },
+          "2026-11": {
+            "count": 2851,
+            "ratio": 1.0649981322375794
+          }
+        }
+      },
+      "BAZ": {
+        "median_previous_12": 1133.0,
+        "last_3": {
+          "2026-09": {
+            "count": 1042,
+            "ratio": 0.9196822594880847
+          },
+          "2026-10": {
+            "count": 1065,
+            "ratio": 0.9399823477493381
+          },
+          "2026-11": {
+            "count": 1030,
+            "ratio": 0.9090909090909091
+          }
+        }
+      },
+      "WEW": {
+        "median_previous_12": 251.5,
+        "last_3": {
+          "2026-09": {
+            "count": 220,
+            "ratio": 0.8747514910536779
+          },
+          "2026-10": {
+            "count": 305,
+            "ratio": 1.2127236580516898
+          },
+          "2026-11": {
+            "count": 243,
+            "ratio": 0.9662027833001988
+          }
+        }
+      },
+      "WOZ": {
+        "median_previous_12": 146.0,
+        "last_3": {
+          "2026-09": {
+            "count": 141,
+            "ratio": 0.9657534246575342
+          },
+          "2026-10": {
+            "count": 166,
+            "ratio": 1.1369863013698631
+          },
+          "2026-11": {
+            "count": 146,
+            "ratio": 1.0
+          }
+        }
+      },
+      "SBLI": {
+        "median_previous_12": 268.5,
+        "last_3": {
+          "2026-09": {
+            "count": 258,
+            "ratio": 0.9608938547486033
+          },
+          "2026-10": {
+            "count": 269,
+            "ratio": 1.0018621973929236
+          },
+          "2026-11": {
+            "count": 280,
+            "ratio": 1.042830540037244
+          }
+        }
+      },
+      "NZZS": {
+        "median_previous_12": 314.0,
+        "last_3": {
+          "2026-09": {
+            "count": 396,
+            "ratio": 1.2611464968152866
+          },
+          "2026-10": {
+            "count": 303,
+            "ratio": 0.964968152866242
+          },
+          "2026-11": {
+            "count": 446,
+            "ratio": 1.4203821656050954
+          }
+        }
+      },
+      "SGT": {
+        "median_previous_12": 1636.0,
+        "last_3": {
+          "2026-09": {
+            "count": 1742,
+            "ratio": 1.06479217603912
+          },
+          "2026-10": {
+            "count": 1765,
+            "ratio": 1.0788508557457213
+          },
+          "2026-11": {
+            "count": 1597,
+            "ratio": 0.976161369193154
+          }
+        }
+      },
+      "TLMD": {
+        "median_previous_12": 244.5,
+        "last_3": {
+          "2026-09": {
+            "count": 233,
+            "ratio": 0.9529652351738241
+          },
+          "2026-10": {
+            "count": 242,
+            "ratio": 0.9897750511247444
+          },
+          "2026-11": {
+            "count": 313,
+            "ratio": 1.2801635991820042
+          }
+        }
+      },
+      "BU": {
+        "median_previous_12": 1196.0,
+        "last_3": {
+          "2026-09": {
+            "count": 1223,
+            "ratio": 1.0225752508361203
+          },
+          "2026-10": {
+            "count": 1277,
+            "ratio": 1.0677257525083612
+          },
+          "2026-11": {
+            "count": 1209,
+            "ratio": 1.0108695652173914
+          }
+        }
+      }
+    }
+  }
+}
