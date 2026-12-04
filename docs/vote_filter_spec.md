@@ -157,6 +157,13 @@ If the reports do not give usable counts, V3 is reported as not done.
   OpenRouter models (four candidates) are dropped before any call, as this
   spec requires. Two candidates remain: Claude Haiku 5.5 at 4,000 and 2,000.
 
+- Scope, user decision of 2026-12-04, before any stage-1 count or stage-2
+  result: the filter runs on the votes of **2020–2024** only, to save time.
+  Votes of 2018–2019 and 2025–2026 are not filtered in this run. A-631
+  (2020) stays inside the scope, so V1 is unchanged; V2 samples among the
+  2020–2024 candidates. The keyword lists were frozen for all 2018–2026
+  proposals; only the 2020–2024 ones are used.
+
 ## Throughput and cost
 
 - Before the full run, a 2-minute probe at full concurrency measures the real
