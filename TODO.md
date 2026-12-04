@@ -3,8 +3,6 @@
 `[ ]` to do · `[.]` in progress · `[x]` done → moves to the list at the bottom.
 
 - [ ] Fix the study window and votes per year so no single campaign dominates
-- [.] Pull every article of the outlet set continuously, 2017-01 → 2026-11, and store it as Parquet and in Supabase — `docs/continuous_pull_spec.md`
-- [ ] Check per-year Swissdox coverage of the 15 outlets in `docs/outlets.md`, thresholds written before the counts
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
 - [ ] Extract entities, link them to Wikidata, and tag each as vote actor or other
@@ -15,6 +13,17 @@
 
 *Cut off at 3 months. Anything older lives in `DEVLOG.md`.*
 
+- [x] 2026-12-04 — Pull every article of the outlet set continuously,
+      2017-01 → 2026-11, and store it as Parquet and in Supabase — 40
+      quarters, 3,729,539 articles, 4.08 GB of archives and 5.0 GB of
+      Parquet; hard checks 1–5 pass, 41/41 Storage objects read back with
+      their sha256, `corpus_pulls` (40) and `outlet_month_counts` (2,737)
+      filled. Two calibration-window counts moved by more than 1 % (NZZ,
+      NZZS, March 2023).
+- [x] 2026-12-04 — Check Swissdox coverage of the 15 outlets, thresholds
+      written before the counts — all 15, the 4 reserves and Der Bund pass
+      on 2017-01 → 2026-09 with no thin or empty month; no replacement.
+      2008–2016 not checked.
 - [x] 2026-12-03 — Inventory all federal votes since 2000 from Swissvotes,
       with party recommendations as ground truth — 243 proposals on 85 days
       (2000-03-12 → 2026-11-29), results from BFS, recommendations of 46
