@@ -167,7 +167,8 @@ All reported, none of them used to tune anything:
 ## Budget
 
 - Cost: hard cap **$5** (slice and gate included). Projected for candidate
-  1: ~$1 (≈ 8 M input tokens with the prompt, ≈ 4 M output tokens).
+  1: ~$1 (≈ 4,800 pieces of 400 words; ≈ 10 M input tokens with the prompt
+  repeated per piece, ≈ 4 M output tokens).
 - Time: 2 h wall clock at most. Concurrency adapts to rate limits.
 
 ## Limits, stated in every output
