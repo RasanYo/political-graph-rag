@@ -430,10 +430,15 @@ def parse_calls(state: dict, inputs: Inputs, plan: list[tuple[int, str, int]] | 
     return pd.DataFrame(out)
 
 
+def none_if_na(v: object) -> object:
+    return None if v is None or (not isinstance(v, str | bool) and pd.isna(v)) else v
+
+
 def with_kept_index(calls: pd.DataFrame, kept: tuple[str, ...]) -> pd.DataFrame:
     calls = calls.copy()
     calls["index"] = [
-        dp.call_index({n: r[n] for n in dp.ALL_ITEMS}, r["rebuttal"], kept) if r["error"] is None else None
+        dp.call_index({n: none_if_na(r[n]) for n in dp.ALL_ITEMS}, none_if_na(r["rebuttal"]), kept)
+        if none_if_na(r["error"]) is None else None
         for r in calls.to_dict("records")
     ]
     return calls
@@ -460,7 +465,7 @@ def pair_table(calls: pd.DataFrame, models: list[str]) -> pd.DataFrame:
         for n in dp.ALL_ITEMS:
             if n == "overall":
                 continue
-            row[f"maj_{n}"] = dp.majority([by[m][n] for m in by])
+            row[f"maj_{n}"] = dp.majority([none_if_na(by[m][n]) for m in by])
         row["n_valid"] = len(by)
         leak = valid["leak_count"].dropna()  # as the view: valid calls only
         row["leak_count"] = int(leak.max()) if len(leak) else None
@@ -1051,8 +1056,9 @@ def phase_checks(state: dict, dry_run: bool) -> None:
 
     # Cost and runtime.
     rep["cost"] = {"total": float(calls["cost"].sum()), "by_model": calls.groupby("model")["cost"].sum().to_dict(),
-                   "calls": len(calls), "by_condition": calls.groupby(["condition", "replicate"]).size()
-                   .rename(lambda x: f"{x[0]}:{x[1]}").to_dict(),
+                   "calls": len(calls),
+                   "by_condition": {f"{c}:{r}": int(n) for (c, r), n in
+                                    calls.groupby(["condition", "replicate"]).size().items()},
                    "all_calls_in_dir_usd": er.spent_so_far(WORK)}  # fmt: skip
     rep["runs"] = state.get("runs", {})
     rep["runtime_s"] = state.get("runtime", {})
@@ -1080,7 +1086,7 @@ def print_report(rep: dict) -> None:
         print(f"   {n:15s} {x['level']:8s} {x['de']:.3f} / {x['fr']:.3f}{extra}")
     print(f"\n== overall alpha: {rep['overall_alpha']} (v1 masked {rep['overall_alpha_v1_masked']})")
     ne = rep["name_effect"]
-    print(f"\n== Name effect: {ne['pairs_with_both']} pairs, index changes in {ne['share_index_changes']:.1%}, "
+    print(f"\n== Name effect: {ne['pairs_with_both']} pairs, index changes in {ne['share_index_changes'] or float('nan'):.1%}, "
           f"delta mean {ne['delta_mean']:+.3f}; regression {ne['regression']}")  # fmt: skip
     print(f"   by camp: {ne['by_camp']}")
     print(f"\n== Leakage: {rep['leakage']}")
