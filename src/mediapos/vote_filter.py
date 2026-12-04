@@ -500,4 +500,40 @@ def labels_frame(
 
 # Prompt versions written on the dev half (spec: at most 3 revisions). Index =
 # version. The frozen version is recorded in data/out/vote_filter.json.
-PROMPT_VERSIONS: list[str] = [SYSTEM]
+# Version 1 (dev v0: precision 0.832, recall 0.871; false positives in the
+# passing and framework tiers). Adds a test for passing and context articles.
+SYSTEM_V1 = SYSTEM.replace(
+    """Answer with:""",
+    """Two tests before answering a proposal id:
+1. Remove the proposal from the article in your mind. If the article still has its \
+subject (a person, a party, a policy area, an event, an institution, a negotiation) \
+and only loses a mention, a quote or a side remark, the proposal is NOT the main \
+subject: "passing".
+2. An article on a policy area or on a negotiation that the proposal belongs to is \
+about that proposal only if it reports on the vote itself: the campaign, the arguments \
+for or against the proposal, the expected or actual result. If it discusses the policy \
+area in general and refers to the vote as one consequence or one element of \
+background, the answer is "none" with "context".
+
+Answer with:""",
+)
+assert SYSTEM_V1 != SYSTEM
+
+# Version 2 (dev v1: precision 0.855, recall 0.895, 4 invalid answers "none"
+# without a category). Category made explicit for "none"; a third test on
+# where the proposal appears.
+SYSTEM_V2 = SYSTEM_V1.replace(
+    """Answer with:""",
+    """3. Look at where the proposal appears. When neither the headline, nor the subhead, \
+nor the first paragraph is about the proposal, it is rarely the main subject; answer \
+its id only if most of the article is nevertheless about it.
+
+Answer with:""",
+).replace(
+    """- "category": null when "main" is a proposal id; otherwise one of the categories below.""",
+    """- "category": null when "main" is a proposal id; "roundup" when "main" is "roundup"; \
+when "main" is "none", always one of "passing", "context" or "page", never null.""",
+)
+assert SYSTEM_V2.count("3. Look at where") == 1 and "never null" in SYSTEM_V2
+
+PROMPT_VERSIONS: list[str] = [SYSTEM, SYSTEM_V1, SYSTEM_V2]

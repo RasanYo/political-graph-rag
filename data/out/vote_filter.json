@@ -1,0 +1,3069 @@
+{
+  "spec": "docs/vote_filter_spec.md",
+  "seed": 0,
+  "config": {
+    "window_days": [
+      -56,
+      3
+    ],
+    "cuts": [
+      4000,
+      2000
+    ],
+    "bar": {
+      "precision": 0.85,
+      "recall": 0.85,
+      "count_error": 0.1
+    },
+    "caps_usd": {
+      "validation": 5.0,
+      "full": 25.0
+    },
+    "wall_clock_max_h": 6.0,
+    "wall_clock_start": "2026-12-04T02:50:20+00:00",
+    "outlet_codes": [
+      "NZZ",
+      "TPS",
+      "TA",
+      "HEU",
+      "TDG",
+      "BLI",
+      "TLM",
+      "NNTLM",
+      "ZWA",
+      "ZWAO",
+      "ZWAS",
+      "ZWSO",
+      "SRF",
+      "RTS",
+      "AZM",
+      "BAZ",
+      "WEW",
+      "WOZ"
+    ],
+    "prices_per_mtok": {
+      "claude-haiku-5-5": {
+        "in": 0.1,
+        "out": 0.5
+      },
+      "claude-opus-5-5": {
+        "in": 4.0,
+        "out": 20.0
+      }
+    }
+  },
+  "stage1": {
+    "corpus_manifest": "data/out/continuous_pull_manifest.json",
+    "corpus_manifest_sha256": "6fd55f30622fd7350ad5c41aa58f0963b20a93a7e878fd775aa73e65c563fca2",
+    "parquet_checked": {
+      "2019Q4": "b8bfe29622e79ffa",
+      "2020Q1": "0a98abd4d33ba17c",
+      "2020Q2": "e21a6fc72ccbf974",
+      "2020Q3": "03ac163d782183cb",
+      "2020Q4": "577757477a7bf923",
+      "2021Q1": "4727aa3eae5251df",
+      "2021Q2": "a7969aa9eae37285",
+      "2021Q3": "b9b025655fc280b1",
+      "2021Q4": "7145097c7730e815",
+      "2022Q1": "4acdfe01790b7982",
+      "2022Q2": "0bb11dbe3f3887a7",
+      "2022Q3": "436b735531a7ac63",
+      "2022Q4": "571233f5bc5405d1",
+      "2023Q1": "b297225b7d1dc370",
+      "2023Q2": "cf59f8303f4631d4",
+      "2023Q3": "5363f9dc0b99aa6e",
+      "2023Q4": "c5696ac31ad15a1b",
+      "2024Q1": "63260d74d46230fc",
+      "2024Q2": "8592ba8de6a4bf69",
+      "2024Q3": "2f86be16fb1bfc68",
+      "2024Q4": "abc4381c9bc545f9"
+    },
+    "keywords_sha256": "be1b73c0c8fdbc96d469787966d2c792cfecaea8a6a266221b7d48c52d1255df",
+    "outlet_codes": [
+      "NZZ",
+      "TPS",
+      "TA",
+      "HEU",
+      "TDG",
+      "BLI",
+      "TLM",
+      "NNTLM",
+      "ZWA",
+      "ZWAO",
+      "ZWAS",
+      "ZWSO",
+      "SRF",
+      "RTS",
+      "AZM",
+      "BAZ",
+      "WEW",
+      "WOZ"
+    ],
+    "voting_days": 15,
+    "proposals": 48,
+    "n_candidates": 17516,
+    "n_articles": 17515,
+    "by_language": {
+      "de": 10626,
+      "fr": 6890
+    },
+    "by_day_language": {
+      "2020-02-09": {
+        "de": 303,
+        "fr": 228
+      },
+      "2020-09-27": {
+        "de": 992,
+        "fr": 639
+      },
+      "2020-11-29": {
+        "de": 680,
+        "fr": 362
+      },
+      "2021-03-07": {
+        "de": 595,
+        "fr": 267
+      },
+      "2021-06-13": {
+        "de": 1196,
+        "fr": 446
+      },
+      "2021-09-26": {
+        "de": 518,
+        "fr": 267
+      },
+      "2021-11-28": {
+        "de": 997,
+        "fr": 920
+      },
+      "2022-02-13": {
+        "de": 626,
+        "fr": 282
+      },
+      "2022-05-15": {
+        "de": 1140,
+        "fr": 1781
+      },
+      "2022-09-25": {
+        "de": 533,
+        "fr": 298
+      },
+      "2023-06-18": {
+        "de": 580,
+        "fr": 278
+      },
+      "2024-03-03": {
+        "de": 692,
+        "fr": 358
+      },
+      "2024-06-09": {
+        "de": 597,
+        "fr": 235
+      },
+      "2024-09-22": {
+        "de": 455,
+        "fr": 213
+      },
+      "2024-11-24": {
+        "de": 722,
+        "fr": 316
+      }
+    },
+    "by_day_outlet": {
+      "2020-02-09": {
+        "AZM": 33,
+        "BAZ": 49,
+        "BLI": 14,
+        "HEU": 53,
+        "NNTLM": 31,
+        "NZZ": 41,
+        "RTS": 25,
+        "SRF": 58,
+        "TA": 48,
+        "TDG": 31,
+        "TPS": 28,
+        "WEW": 12,
+        "WOZ": 10,
+        "ZWA": 9,
+        "ZWAO": 29,
+        "ZWAS": 17,
+        "ZWSO": 43
+      },
+      "2020-09-27": {
+        "AZM": 193,
+        "BAZ": 128,
+        "BLI": 84,
+        "HEU": 93,
+        "NNTLM": 120,
+        "NZZ": 125,
+        "RTS": 76,
+        "SRF": 151,
+        "TA": 134,
+        "TDG": 102,
+        "TPS": 117,
+        "WEW": 44,
+        "WOZ": 21,
+        "ZWA": 33,
+        "ZWAO": 79,
+        "ZWAS": 19,
+        "ZWSO": 112
+      },
+      "2020-11-29": {
+        "AZM": 171,
+        "BAZ": 69,
+        "BLI": 48,
+        "HEU": 61,
+        "NNTLM": 59,
+        "NZZ": 94,
+        "RTS": 50,
+        "SRF": 91,
+        "TA": 102,
+        "TDG": 46,
+        "TPS": 79,
+        "WEW": 30,
+        "WOZ": 23,
+        "ZWA": 13,
+        "ZWAO": 39,
+        "ZWAS": 13,
+        "ZWSO": 54
+      },
+      "2021-03-07": {
+        "AZM": 132,
+        "BAZ": 68,
+        "BLI": 43,
+        "HEU": 59,
+        "NNTLM": 25,
+        "NZZ": 63,
+        "RTS": 39,
+        "SRF": 102,
+        "TA": 78,
+        "TDG": 44,
+        "TPS": 58,
+        "WEW": 24,
+        "WOZ": 24,
+        "ZWA": 22,
+        "ZWAO": 39,
+        "ZWAS": 15,
+        "ZWSO": 27
+      },
+      "2021-06-13": {
+        "AZM": 272,
+        "BAZ": 127,
+        "BLI": 77,
+        "HEU": 97,
+        "NNTLM": 58,
+        "NZZ": 135,
+        "RTS": 61,
+        "SRF": 243,
+        "TA": 152,
+        "TDG": 71,
+        "TPS": 90,
+        "WEW": 40,
+        "WOZ": 36,
+        "ZWA": 35,
+        "ZWAO": 79,
+        "ZWAS": 17,
+        "ZWSO": 52
+      },
+      "2021-09-26": {
+        "AZM": 119,
+        "BAZ": 57,
+        "BLI": 48,
+        "HEU": 53,
+        "NNTLM": 30,
+        "NZZ": 49,
+        "RTS": 39,
+        "SRF": 82,
+        "TA": 61,
+        "TDG": 51,
+        "TPS": 44,
+        "WEW": 15,
+        "WOZ": 17,
+        "ZWA": 26,
+        "ZWAO": 44,
+        "ZWAS": 18,
+        "ZWSO": 32
+      },
+      "2021-11-28": {
+        "AZM": 196,
+        "BAZ": 90,
+        "BLI": 60,
+        "HEU": 134,
+        "NNTLM": 145,
+        "NZZ": 121,
+        "RTS": 159,
+        "SRF": 248,
+        "TA": 122,
+        "TDG": 127,
+        "TPS": 110,
+        "WEW": 20,
+        "WOZ": 22,
+        "ZWA": 41,
+        "ZWAO": 78,
+        "ZWAS": 63,
+        "ZWSO": 181
+      },
+      "2022-02-13": {
+        "AZM": 135,
+        "BAZ": 67,
+        "BLI": 40,
+        "HEU": 51,
+        "NNTLM": 35,
+        "NZZ": 83,
+        "RTS": 42,
+        "SRF": 127,
+        "TA": 81,
+        "TDG": 35,
+        "TPS": 65,
+        "WEW": 23,
+        "WOZ": 23,
+        "ZWA": 14,
+        "ZWAO": 33,
+        "ZWAS": 16,
+        "ZWSO": 38
+      },
+      "2022-05-15": {
+        "AZM": 196,
+        "BAZ": 117,
+        "BLI": 66,
+        "HEU": 271,
+        "NNTLM": 307,
+        "NZZ": 205,
+        "RTS": 207,
+        "SRF": 192,
+        "TA": 146,
+        "TDG": 253,
+        "TPS": 362,
+        "WEW": 65,
+        "WOZ": 46,
+        "ZWA": 36,
+        "ZWAO": 72,
+        "ZWAS": 67,
+        "ZWSO": 313
+      },
+      "2022-09-25": {
+        "AZM": 106,
+        "BAZ": 55,
+        "BLI": 43,
+        "HEU": 52,
+        "NNTLM": 43,
+        "NZZ": 72,
+        "RTS": 40,
+        "SRF": 108,
+        "TA": 68,
+        "TDG": 39,
+        "TPS": 65,
+        "WEW": 9,
+        "WOZ": 18,
+        "ZWA": 18,
+        "ZWAO": 36,
+        "ZWAS": 16,
+        "ZWSO": 43
+      },
+      "2023-06-18": {
+        "AZM": 108,
+        "BAZ": 59,
+        "BLI": 37,
+        "HEU": 59,
+        "NNTLM": 33,
+        "NZZ": 82,
+        "RTS": 43,
+        "SRF": 93,
+        "TA": 70,
+        "TDG": 33,
+        "TPS": 60,
+        "WEW": 35,
+        "WOZ": 19,
+        "ZWA": 28,
+        "ZWAO": 49,
+        "ZWAS": 14,
+        "ZWSO": 36
+      },
+      "2024-03-03": {
+        "AZM": 162,
+        "BAZ": 61,
+        "BLI": 62,
+        "HEU": 88,
+        "NNTLM": 38,
+        "NZZ": 75,
+        "RTS": 53,
+        "SRF": 120,
+        "TA": 88,
+        "TDG": 71,
+        "TPS": 63,
+        "WEW": 24,
+        "WOZ": 16,
+        "ZWA": 36,
+        "ZWAO": 48,
+        "ZWAS": 17,
+        "ZWSO": 28
+      },
+      "2024-06-09": {
+        "AZM": 113,
+        "BAZ": 64,
+        "BLI": 56,
+        "HEU": 52,
+        "NNTLM": 24,
+        "NZZ": 67,
+        "RTS": 47,
+        "SRF": 102,
+        "TA": 78,
+        "TDG": 37,
+        "TPS": 34,
+        "WEW": 24,
+        "WOZ": 19,
+        "ZWA": 27,
+        "ZWAO": 47,
+        "ZWAS": 11,
+        "ZWSO": 30
+      },
+      "2024-09-22": {
+        "AZM": 90,
+        "BAZ": 58,
+        "BLI": 40,
+        "HEU": 56,
+        "NNTLM": 16,
+        "NZZ": 59,
+        "RTS": 32,
+        "SRF": 73,
+        "TA": 58,
+        "TDG": 34,
+        "TPS": 48,
+        "WEW": 11,
+        "WOZ": 10,
+        "ZWA": 20,
+        "ZWAO": 36,
+        "ZWAS": 9,
+        "ZWSO": 18
+      },
+      "2024-11-24": {
+        "AZM": 147,
+        "BAZ": 99,
+        "BLI": 53,
+        "HEU": 83,
+        "NNTLM": 25,
+        "NZZ": 80,
+        "RTS": 47,
+        "SRF": 109,
+        "TA": 95,
+        "TDG": 64,
+        "TPS": 55,
+        "WEW": 18,
+        "WOZ": 28,
+        "ZWA": 38,
+        "ZWAO": 55,
+        "ZWAS": 19,
+        "ZWSO": 23
+      }
+    },
+    "seconds": 124.9,
+    "by_vote_language_outlet": {
+      "629": {
+        "de": {
+          "AZM": 21,
+          "BAZ": 34,
+          "BLI": 8,
+          "NZZ": 22,
+          "SRF": 24,
+          "TA": 30,
+          "WEW": 4,
+          "WOZ": 6,
+          "ZWA": 5,
+          "ZWAO": 13
+        },
+        "fr": {
+          "HEU": 39,
+          "NNTLM": 22,
+          "RTS": 18,
+          "TDG": 19,
+          "TPS": 21,
+          "ZWAS": 11,
+          "ZWSO": 31
+        }
+      },
+      "630": {
+        "de": {
+          "AZM": 16,
+          "BAZ": 20,
+          "BLI": 6,
+          "NZZ": 22,
+          "SRF": 35,
+          "TA": 25,
+          "WEW": 8,
+          "WOZ": 4,
+          "ZWA": 6,
+          "ZWAO": 23
+        },
+        "fr": {
+          "HEU": 15,
+          "NNTLM": 14,
+          "RTS": 11,
+          "TDG": 13,
+          "TPS": 7,
+          "ZWAS": 7,
+          "ZWSO": 15
+        }
+      },
+      "631": {
+        "de": {
+          "AZM": 96,
+          "BAZ": 67,
+          "BLI": 37,
+          "NZZ": 66,
+          "SRF": 78,
+          "TA": 66,
+          "WEW": 24,
+          "WOZ": 10,
+          "ZWA": 16,
+          "ZWAO": 42
+        },
+        "fr": {
+          "HEU": 30,
+          "NNTLM": 45,
+          "RTS": 33,
+          "TDG": 29,
+          "TPS": 36,
+          "ZWAS": 7,
+          "ZWSO": 43
+        }
+      },
+      "632": {
+        "de": {
+          "AZM": 52,
+          "BAZ": 26,
+          "BLI": 27,
+          "NZZ": 15,
+          "SRF": 50,
+          "TA": 28,
+          "WEW": 2,
+          "WOZ": 6,
+          "ZWA": 7,
+          "ZWAO": 21
+        },
+        "fr": {
+          "HEU": 32,
+          "NNTLM": 38,
+          "RTS": 19,
+          "TDG": 25,
+          "TPS": 19,
+          "ZWAS": 7,
+          "ZWSO": 35
+        }
+      },
+      "633": {
+        "de": {
+          "AZM": 20,
+          "BAZ": 17,
+          "BLI": 8,
+          "NZZ": 12,
+          "SRF": 42,
+          "TA": 20,
+          "WEW": 3,
+          "WOZ": 3,
+          "ZWA": 2,
+          "ZWAO": 6
+        },
+        "fr": {
+          "HEU": 9,
+          "NNTLM": 22,
+          "RTS": 11,
+          "TDG": 9,
+          "TPS": 11,
+          "ZWAS": 4,
+          "ZWSO": 22
+        }
+      },
+      "634": {
+        "de": {
+          "AZM": 44,
+          "BAZ": 26,
+          "BLI": 18,
+          "NZZ": 25,
+          "SRF": 50,
+          "TA": 31,
+          "WEW": 9,
+          "WOZ": 5,
+          "ZWA": 6,
+          "ZWAO": 22
+        },
+        "fr": {
+          "HEU": 22,
+          "NNTLM": 28,
+          "RTS": 20,
+          "TDG": 26,
+          "TPS": 40,
+          "ZWAS": 5,
+          "ZWSO": 33
+        }
+      },
+      "635": {
+        "de": {
+          "AZM": 60,
+          "BAZ": 34,
+          "BLI": 21,
+          "NZZ": 32,
+          "SRF": 59,
+          "TA": 39,
+          "WEW": 12,
+          "WOZ": 5,
+          "ZWA": 8,
+          "ZWAO": 23
+        },
+        "fr": {
+          "HEU": 34,
+          "NNTLM": 54,
+          "RTS": 37,
+          "TDG": 39,
+          "TPS": 38,
+          "ZWAS": 7,
+          "ZWSO": 43
+        }
+      },
+      "636": {
+        "de": {
+          "AZM": 156,
+          "BAZ": 62,
+          "BLI": 44,
+          "NZZ": 85,
+          "SRF": 74,
+          "TA": 93,
+          "WEW": 30,
+          "WOZ": 21,
+          "ZWA": 12,
+          "ZWAO": 35
+        },
+        "fr": {
+          "HEU": 60,
+          "NNTLM": 51,
+          "RTS": 41,
+          "TDG": 41,
+          "TPS": 74,
+          "ZWAS": 10,
+          "ZWSO": 45
+        }
+      },
+      "637": {
+        "de": {
+          "AZM": 35,
+          "BAZ": 15,
+          "BLI": 9,
+          "NZZ": 14,
+          "SRF": 44,
+          "TA": 20,
+          "WOZ": 4,
+          "ZWA": 3,
+          "ZWAO": 16
+        },
+        "fr": {
+          "HEU": 11,
+          "NNTLM": 23,
+          "RTS": 19,
+          "TDG": 9,
+          "TPS": 13,
+          "ZWAS": 5,
+          "ZWSO": 24
+        }
+      },
+      "638": {
+        "de": {
+          "AZM": 74,
+          "BAZ": 43,
+          "BLI": 25,
+          "NZZ": 31,
+          "SRF": 60,
+          "TA": 51,
+          "WEW": 19,
+          "WOZ": 12,
+          "ZWA": 20,
+          "ZWAO": 37
+        },
+        "fr": {
+          "HEU": 26,
+          "NNTLM": 10,
+          "RTS": 21,
+          "TDG": 17,
+          "TPS": 30,
+          "ZWAS": 7,
+          "ZWSO": 17
+        }
+      },
+      "639": {
+        "de": {
+          "AZM": 62,
+          "BAZ": 24,
+          "BLI": 19,
+          "NZZ": 32,
+          "SRF": 52,
+          "TA": 28,
+          "WEW": 2,
+          "WOZ": 10,
+          "ZWA": 5,
+          "ZWAO": 14
+        },
+        "fr": {
+          "HEU": 18,
+          "NNTLM": 16,
+          "RTS": 18,
+          "TDG": 16,
+          "TPS": 21,
+          "ZWAS": 9,
+          "ZWSO": 16
+        }
+      },
+      "640": {
+        "de": {
+          "AZM": 35,
+          "BAZ": 18,
+          "BLI": 6,
+          "NZZ": 16,
+          "SRF": 43,
+          "TA": 23,
+          "WEW": 4,
+          "WOZ": 7,
+          "ZWA": 4,
+          "ZWAO": 5
+        },
+        "fr": {
+          "HEU": 24,
+          "NNTLM": 13,
+          "RTS": 24,
+          "TDG": 14,
+          "TPS": 15,
+          "ZWAS": 6,
+          "ZWSO": 15
+        }
+      },
+      "641": {
+        "de": {
+          "AZM": 117,
+          "BAZ": 39,
+          "BLI": 15,
+          "NZZ": 44,
+          "SRF": 55,
+          "TA": 52,
+          "WEW": 8,
+          "WOZ": 11,
+          "ZWA": 14,
+          "ZWAO": 19
+        },
+        "fr": {
+          "HEU": 19,
+          "NNTLM": 7,
+          "RTS": 15,
+          "TDG": 9,
+          "TPS": 16,
+          "ZWAS": 2,
+          "ZWSO": 12
+        }
+      },
+      "642": {
+        "de": {
+          "AZM": 101,
+          "BAZ": 46,
+          "BLI": 31,
+          "NZZ": 37,
+          "SRF": 45,
+          "TA": 54,
+          "WEW": 6,
+          "WOZ": 11,
+          "ZWA": 18,
+          "ZWAO": 25
+        },
+        "fr": {
+          "HEU": 22,
+          "NNTLM": 14,
+          "RTS": 19,
+          "TDG": 12,
+          "TPS": 13,
+          "ZWAS": 5,
+          "ZWSO": 18
+        }
+      },
+      "643": {
+        "de": {
+          "AZM": 33,
+          "BAZ": 27,
+          "BLI": 9,
+          "NZZ": 29,
+          "SRF": 142,
+          "TA": 26,
+          "WEW": 9,
+          "WOZ": 1,
+          "ZWA": 9,
+          "ZWAO": 36
+        },
+        "fr": {
+          "HEU": 13,
+          "NNTLM": 26,
+          "RTS": 14,
+          "TDG": 9,
+          "TPS": 19,
+          "ZWAS": 7,
+          "ZWSO": 26
+        }
+      },
+      "644": {
+        "de": {
+          "AZM": 140,
+          "BAZ": 60,
+          "BLI": 31,
+          "NZZ": 73,
+          "SRF": 77,
+          "TA": 75,
+          "WEW": 25,
+          "WOZ": 10,
+          "ZWA": 11,
+          "ZWAO": 31
+        },
+        "fr": {
+          "HEU": 54,
+          "NNTLM": 30,
+          "RTS": 34,
+          "TDG": 43,
+          "TPS": 45,
+          "ZWAS": 9,
+          "ZWSO": 27
+        }
+      },
+      "645": {
+        "de": {
+          "AZM": 33,
+          "BAZ": 21,
+          "BLI": 12,
+          "NZZ": 17,
+          "SRF": 25,
+          "TA": 24,
+          "WEW": 3,
+          "WOZ": 18,
+          "ZWA": 3,
+          "ZWAO": 17
+        },
+        "fr": {
+          "HEU": 15,
+          "NNTLM": 11,
+          "RTS": 12,
+          "TDG": 6,
+          "TPS": 16,
+          "ZWAS": 4,
+          "ZWSO": 14
+        }
+      },
+      "646": {
+        "de": {
+          "AZM": 45,
+          "BAZ": 32,
+          "BLI": 17,
+          "NZZ": 27,
+          "SRF": 38,
+          "TA": 31,
+          "WEW": 6,
+          "WOZ": 9,
+          "ZWA": 10,
+          "ZWAO": 25
+        },
+        "fr": {
+          "HEU": 18,
+          "NNTLM": 16,
+          "RTS": 21,
+          "TDG": 17,
+          "TPS": 14,
+          "ZWAS": 6,
+          "ZWSO": 17
+        }
+      },
+      "647": {
+        "de": {
+          "AZM": 102,
+          "BAZ": 33,
+          "BLI": 32,
+          "NZZ": 30,
+          "SRF": 65,
+          "TA": 39,
+          "WEW": 10,
+          "WOZ": 10,
+          "ZWA": 18,
+          "ZWAO": 34
+        },
+        "fr": {
+          "HEU": 42,
+          "NNTLM": 26,
+          "RTS": 31,
+          "TDG": 38,
+          "TPS": 34,
+          "ZWAS": 16,
+          "ZWSO": 28
+        }
+      },
+      "648": {
+        "de": {
+          "AZM": 49,
+          "BAZ": 26,
+          "BLI": 15,
+          "NZZ": 24,
+          "SRF": 48,
+          "TA": 33,
+          "WEW": 2,
+          "WOZ": 9,
+          "ZWA": 7,
+          "ZWAO": 19
+        },
+        "fr": {
+          "HEU": 21,
+          "NNTLM": 10,
+          "RTS": 24,
+          "TDG": 8,
+          "TPS": 14,
+          "ZWAS": 7,
+          "ZWSO": 16
+        }
+      },
+      "649": {
+        "de": {
+          "AZM": 31,
+          "BAZ": 16,
+          "BLI": 2,
+          "NZZ": 22,
+          "SRF": 38,
+          "TA": 20,
+          "WEW": 3,
+          "WOZ": 2,
+          "ZWA": 5,
+          "ZWAO": 14
+        },
+        "fr": {
+          "HEU": 5,
+          "NNTLM": 10,
+          "RTS": 15,
+          "TDG": 4,
+          "TPS": 5,
+          "ZWAS": 3,
+          "ZWSO": 13
+        }
+      },
+      "650": {
+        "de": {
+          "AZM": 149,
+          "BAZ": 67,
+          "BLI": 45,
+          "NZZ": 95,
+          "SRF": 210,
+          "TA": 87,
+          "WEW": 15,
+          "WOZ": 12,
+          "ZWA": 30,
+          "ZWAO": 70
+        },
+        "fr": {
+          "AZM": 1,
+          "HEU": 116,
+          "NNTLM": 140,
+          "RTS": 144,
+          "TDG": 116,
+          "TPS": 94,
+          "ZWAS": 56,
+          "ZWSO": 172
+        }
+      },
+      "651": {
+        "de": {
+          "AZM": 21,
+          "BAZ": 18,
+          "BLI": 8,
+          "NZZ": 16,
+          "SRF": 37,
+          "TA": 17,
+          "WEW": 1,
+          "WOZ": 2,
+          "ZWAO": 9
+        },
+        "fr": {
+          "HEU": 5,
+          "NNTLM": 8,
+          "RTS": 14,
+          "TDG": 5,
+          "TPS": 12,
+          "ZWAS": 3,
+          "ZWSO": 13
+        }
+      },
+      "652": {
+        "de": {
+          "AZM": 32,
+          "BAZ": 21,
+          "BLI": 12,
+          "NZZ": 17,
+          "SRF": 45,
+          "TA": 21,
+          "WEW": 3,
+          "WOZ": 1,
+          "ZWA": 3,
+          "ZWAO": 16
+        },
+        "fr": {
+          "HEU": 19,
+          "NNTLM": 15,
+          "RTS": 18,
+          "TDG": 10,
+          "TPS": 18,
+          "ZWAS": 6,
+          "ZWSO": 20
+        }
+      },
+      "653": {
+        "de": {
+          "AZM": 43,
+          "BAZ": 28,
+          "BLI": 17,
+          "NZZ": 31,
+          "SRF": 52,
+          "TA": 34,
+          "WEW": 8,
+          "WOZ": 8,
+          "ZWA": 3,
+          "ZWAO": 16
+        },
+        "fr": {
+          "HEU": 20,
+          "NNTLM": 22,
+          "RTS": 17,
+          "TDG": 15,
+          "TPS": 19,
+          "ZWAS": 10,
+          "ZWSO": 23
+        }
+      },
+      "654": {
+        "de": {
+          "AZM": 81,
+          "BAZ": 31,
+          "BLI": 13,
+          "NZZ": 47,
+          "SRF": 51,
+          "TA": 42,
+          "WEW": 15,
+          "WOZ": 13,
+          "ZWA": 10,
+          "ZWAO": 22
+        },
+        "fr": {
+          "HEU": 25,
+          "NNTLM": 14,
+          "RTS": 18,
+          "TDG": 13,
+          "TPS": 23,
+          "ZWAS": 6,
+          "ZWSO": 19
+        }
+      },
+      "655": {
+        "de": {
+          "AZM": 140,
+          "BAZ": 83,
+          "BLI": 47,
+          "NZZ": 161,
+          "SRF": 135,
+          "TA": 109,
+          "WEW": 58,
+          "WOZ": 31,
+          "ZWA": 32,
+          "ZWAO": 59
+        },
+        "fr": {
+          "AZM": 1,
+          "HEU": 245,
+          "NNTLM": 296,
+          "RTS": 189,
+          "TDG": 217,
+          "TPS": 322,
+          "ZWAS": 62,
+          "ZWSO": 304
+        }
+      },
+      "656": {
+        "de": {
+          "AZM": 34,
+          "BAZ": 21,
+          "BLI": 8,
+          "NZZ": 27,
+          "SRF": 50,
+          "TA": 28,
+          "WEW": 3,
+          "WOZ": 2,
+          "ZWA": 3,
+          "ZWAO": 19
+        },
+        "fr": {
+          "HEU": 18,
+          "NNTLM": 17,
+          "RTS": 16,
+          "TDG": 15,
+          "TPS": 17,
+          "ZWAS": 6,
+          "ZWSO": 18
+        }
+      },
+      "657": {
+        "de": {
+          "AZM": 47,
+          "BAZ": 32,
+          "BLI": 13,
+          "NZZ": 37,
+          "SRF": 63,
+          "TA": 29,
+          "WEW": 6,
+          "WOZ": 17,
+          "ZWA": 1,
+          "ZWAO": 18
+        },
+        "fr": {
+          "HEU": 17,
+          "NNTLM": 15,
+          "RTS": 18,
+          "TDG": 25,
+          "TPS": 33,
+          "ZWAS": 7,
+          "ZWSO": 19
+        }
+      },
+      "658": {
+        "de": {
+          "AZM": 42,
+          "BAZ": 20,
+          "BLI": 17,
+          "NZZ": 22,
+          "SRF": 45,
+          "TA": 20,
+          "WOZ": 7,
+          "ZWA": 5,
+          "ZWAO": 19
+        },
+        "fr": {
+          "HEU": 20,
+          "NNTLM": 13,
+          "RTS": 12,
+          "TDG": 7,
+          "TPS": 19,
+          "ZWAS": 6,
+          "ZWSO": 23
+        }
+      },
+      "659": {
+        "de": {
+          "AZM": 1,
+          "BAZ": 1,
+          "SRF": 17,
+          "TA": 1,
+          "ZWAO": 1
+        },
+        "fr": {
+          "HEU": 13,
+          "NNTLM": 7,
+          "RTS": 8,
+          "TDG": 7,
+          "TPS": 11,
+          "ZWAS": 3,
+          "ZWSO": 14
+        }
+      },
+      "660": {
+        "de": {
+          "AZM": 57,
+          "BAZ": 36,
+          "BLI": 21,
+          "NZZ": 46,
+          "SRF": 62,
+          "TA": 40,
+          "WEW": 8,
+          "WOZ": 8,
+          "ZWA": 11,
+          "ZWAO": 28
+        },
+        "fr": {
+          "HEU": 33,
+          "NNTLM": 31,
+          "RTS": 28,
+          "TDG": 27,
+          "TPS": 36,
+          "ZWAS": 13,
+          "ZWSO": 32
+        }
+      },
+      "661": {
+        "de": {
+          "AZM": 34,
+          "BAZ": 14,
+          "BLI": 7,
+          "NZZ": 17,
+          "SRF": 43,
+          "TA": 15,
+          "WEW": 1,
+          "WOZ": 4,
+          "ZWA": 3,
+          "ZWAO": 5
+        },
+        "fr": {
+          "HEU": 9,
+          "NNTLM": 19,
+          "RTS": 12,
+          "TDG": 11,
+          "TPS": 12,
+          "ZWAS": 4,
+          "ZWSO": 21
+        }
+      },
+      "662": {
+        "de": {
+          "AZM": 30,
+          "BAZ": 24,
+          "BLI": 6,
+          "NZZ": 27,
+          "SRF": 39,
+          "TA": 19,
+          "WEW": 4,
+          "WOZ": 8,
+          "ZWA": 5,
+          "ZWAO": 19
+        },
+        "fr": {
+          "HEU": 5,
+          "NNTLM": 5,
+          "RTS": 13,
+          "TDG": 6,
+          "TPS": 10,
+          "ZWAS": 5,
+          "ZWSO": 11
+        }
+      },
+      "663": {
+        "de": {
+          "AZM": 73,
+          "BAZ": 34,
+          "BLI": 23,
+          "NZZ": 56,
+          "SRF": 37,
+          "TA": 51,
+          "WEW": 26,
+          "WOZ": 12,
+          "ZWA": 20,
+          "ZWAO": 37
+        },
+        "fr": {
+          "HEU": 50,
+          "NNTLM": 22,
+          "RTS": 29,
+          "TDG": 25,
+          "TPS": 42,
+          "ZWAS": 9,
+          "ZWSO": 28
+        }
+      },
+      "664": {
+        "de": {
+          "AZM": 15,
+          "BAZ": 16,
+          "BLI": 8,
+          "NZZ": 11,
+          "SRF": 44,
+          "TA": 15,
+          "WEW": 5,
+          "ZWA": 6,
+          "ZWAO": 21
+        },
+        "fr": {
+          "HEU": 9,
+          "NNTLM": 16,
+          "RTS": 17,
+          "TDG": 5,
+          "TPS": 13,
+          "ZWAS": 4,
+          "ZWSO": 14
+        }
+      },
+      "665": {
+        "de": {
+          "AZM": 159,
+          "BAZ": 55,
+          "BLI": 60,
+          "NZZ": 69,
+          "SRF": 105,
+          "TA": 82,
+          "WEW": 22,
+          "WOZ": 16,
+          "ZWA": 33,
+          "ZWAO": 46
+        },
+        "fr": {
+          "HEU": 85,
+          "NNTLM": 37,
+          "RTS": 47,
+          "TDG": 67,
+          "TPS": 60,
+          "ZWAS": 13,
+          "ZWSO": 24
+        }
+      },
+      "666": {
+        "de": {
+          "AZM": 56,
+          "BAZ": 24,
+          "BLI": 17,
+          "NZZ": 27,
+          "SRF": 61,
+          "TA": 28,
+          "WEW": 3,
+          "WOZ": 3,
+          "ZWA": 9,
+          "ZWAO": 16
+        },
+        "fr": {
+          "HEU": 17,
+          "NNTLM": 8,
+          "RTS": 37,
+          "TDG": 17,
+          "TPS": 20,
+          "ZWAS": 6,
+          "ZWSO": 12
+        }
+      },
+      "667": {
+        "de": {
+          "AZM": 39,
+          "BAZ": 22,
+          "BLI": 24,
+          "NZZ": 18,
+          "SRF": 45,
+          "TA": 27,
+          "WEW": 4,
+          "WOZ": 11,
+          "ZWA": 10,
+          "ZWAO": 24
+        },
+        "fr": {
+          "HEU": 10,
+          "NNTLM": 10,
+          "RTS": 20,
+          "TDG": 6,
+          "TPS": 7,
+          "ZWAS": 1,
+          "ZWSO": 6
+        }
+      },
+      "668": {
+        "de": {
+          "AZM": 40,
+          "BAZ": 26,
+          "BLI": 19,
+          "NZZ": 29,
+          "SRF": 41,
+          "TA": 29,
+          "WEW": 1,
+          "WOZ": 5,
+          "ZWA": 14,
+          "ZWAO": 26
+        },
+        "fr": {
+          "HEU": 22,
+          "NNTLM": 16,
+          "RTS": 24,
+          "TDG": 16,
+          "TPS": 13,
+          "ZWAS": 6,
+          "ZWSO": 21
+        }
+      },
+      "669": {
+        "de": {
+          "AZM": 10,
+          "BAZ": 13,
+          "BLI": 2,
+          "NZZ": 9,
+          "SRF": 16,
+          "TA": 15,
+          "WEW": 1,
+          "WOZ": 1,
+          "ZWA": 5,
+          "ZWAO": 15
+        },
+        "fr": {
+          "HEU": 6,
+          "NNTLM": 6,
+          "RTS": 14,
+          "TDG": 4,
+          "TPS": 2,
+          "ZWAS": 2,
+          "ZWSO": 10
+        }
+      },
+      "670": {
+        "de": {
+          "AZM": 67,
+          "BAZ": 33,
+          "BLI": 25,
+          "NZZ": 33,
+          "SRF": 53,
+          "TA": 42,
+          "WEW": 18,
+          "WOZ": 8,
+          "ZWA": 9,
+          "ZWAO": 20
+        },
+        "fr": {
+          "HEU": 24,
+          "NNTLM": 12,
+          "RTS": 24,
+          "TDG": 15,
+          "TPS": 15,
+          "ZWAS": 5,
+          "ZWSO": 15
+        }
+      },
+      "671": {
+        "de": {
+          "AZM": 56,
+          "BAZ": 27,
+          "BLI": 7,
+          "NZZ": 25,
+          "SRF": 44,
+          "TA": 27,
+          "WEW": 6,
+          "WOZ": 4,
+          "ZWA": 9,
+          "ZWAO": 20
+        },
+        "fr": {
+          "HEU": 36,
+          "NNTLM": 6,
+          "RTS": 20,
+          "TDG": 16,
+          "TPS": 24,
+          "ZWAS": 4,
+          "ZWSO": 9
+        }
+      },
+      "672": {
+        "de": {
+          "AZM": 58,
+          "BAZ": 42,
+          "BLI": 37,
+          "NZZ": 44,
+          "SRF": 54,
+          "TA": 44,
+          "WEW": 5,
+          "WOZ": 6,
+          "ZWA": 15,
+          "ZWAO": 27
+        },
+        "fr": {
+          "HEU": 27,
+          "NNTLM": 15,
+          "RTS": 28,
+          "TDG": 21,
+          "TPS": 27,
+          "ZWAS": 6,
+          "ZWSO": 16
+        }
+      },
+      "673": {
+        "de": {
+          "AZM": 100,
+          "BAZ": 58,
+          "BLI": 28,
+          "NZZ": 37,
+          "SRF": 58,
+          "TA": 54,
+          "WEW": 8,
+          "WOZ": 18,
+          "ZWA": 17,
+          "ZWAO": 33
+        },
+        "fr": {
+          "HEU": 41,
+          "NNTLM": 20,
+          "RTS": 26,
+          "TDG": 38,
+          "TPS": 28,
+          "ZWAS": 5,
+          "ZWSO": 14
+        }
+      },
+      "674": {
+        "de": {
+          "AZM": 20,
+          "BAZ": 23,
+          "BLI": 6,
+          "NZZ": 20,
+          "SRF": 41,
+          "TA": 22,
+          "WEW": 1,
+          "WOZ": 3,
+          "ZWA": 8,
+          "ZWAO": 15
+        },
+        "fr": {
+          "HEU": 16,
+          "NNTLM": 11,
+          "RTS": 14,
+          "TDG": 11,
+          "TPS": 13,
+          "ZWAS": 8,
+          "ZWSO": 13
+        }
+      },
+      "675": {
+        "de": {
+          "AZM": 29,
+          "BAZ": 29,
+          "BLI": 9,
+          "NZZ": 27,
+          "SRF": 54,
+          "TA": 30,
+          "WEW": 2,
+          "WOZ": 7,
+          "ZWA": 13,
+          "ZWAO": 23
+        },
+        "fr": {
+          "HEU": 23,
+          "NNTLM": 13,
+          "RTS": 19,
+          "TDG": 12,
+          "TPS": 18,
+          "ZWAS": 8,
+          "ZWSO": 13
+        }
+      },
+      "676": {
+        "de": {
+          "AZM": 44,
+          "BAZ": 26,
+          "BLI": 20,
+          "NZZ": 28,
+          "SRF": 43,
+          "TA": 25,
+          "WEW": 8,
+          "WOZ": 5,
+          "ZWA": 18,
+          "ZWAO": 29
+        },
+        "fr": {
+          "HEU": 33,
+          "NNTLM": 8,
+          "RTS": 20,
+          "TDG": 18,
+          "TPS": 14,
+          "ZWAS": 9,
+          "ZWSO": 10
+        }
+      }
+    }
+  },
+  "updated_at": "2026-12-04T03:36:06+00:00",
+  "interpretations": {
+    "keyword_match": "Case-insensitive after NFC normalisation; guillemets and quotes dropped, apostrophes and dashes unified; a keyword must start a word and may be followed by letters (inflection, compounds) but not by a digit; spaces and hyphens in a keyword match any run of spaces and hyphens. Keywords of both languages are matched against every article.",
+    "dates": "pubtime converted to Europe/Zurich; the window is J-56..J+3 inclusive, on the local calendar date.",
+    "duplicates": "An id repeated inside a quarter file is counted once (first row). Print and online codes, and shared Tamedia copy, are not de-duplicated.",
+    "language": "Article language from the Swissdox `language` field; titles in the prompt are given in that language (German if neither de nor fr).",
+    "other_proposal": "Not a model output: one call per (article, voting day) returns the main proposal; an article with main == Y is `other_proposal` for every other proposal of that day.",
+    "invalid_answers": "An answer that is not valid JSON, names an id not of that day, or says none without a category counts as not positive for any proposal; their number is reported.",
+    "v1_gold": "Positive iff action == 'keep' (A_headline_only included); predicted positive iff main == '631'. Count error = (predicted positives - gold positives) / gold positives. Strong subset excludes A_headline_only.",
+    "v1_split": "train_test_split(test_size=0.5, stratify=tier, random_state=0) on the 473 gold articles sorted by id.",
+    "revisions": "Version 0 is the first prompt; at most 3 revisions (versions 1-3). Revisions are written from dev metrics by tier and category only, without reading any article text.",
+    "model_choice": "Candidates passing the bar on the test half, ordered by projected full-run cost; the cheapest runs the corpus.",
+    "v2_sample": "Candidates of voting days other than 2020-09-27, cells = language x year x (chosen model positive for some proposal or not); equal allocation, 300 / n_cells per cell, short cells taken whole and the rest spread over the others by seed 0. Kappa on the exact `main` label (proposal id / roundup / none) and on the binary 'positive for some proposal'; positive agreement = 2a / (2a + b + c) on the binary label. Unweighted: the sample is stratified, not representative.",
+    "v2_model": "claude-opus-5-5, effort low, thinking on (it cannot be disabled on that model), same frozen prompt and the chosen cut.",
+    "cost": "List prices; cache reads at 0.1x and cache writes at 1.25x input. The gate projects without caching (an upper bound)."
+  },
+  "limits": [
+    "The only measured precision and recall come from one vote (A-631), German only, 2020. For French, other years and other votes, V2 gives model agreement and V3 an aggregate comparison, not a measured precision.",
+    "Recall is measured only among keyword candidates; articles stage 1 misses are not seen.",
+    "Per-outlet error is not measured. Differences in counts between outlets may partly come from the filter.",
+    "The step 3 precision for the report still needs a stratified hand-labelled sample if the report is to claim one."
+  ],
+  "gate": {
+    "n_candidates": 17516,
+    "output_tokens_assumed": 40,
+    "token_count_model": "claude-haiku-5-5",
+    "prompt_hash_counted": "efc6b609ee16",
+    "note": "Mean input tokens are counted with the version-0 prompt on the dev half (count_tokens, free). The gate is not re-run after the prompt changes; the frozen prompt's tokens are reported beside it.",
+    "candidates": [
+      {
+        "model": "deepseek-v4.1-flash-1017",
+        "cut": 4000,
+        "status": "dropped_licence",
+        "projected_usd": null,
+        "reason": "Swissdox ToU (2026-07-22) clause 4 forbids sending the data to any LLM without written permission from Swissdox and UZH; the user confirmed only that the project's use of Anthropic models is known to them. The terms do not clearly allow a third-party provider through OpenRouter, so the spec drops this candidate before any call."
+      },
+      {
+        "model": "deepseek-v4.1-flash-1017",
+        "cut": 2000,
+        "status": "dropped_licence",
+        "projected_usd": null,
+        "reason": "Swissdox ToU (2026-07-22) clause 4 forbids sending the data to any LLM without written permission from Swissdox and UZH; the user confirmed only that the project's use of Anthropic models is known to them. The terms do not clearly allow a third-party provider through OpenRouter, so the spec drops this candidate before any call."
+      },
+      {
+        "model": "gpt-5-nano",
+        "cut": 4000,
+        "status": "dropped_licence",
+        "projected_usd": null,
+        "reason": "same as deepseek-v4.1-flash-1017"
+      },
+      {
+        "model": "gpt-5-nano",
+        "cut": 2000,
+        "status": "dropped_licence",
+        "projected_usd": null,
+        "reason": "same as deepseek-v4.1-flash-1017"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "cut": 4000,
+        "projected_usd": 6.12,
+        "status": "kept",
+        "mean_input_tokens_dev": 3291.3
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "cut": 2000,
+        "projected_usd": 4.97,
+        "status": "kept",
+        "mean_input_tokens_dev": 2635.1
+      }
+    ]
+  },
+  "spend": {
+    "validation": [
+      {
+        "tag": "dev-v0",
+        "calls": 236,
+        "usd": 0.0554,
+        "input_tokens": 486000,
+        "cache_read_input_tokens": 270820,
+        "cache_creation_input_tokens": 19696,
+        "output_tokens": 3166,
+        "cached_share": 0.3488,
+        "rate_limited": 0,
+        "n_errors": 0,
+        "errors_sample": [],
+        "stopped_by_cap": false,
+        "stopped_by_clock": false,
+        "seconds": 9.7
+      },
+      {
+        "tag": "dev-v1",
+        "calls": 236,
+        "usd": 0.0562,
+        "input_tokens": 486000,
+        "cache_read_input_tokens": 316580,
+        "cache_creation_input_tokens": 23024,
+        "output_tokens": 3188,
+        "cached_share": 0.3835,
+        "rate_limited": 0,
+        "n_errors": 0,
+        "errors_sample": [],
+        "stopped_by_cap": false,
+        "stopped_by_clock": false,
+        "seconds": 9.4
+      },
+      {
+        "tag": "dev-v2",
+        "calls": 236,
+        "usd": 0.0567,
+        "input_tokens": 486000,
+        "cache_read_input_tokens": 339020,
+        "cache_creation_input_tokens": 24656,
+        "output_tokens": 3210,
+        "cached_share": 0.399,
+        "rate_limited": 0,
+        "n_errors": 0,
+        "errors_sample": [],
+        "stopped_by_cap": false,
+        "stopped_by_clock": false,
+        "seconds": 9.6
+      },
+      {
+        "tag": "test-claude-haiku-5-5-4000",
+        "calls": 237,
+        "usd": 0.0526,
+        "input_tokens": 473785,
+        "cache_read_input_tokens": 365217,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 3224,
+        "cached_share": 0.4353,
+        "rate_limited": 0,
+        "n_errors": 0,
+        "errors_sample": [],
+        "stopped_by_cap": false,
+        "stopped_by_clock": false,
+        "seconds": 9.4
+      },
+      {
+        "tag": "test-claude-haiku-5-5-2000",
+        "calls": 237,
+        "usd": 0.0378,
+        "input_tokens": 324849,
+        "cache_read_input_tokens": 365217,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 3235,
+        "cached_share": 0.5292,
+        "rate_limited": 0,
+        "n_errors": 0,
+        "errors_sample": [],
+        "stopped_by_cap": false,
+        "stopped_by_clock": false,
+        "seconds": 10.3
+      }
+    ]
+  },
+  "dev": [
+    {
+      "version": 0,
+      "prompt_hash": "efc6b609ee16",
+      "model": "claude-haiku-5-5",
+      "cut": 4000,
+      "metrics": {
+        "all": {
+          "n": 236,
+          "tp": 149,
+          "fp": 30,
+          "fn": 22,
+          "precision": 0.8324022346368715,
+          "recall": 0.8713450292397661,
+          "count_error": 0.04678362573099415
+        },
+        "strong": {
+          "n": 125,
+          "tp": 49,
+          "fp": 30,
+          "fn": 11,
+          "precision": 0.620253164556962,
+          "recall": 0.8166666666666667,
+          "count_error": 0.31666666666666665
+        },
+        "missing_labels": 0,
+        "invalid": 0,
+        "by_tier": {
+          "A_headline_only": {
+            "pos_631": 100,
+            "none": 11
+          },
+          "A_main": {
+            "pos_631": 21,
+            "roundup": 1,
+            "none": 1
+          },
+          "B_important": {
+            "pos_631": 22,
+            "none": 5
+          },
+          "C_side": {
+            "pos_631": 6,
+            "none": 4
+          },
+          "D_framework": {
+            "pos_631": 12,
+            "none": 13
+          },
+          "D_passing": {
+            "pos_631": 16,
+            "roundup": 2,
+            "none": 5
+          },
+          "D_roundup": {
+            "roundup": 2,
+            "pos_631": 1,
+            "other_id": 2,
+            "none": 1
+          },
+          "E_page": {
+            "none": 9,
+            "roundup": 1,
+            "pos_631": 1
+          }
+        },
+        "category_by_tier": {
+          "A_headline_only": {
+            "null": 100,
+            "passing": 5,
+            "context": 6
+          },
+          "A_main": {
+            "null": 21,
+            "roundup": 1,
+            "page": 1
+          },
+          "B_important": {
+            "null": 22,
+            "passing": 3,
+            "context": 2
+          },
+          "C_side": {
+            "null": 6,
+            "context": 3,
+            "passing": 1
+          },
+          "D_framework": {
+            "null": 12,
+            "context": 11,
+            "passing": 2
+          },
+          "D_passing": {
+            "null": 16,
+            "roundup": 2,
+            "passing": 3,
+            "context": 2
+          },
+          "D_roundup": {
+            "roundup": 2,
+            "null": 3,
+            "context": 1
+          },
+          "E_page": {
+            "page": 5,
+            "passing": 4,
+            "roundup": 1,
+            "null": 1
+          }
+        },
+        "per_outlet_count_error": {
+          "AZM": {
+            "n": 12,
+            "gold_pos": 12,
+            "pred_pos": 10,
+            "count_error": -0.16666666666666666
+          },
+          "BAZ": {
+            "n": 12,
+            "gold_pos": 6,
+            "pred_pos": 5,
+            "count_error": -0.16666666666666666
+          },
+          "BLI": {
+            "n": 6,
+            "gold_pos": 5,
+            "pred_pos": 5,
+            "count_error": 0.0
+          },
+          "BLIO": {
+            "n": 5,
+            "gold_pos": 2,
+            "pred_pos": 2,
+            "count_error": 0.0
+          },
+          "BU": {
+            "n": 10,
+            "gold_pos": 5,
+            "pred_pos": 6,
+            "count_error": 0.2
+          },
+          "BZ": {
+            "n": 9,
+            "gold_pos": 6,
+            "pred_pos": 5,
+            "count_error": -0.16666666666666666
+          },
+          "LUZ": {
+            "n": 18,
+            "gold_pos": 16,
+            "pred_pos": 16,
+            "count_error": 0.0
+          },
+          "NNBE": {
+            "n": 11,
+            "gold_pos": 7,
+            "pred_pos": 10,
+            "count_error": 0.42857142857142855
+          },
+          "NNBS": {
+            "n": 16,
+            "gold_pos": 12,
+            "pred_pos": 15,
+            "count_error": 0.25
+          },
+          "NNBU": {
+            "n": 18,
+            "gold_pos": 15,
+            "pred_pos": 16,
+            "count_error": 0.06666666666666667
+          },
+          "NNTA": {
+            "n": 14,
+            "gold_pos": 11,
+            "pred_pos": 10,
+            "count_error": -0.09090909090909091
+          },
+          "NZZ": {
+            "n": 14,
+            "gold_pos": 11,
+            "pred_pos": 11,
+            "count_error": 0.0
+          },
+          "NZZO": {
+            "n": 11,
+            "gold_pos": 5,
+            "pred_pos": 7,
+            "count_error": 0.4
+          },
+          "NZZS": {
+            "n": 4,
+            "gold_pos": 1,
+            "pred_pos": 2,
+            "count_error": 1.0
+          },
+          "SGT": {
+            "n": 16,
+            "gold_pos": 14,
+            "pred_pos": 15,
+            "count_error": 0.07142857142857142
+          },
+          "SGTO": {
+            "n": 5,
+            "gold_pos": 3,
+            "pred_pos": 2,
+            "count_error": -0.3333333333333333
+          },
+          "SRF": {
+            "n": 19,
+            "gold_pos": 15,
+            "pred_pos": 16,
+            "count_error": 0.06666666666666667
+          },
+          "TA": {
+            "n": 13,
+            "gold_pos": 8,
+            "pred_pos": 9,
+            "count_error": 0.125
+          },
+          "TAS": {
+            "n": 4,
+            "gold_pos": 2,
+            "pred_pos": 2,
+            "count_error": 0.0
+          },
+          "WEW": {
+            "n": 5,
+            "gold_pos": 3,
+            "pred_pos": 3,
+            "count_error": 0.0
+          },
+          "WOZ": {
+            "n": 3,
+            "gold_pos": 2,
+            "pred_pos": 3,
+            "count_error": 0.5
+          },
+          "ZWA": {
+            "n": 4,
+            "gold_pos": 3,
+            "pred_pos": 3,
+            "count_error": 0.0
+          },
+          "ZWAO": {
+            "n": 7,
+            "gold_pos": 7,
+            "pred_pos": 6,
+            "count_error": -0.14285714285714285
+          }
+        }
+      },
+      "passes": {
+        "precision": false,
+        "recall": true,
+        "count_error": true
+      },
+      "cost": {
+        "calls": 236,
+        "usd": 0.0554,
+        "input_tokens": 486000,
+        "cache_read_input_tokens": 270820,
+        "cache_creation_input_tokens": 19696,
+        "output_tokens": 3166,
+        "cached_share": 0.3488,
+        "rate_limited": 0,
+        "n_errors": 0,
+        "errors_sample": [],
+        "stopped_by_cap": false,
+        "stopped_by_clock": false,
+        "seconds": 9.7
+      }
+    },
+    {
+      "version": 1,
+      "prompt_hash": "514d1ceaaaa5",
+      "model": "claude-haiku-5-5",
+      "cut": 4000,
+      "metrics": {
+        "all": {
+          "n": 236,
+          "tp": 153,
+          "fp": 26,
+          "fn": 18,
+          "precision": 0.8547486033519553,
+          "recall": 0.8947368421052632,
+          "count_error": 0.04678362573099415
+        },
+        "strong": {
+          "n": 125,
+          "tp": 51,
+          "fp": 26,
+          "fn": 9,
+          "precision": 0.6623376623376623,
+          "recall": 0.85,
+          "count_error": 0.2833333333333333
+        },
+        "missing_labels": 0,
+        "invalid": 4,
+        "by_tier": {
+          "A_headline_only": {
+            "pos_631": 102,
+            "none": 8,
+            "other_id": 1
+          },
+          "A_main": {
+            "pos_631": 21,
+            "roundup": 1,
+            "none": 1
+          },
+          "B_important": {
+            "pos_631": 22,
+            "none": 5
+          },
+          "C_side": {
+            "pos_631": 8,
+            "none": 2
+          },
+          "D_framework": {
+            "pos_631": 10,
+            "none": 15
+          },
+          "D_passing": {
+            "pos_631": 12,
+            "roundup": 2,
+            "none": 7,
+            "invalid": 2
+          },
+          "D_roundup": {
+            "none": 2,
+            "roundup": 2,
+            "other_id": 2
+          },
+          "E_page": {
+            "pos_631": 4,
+            "none": 7
+          }
+        },
+        "category_by_tier": {
+          "A_headline_only": {
+            "null": 103,
+            "context": 7,
+            "passing": 1
+          },
+          "A_main": {
+            "null": 21,
+            "roundup": 1,
+            "page": 1
+          },
+          "B_important": {
+            "null": 22,
+            "passing": 2,
+            "context": 3
+          },
+          "C_side": {
+            "null": 8,
+            "context": 1,
+            "passing": 1
+          },
+          "D_framework": {
+            "null": 10,
+            "context": 12,
+            "passing": 3
+          },
+          "D_passing": {
+            "null": 14,
+            "roundup": 2,
+            "passing": 3,
+            "context": 4
+          },
+          "D_roundup": {
+            "null": 4,
+            "roundup": 2
+          },
+          "E_page": {
+            "null": 4,
+            "passing": 5,
+            "page": 2
+          }
+        },
+        "per_outlet_count_error": {
+          "AZM": {
+            "n": 12,
+            "gold_pos": 12,
+            "pred_pos": 11,
+            "count_error": -0.08333333333333333
+          },
+          "BAZ": {
+            "n": 12,
+            "gold_pos": 6,
+            "pred_pos": 6,
+            "count_error": 0.0
+          },
+          "BLI": {
+            "n": 6,
+            "gold_pos": 5,
+            "pred_pos": 5,
+            "count_error": 0.0
+          },
+          "BLIO": {
+            "n": 5,
+            "gold_pos": 2,
+            "pred_pos": 2,
+            "count_error": 0.0
+          },
+          "BU": {
+            "n": 10,
+            "gold_pos": 5,
+            "pred_pos": 8,
+            "count_error": 0.6
+          },
+          "BZ": {
+            "n": 9,
+            "gold_pos": 6,
+            "pred_pos": 7,
+            "count_error": 0.16666666666666666
+          },
+          "LUZ": {
+            "n": 18,
+            "gold_pos": 16,
+            "pred_pos": 15,
+            "count_error": -0.0625
+          },
+          "NNBE": {
+            "n": 11,
+            "gold_pos": 7,
+            "pred_pos": 9,
+            "count_error": 0.2857142857142857
+          },
+          "NNBS": {
+            "n": 16,
+            "gold_pos": 12,
+            "pred_pos": 12,
+            "count_error": 0.0
+          },
+          "NNBU": {
+            "n": 18,
+            "gold_pos": 15,
+            "pred_pos": 16,
+            "count_error": 0.06666666666666667
+          },
+          "NNTA": {
+            "n": 14,
+            "gold_pos": 11,
+            "pred_pos": 10,
+            "count_error": -0.09090909090909091
+          },
+          "NZZ": {
+            "n": 14,
+            "gold_pos": 11,
+            "pred_pos": 11,
+            "count_error": 0.0
+          },
+          "NZZO": {
+            "n": 11,
+            "gold_pos": 5,
+            "pred_pos": 7,
+            "count_error": 0.4
+          },
+          "NZZS": {
+            "n": 4,
+            "gold_pos": 1,
+            "pred_pos": 3,
+            "count_error": 2.0
+          },
+          "SGT": {
+            "n": 16,
+            "gold_pos": 14,
+            "pred_pos": 14,
+            "count_error": 0.0
+          },
+          "SGTO": {
+            "n": 5,
+            "gold_pos": 3,
+            "pred_pos": 3,
+            "count_error": 0.0
+          },
+          "SRF": {
+            "n": 19,
+            "gold_pos": 15,
+            "pred_pos": 16,
+            "count_error": 0.06666666666666667
+          },
+          "TA": {
+            "n": 13,
+            "gold_pos": 8,
+            "pred_pos": 8,
+            "count_error": 0.0
+          },
+          "TAS": {
+            "n": 4,
+            "gold_pos": 2,
+            "pred_pos": 2,
+            "count_error": 0.0
+          },
+          "WEW": {
+            "n": 5,
+            "gold_pos": 3,
+            "pred_pos": 3,
+            "count_error": 0.0
+          },
+          "WOZ": {
+            "n": 3,
+            "gold_pos": 2,
+            "pred_pos": 2,
+            "count_error": 0.0
+          },
+          "ZWA": {
+            "n": 4,
+            "gold_pos": 3,
+            "pred_pos": 3,
+            "count_error": 0.0
+          },
+          "ZWAO": {
+            "n": 7,
+            "gold_pos": 7,
+            "pred_pos": 6,
+            "count_error": -0.14285714285714285
+          }
+        }
+      },
+      "passes": {
+        "precision": true,
+        "recall": true,
+        "count_error": true
+      },
+      "cost": {
+        "calls": 236,
+        "usd": 0.0562,
+        "input_tokens": 486000,
+        "cache_read_input_tokens": 316580,
+        "cache_creation_input_tokens": 23024,
+        "output_tokens": 3188,
+        "cached_share": 0.3835,
+        "rate_limited": 0,
+        "n_errors": 0,
+        "errors_sample": [],
+        "stopped_by_cap": false,
+        "stopped_by_clock": false,
+        "seconds": 9.4
+      }
+    },
+    {
+      "version": 2,
+      "prompt_hash": "c4da15c3e965",
+      "model": "claude-haiku-5-5",
+      "cut": 4000,
+      "metrics": {
+        "all": {
+          "n": 236,
+          "tp": 148,
+          "fp": 21,
+          "fn": 23,
+          "precision": 0.8757396449704142,
+          "recall": 0.8654970760233918,
+          "count_error": -0.011695906432748537
+        },
+        "strong": {
+          "n": 125,
+          "tp": 44,
+          "fp": 21,
+          "fn": 16,
+          "precision": 0.676923076923077,
+          "recall": 0.7333333333333333,
+          "count_error": 0.08333333333333333
+        },
+        "missing_labels": 0,
+        "invalid": 3,
+        "by_tier": {
+          "A_headline_only": {
+            "pos_631": 104,
+            "none": 5,
+            "roundup": 1,
+            "other_id": 1
+          },
+          "A_main": {
+            "pos_631": 22,
+            "none": 1
+          },
+          "B_important": {
+            "pos_631": 20,
+            "none": 7
+          },
+          "C_side": {
+            "none": 8,
+            "pos_631": 2
+          },
+          "D_framework": {
+            "none": 21,
+            "pos_631": 4
+          },
+          "D_passing": {
+            "pos_631": 15,
+            "none": 7,
+            "roundup": 1
+          },
+          "D_roundup": {
+            "none": 2,
+            "other_id": 1,
+            "roundup": 3
+          },
+          "E_page": {
+            "pos_631": 2,
+            "none": 9
+          }
+        },
+        "category_by_tier": {
+          "A_headline_only": {
+            "null": 105,
+            "context": 4,
+            "roundup": 1,
+            "passing": 1
+          },
+          "A_main": {
+            "null": 22,
+            "page": 1
+          },
+          "B_important": {
+            "null": 20,
+            "passing": 2,
+            "context": 5
+          },
+          "C_side": {
+            "context": 7,
+            "null": 2,
+            "passing": 1
+          },
+          "D_framework": {
+            "passing": 4,
+            "context": 17,
+            "null": 4
+          },
+          "D_passing": {
+            "null": 16,
+            "context": 4,
+            "passing": 2,
+            "roundup": 1
+          },
+          "D_roundup": {
+            "null": 3,
+            "roundup": 3
+          },
+          "E_page": {
+            "null": 2,
+            "passing": 4,
+            "page": 5
+          }
+        },
+        "per_outlet_count_error": {
+          "AZM": {
+            "n": 12,
+            "gold_pos": 12,
+            "pred_pos": 11,
+            "count_error": -0.08333333333333333
+          },
+          "BAZ": {
+            "n": 12,
+            "gold_pos": 6,
+            "pred_pos": 4,
+            "count_error": -0.3333333333333333
+          },
+          "BLI": {
+            "n": 6,
+            "gold_pos": 5,
+            "pred_pos": 5,
+            "count_error": 0.0
+          },
+          "BLIO": {
+            "n": 5,
+            "gold_pos": 2,
+            "pred_pos": 1,
+            "count_error": -0.5
+          },
+          "BU": {
+            "n": 10,
+            "gold_pos": 5,
+            "pred_pos": 6,
+            "count_error": 0.2
+          },
+          "BZ": {
+            "n": 9,
+            "gold_pos": 6,
+            "pred_pos": 5,
+            "count_error": -0.16666666666666666
+          },
+          "LUZ": {
+            "n": 18,
+            "gold_pos": 16,
+            "pred_pos": 15,
+            "count_error": -0.0625
+          },
+          "NNBE": {
+            "n": 11,
+            "gold_pos": 7,
+            "pred_pos": 10,
+            "count_error": 0.42857142857142855
+          },
+          "NNBS": {
+            "n": 16,
+            "gold_pos": 12,
+            "pred_pos": 14,
+            "count_error": 0.16666666666666666
+          },
+          "NNBU": {
+            "n": 18,
+            "gold_pos": 15,
+            "pred_pos": 16,
+            "count_error": 0.06666666666666667
+          },
+          "NNTA": {
+            "n": 14,
+            "gold_pos": 11,
+            "pred_pos": 10,
+            "count_error": -0.09090909090909091
+          },
+          "NZZ": {
+            "n": 14,
+            "gold_pos": 11,
+            "pred_pos": 12,
+            "count_error": 0.09090909090909091
+          },
+          "NZZO": {
+            "n": 11,
+            "gold_pos": 5,
+            "pred_pos": 5,
+            "count_error": 0.0
+          },
+          "NZZS": {
+            "n": 4,
+            "gold_pos": 1,
+            "pred_pos": 0,
+            "count_error": -1.0
+          },
+          "SGT": {
+            "n": 16,
+            "gold_pos": 14,
+            "pred_pos": 14,
+            "count_error": 0.0
+          },
+          "SGTO": {
+            "n": 5,
+            "gold_pos": 3,
+            "pred_pos": 2,
+            "count_error": -0.3333333333333333
+          },
+          "SRF": {
+            "n": 19,
+            "gold_pos": 15,
+            "pred_pos": 15,
+            "count_error": 0.0
+          },
+          "TA": {
+            "n": 13,
+            "gold_pos": 8,
+            "pred_pos": 8,
+            "count_error": 0.0
+          },
+          "TAS": {
+            "n": 4,
+            "gold_pos": 2,
+            "pred_pos": 1,
+            "count_error": -0.5
+          },
+          "WEW": {
+            "n": 5,
+            "gold_pos": 3,
+            "pred_pos": 4,
+            "count_error": 0.3333333333333333
+          },
+          "WOZ": {
+            "n": 3,
+            "gold_pos": 2,
+            "pred_pos": 2,
+            "count_error": 0.0
+          },
+          "ZWA": {
+            "n": 4,
+            "gold_pos": 3,
+            "pred_pos": 3,
+            "count_error": 0.0
+          },
+          "ZWAO": {
+            "n": 7,
+            "gold_pos": 7,
+            "pred_pos": 6,
+            "count_error": -0.14285714285714285
+          }
+        }
+      },
+      "passes": {
+        "precision": true,
+        "recall": true,
+        "count_error": true
+      },
+      "cost": {
+        "calls": 236,
+        "usd": 0.0567,
+        "input_tokens": 486000,
+        "cache_read_input_tokens": 339020,
+        "cache_creation_input_tokens": 24656,
+        "output_tokens": 3210,
+        "cached_share": 0.399,
+        "rate_limited": 0,
+        "n_errors": 0,
+        "errors_sample": [],
+        "stopped_by_cap": false,
+        "stopped_by_clock": false,
+        "seconds": 9.6
+      }
+    }
+  ],
+  "frozen": {
+    "version": 2,
+    "prompt_hash": "c4da15c3e965",
+    "system_sha256": "42b8dc079684bbc71110222d5fd99a06cae61324409a7a89104cdca613609743",
+    "at": "2026-12-04T03:35:41+00:00",
+    "reason": "Among the dev versions passing the bar on the dev half (v1, v2), the one whose smallest margin over the bar is largest: v1 min margin +0.005 (precision), v2 +0.015 (recall). 2 of 3 allowed revisions used."
+  },
+  "v1_test": [
+    {
+      "model": "deepseek-v4.1-flash-1017",
+      "cut": 4000,
+      "status": "dropped_licence",
+      "projected_usd": null,
+      "reason": "Swissdox ToU (2026-07-22) clause 4 forbids sending the data to any LLM without written permission from Swissdox and UZH; the user confirmed only that the project's use of Anthropic models is known to them. The terms do not clearly allow a third-party provider through OpenRouter, so the spec drops this candidate before any call.",
+      "tested": false
+    },
+    {
+      "model": "deepseek-v4.1-flash-1017",
+      "cut": 2000,
+      "status": "dropped_licence",
+      "projected_usd": null,
+      "reason": "Swissdox ToU (2026-07-22) clause 4 forbids sending the data to any LLM without written permission from Swissdox and UZH; the user confirmed only that the project's use of Anthropic models is known to them. The terms do not clearly allow a third-party provider through OpenRouter, so the spec drops this candidate before any call.",
+      "tested": false
+    },
+    {
+      "model": "gpt-5-nano",
+      "cut": 4000,
+      "status": "dropped_licence",
+      "projected_usd": null,
+      "reason": "same as deepseek-v4.1-flash-1017",
+      "tested": false
+    },
+    {
+      "model": "gpt-5-nano",
+      "cut": 2000,
+      "status": "dropped_licence",
+      "projected_usd": null,
+      "reason": "same as deepseek-v4.1-flash-1017",
+      "tested": false
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cut": 4000,
+      "projected_usd": 6.12,
+      "status": "kept",
+      "mean_input_tokens_dev": 3291.3,
+      "tested": true,
+      "metrics": {
+        "all": {
+          "n": 237,
+          "tp": 146,
+          "fp": 24,
+          "fn": 26,
+          "precision": 0.8588235294117647,
+          "recall": 0.8488372093023255,
+          "count_error": -0.011627906976744186
+        },
+        "strong": {
+          "n": 126,
+          "tp": 48,
+          "fp": 24,
+          "fn": 13,
+          "precision": 0.6666666666666666,
+          "recall": 0.7868852459016393,
+          "count_error": 0.18032786885245902
+        },
+        "missing_labels": 0,
+        "invalid": 1,
+        "by_tier": {
+          "A_headline_only": {
+            "pos_631": 98,
+            "none": 11,
+            "roundup": 1,
+            "other_id": 1
+          },
+          "A_main": {
+            "pos_631": 22,
+            "none": 1
+          },
+          "B_important": {
+            "pos_631": 19,
+            "none": 8,
+            "roundup": 1
+          },
+          "C_side": {
+            "pos_631": 7,
+            "none": 3
+          },
+          "D_framework": {
+            "none": 15,
+            "pos_631": 9,
+            "other_id": 1
+          },
+          "D_passing": {
+            "none": 13,
+            "pos_631": 10
+          },
+          "D_roundup": {
+            "roundup": 4,
+            "none": 2
+          },
+          "E_page": {
+            "none": 6,
+            "pos_631": 5
+          }
+        },
+        "category_by_tier": {
+          "A_headline_only": {
+            "null": 99,
+            "context": 10,
+            "roundup": 1,
+            "passing": 1
+          },
+          "A_main": {
+            "null": 22,
+            "context": 1
+          },
+          "B_important": {
+            "null": 19,
+            "passing": 2,
+            "context": 5,
+            "page": 1,
+            "roundup": 1
+          },
+          "C_side": {
+            "null": 7,
+            "context": 3
+          },
+          "D_framework": {
+            "context": 15,
+            "null": 10
+          },
+          "D_passing": {
+            "context": 6,
+            "null": 10,
+            "passing": 7
+          },
+          "D_roundup": {
+            "roundup": 4,
+            "null": 1,
+            "passing": 1
+          },
+          "E_page": {
+            "page": 4,
+            "null": 5,
+            "passing": 2
+          }
+        },
+        "per_outlet_count_error": {
+          "AZM": {
+            "n": 20,
+            "gold_pos": 16,
+            "pred_pos": 15,
+            "count_error": -0.0625
+          },
+          "BAZ": {
+            "n": 16,
+            "gold_pos": 10,
+            "pred_pos": 11,
+            "count_error": 0.1
+          },
+          "BLI": {
+            "n": 7,
+            "gold_pos": 6,
+            "pred_pos": 7,
+            "count_error": 0.16666666666666666
+          },
+          "BLIO": {
+            "n": 4,
+            "gold_pos": 3,
+            "pred_pos": 3,
+            "count_error": 0.0
+          },
+          "BU": {
+            "n": 16,
+            "gold_pos": 10,
+            "pred_pos": 10,
+            "count_error": 0.0
+          },
+          "BZ": {
+            "n": 7,
+            "gold_pos": 4,
+            "pred_pos": 4,
+            "count_error": 0.0
+          },
+          "LUZ": {
+            "n": 10,
+            "gold_pos": 8,
+            "pred_pos": 5,
+            "count_error": -0.375
+          },
+          "NNBE": {
+            "n": 18,
+            "gold_pos": 14,
+            "pred_pos": 14,
+            "count_error": 0.0
+          },
+          "NNBS": {
+            "n": 14,
+            "gold_pos": 10,
+            "pred_pos": 12,
+            "count_error": 0.2
+          },
+          "NNBU": {
+            "n": 10,
+            "gold_pos": 6,
+            "pred_pos": 8,
+            "count_error": 0.3333333333333333
+          },
+          "NNTA": {
+            "n": 13,
+            "gold_pos": 8,
+            "pred_pos": 12,
+            "count_error": 0.5
+          },
+          "NZZ": {
+            "n": 10,
+            "gold_pos": 8,
+            "pred_pos": 6,
+            "count_error": -0.25
+          },
+          "NZZO": {
+            "n": 11,
+            "gold_pos": 8,
+            "pred_pos": 6,
+            "count_error": -0.25
+          },
+          "NZZS": {
+            "n": 2,
+            "gold_pos": 1,
+            "pred_pos": 1,
+            "count_error": 0.0
+          },
+          "SGT": {
+            "n": 14,
+            "gold_pos": 12,
+            "pred_pos": 9,
+            "count_error": -0.25
+          },
+          "SGTO": {
+            "n": 15,
+            "gold_pos": 10,
+            "pred_pos": 10,
+            "count_error": 0.0
+          },
+          "SRF": {
+            "n": 14,
+            "gold_pos": 12,
+            "pred_pos": 11,
+            "count_error": -0.08333333333333333
+          },
+          "TA": {
+            "n": 14,
+            "gold_pos": 8,
+            "pred_pos": 7,
+            "count_error": -0.125
+          },
+          "TAS": {
+            "n": 6,
+            "gold_pos": 3,
+            "pred_pos": 4,
+            "count_error": 0.3333333333333333
+          },
+          "WOZ": {
+            "n": 2,
+            "gold_pos": 2,
+            "pred_pos": 1,
+            "count_error": -0.5
+          },
+          "ZWA": {
+            "n": 4,
+            "gold_pos": 4,
+            "pred_pos": 4,
+            "count_error": 0.0
+          },
+          "ZWAO": {
+            "n": 9,
+            "gold_pos": 9,
+            "pred_pos": 9,
+            "count_error": 0.0
+          }
+        }
+      },
+      "passes": {
+        "precision": true,
+        "recall": false,
+        "count_error": true
+      },
+      "passes_all": false
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cut": 2000,
+      "projected_usd": 4.97,
+      "status": "kept",
+      "mean_input_tokens_dev": 2635.1,
+      "tested": true,
+      "metrics": {
+        "all": {
+          "n": 237,
+          "tp": 144,
+          "fp": 18,
+          "fn": 28,
+          "precision": 0.8888888888888888,
+          "recall": 0.8372093023255814,
+          "count_error": -0.05813953488372093
+        },
+        "strong": {
+          "n": 126,
+          "tp": 47,
+          "fp": 18,
+          "fn": 14,
+          "precision": 0.7230769230769231,
+          "recall": 0.7704918032786885,
+          "count_error": 0.06557377049180328
+        },
+        "missing_labels": 0,
+        "invalid": 0,
+        "by_tier": {
+          "A_headline_only": {
+            "pos_631": 97,
+            "none": 14
+          },
+          "A_main": {
+            "pos_631": 21,
+            "none": 2
+          },
+          "B_important": {
+            "pos_631": 21,
+            "none": 7
+          },
+          "C_side": {
+            "pos_631": 5,
+            "none": 5
+          },
+          "D_framework": {
+            "none": 16,
+            "pos_631": 9
+          },
+          "D_passing": {
+            "none": 20,
+            "pos_631": 3
+          },
+          "D_roundup": {
+            "roundup": 4,
+            "pos_631": 2
+          },
+          "E_page": {
+            "none": 7,
+            "pos_631": 4
+          }
+        },
+        "category_by_tier": {
+          "A_headline_only": {
+            "null": 97,
+            "page": 1,
+            "context": 9,
+            "passing": 4
+          },
+          "A_main": {
+            "null": 21,
+            "context": 2
+          },
+          "B_important": {
+            "null": 21,
+            "passing": 2,
+            "context": 4,
+            "page": 1
+          },
+          "C_side": {
+            "null": 5,
+            "context": 4,
+            "passing": 1
+          },
+          "D_framework": {
+            "context": 14,
+            "passing": 2,
+            "null": 9
+          },
+          "D_passing": {
+            "context": 14,
+            "passing": 6,
+            "null": 3
+          },
+          "D_roundup": {
+            "roundup": 4,
+            "null": 2
+          },
+          "E_page": {
+            "page": 6,
+            "null": 4,
+            "passing": 1
+          }
+        },
+        "per_outlet_count_error": {
+          "AZM": {
+            "n": 20,
+            "gold_pos": 16,
+            "pred_pos": 14,
+            "count_error": -0.125
+          },
+          "BAZ": {
+            "n": 16,
+            "gold_pos": 10,
+            "pred_pos": 9,
+            "count_error": -0.1
+          },
+          "BLI": {
+            "n": 7,
+            "gold_pos": 6,
+            "pred_pos": 6,
+            "count_error": 0.0
+          },
+          "BLIO": {
+            "n": 4,
+            "gold_pos": 3,
+            "pred_pos": 4,
+            "count_error": 0.3333333333333333
+          },
+          "BU": {
+            "n": 16,
+            "gold_pos": 10,
+            "pred_pos": 11,
+            "count_error": 0.1
+          },
+          "BZ": {
+            "n": 7,
+            "gold_pos": 4,
+            "pred_pos": 4,
+            "count_error": 0.0
+          },
+          "LUZ": {
+            "n": 10,
+            "gold_pos": 8,
+            "pred_pos": 6,
+            "count_error": -0.25
+          },
+          "NNBE": {
+            "n": 18,
+            "gold_pos": 14,
+            "pred_pos": 13,
+            "count_error": -0.07142857142857142
+          },
+          "NNBS": {
+            "n": 14,
+            "gold_pos": 10,
+            "pred_pos": 11,
+            "count_error": 0.1
+          },
+          "NNBU": {
+            "n": 10,
+            "gold_pos": 6,
+            "pred_pos": 8,
+            "count_error": 0.3333333333333333
+          },
+          "NNTA": {
+            "n": 13,
+            "gold_pos": 8,
+            "pred_pos": 10,
+            "count_error": 0.25
+          },
+          "NZZ": {
+            "n": 10,
+            "gold_pos": 8,
+            "pred_pos": 7,
+            "count_error": -0.125
+          },
+          "NZZO": {
+            "n": 11,
+            "gold_pos": 8,
+            "pred_pos": 9,
+            "count_error": 0.125
+          },
+          "NZZS": {
+            "n": 2,
+            "gold_pos": 1,
+            "pred_pos": 0,
+            "count_error": -1.0
+          },
+          "SGT": {
+            "n": 14,
+            "gold_pos": 12,
+            "pred_pos": 8,
+            "count_error": -0.3333333333333333
+          },
+          "SGTO": {
+            "n": 15,
+            "gold_pos": 10,
+            "pred_pos": 12,
+            "count_error": 0.2
+          },
+          "SRF": {
+            "n": 14,
+            "gold_pos": 12,
+            "pred_pos": 10,
+            "count_error": -0.16666666666666666
+          },
+          "TA": {
+            "n": 14,
+            "gold_pos": 8,
+            "pred_pos": 3,
+            "count_error": -0.625
+          },
+          "TAS": {
+            "n": 6,
+            "gold_pos": 3,
+            "pred_pos": 3,
+            "count_error": 0.0
+          },
+          "WOZ": {
+            "n": 2,
+            "gold_pos": 2,
+            "pred_pos": 1,
+            "count_error": -0.5
+          },
+          "ZWA": {
+            "n": 4,
+            "gold_pos": 4,
+            "pred_pos": 4,
+            "count_error": 0.0
+          },
+          "ZWAO": {
+            "n": 9,
+            "gold_pos": 9,
+            "pred_pos": 9,
+            "count_error": 0.0
+          }
+        }
+      },
+      "passes": {
+        "precision": true,
+        "recall": false,
+        "count_error": true
+      },
+      "passes_all": false
+    }
+  ],
+  "choice": {
+    "model": null,
+    "cut": null,
+    "rule": "no candidate passes the bar: no full run"
+  }
+}

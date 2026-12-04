@@ -160,12 +160,24 @@ def load_state() -> dict[str, Any]:
     return {}
 
 
+# Keys an exploratory view shares with the root state (not serialised twice).
+SHARED = ("stage1", "frozen", "spend", "gate")
+ROOT: dict[str, Any] = {}
+
+
 def save_state(state: dict[str, Any]) -> None:
-    state["updated_at"] = datetime.now(UTC).isoformat(timespec="seconds")
-    state["interpretations"] = INTERPRETATIONS
-    state["limits"] = LIMITS
+    """Write the ROOT state, whichever view (root or exploratory) changed."""
+    root = ROOT or state
+    root["updated_at"] = datetime.now(UTC).isoformat(timespec="seconds")
+    root["interpretations"] = INTERPRETATIONS
+    root["limits"] = LIMITS
+    out = dict(root)
+    if "exploratory" in out:
+        out["exploratory"] = {
+            k: v for k, v in out["exploratory"].items() if k not in SHARED
+        }
     OUT_JSON.write_text(
-        json.dumps(state, indent=2, ensure_ascii=False, default=str) + "\n"
+        json.dumps(out, indent=2, ensure_ascii=False, default=str) + "\n"
     )
 
 
@@ -343,6 +355,8 @@ def per_vote_counts(
     tasks = []
     for label, ds in sorted(by_q.items()):
         sub = cand[cand["voting_day"].isin([d.day.isoformat() for d in ds])]
+        if sub.empty:
+            continue
         pats = {}
         for d in ds:
             for anr in d.ids:
@@ -946,12 +960,27 @@ def phase_v3(state: dict, fog_csv: Path | None) -> None:
         save_state(state)
         return
     fog = pd.read_csv(fog_csv, dtype={"anr": str})
-    ours = pd.Series(state["full_run"]["counts_vote"], name="ours")
-    m = fog.merge(ours, left_on="anr", right_index=True, how="inner")
-    rho, p = spearmanr(m["fog_articles"], m["ours"])
-    state["v3"] = {"done": True, "n_proposals": len(m), "spearman_rho": float(rho), "p": float(p),
-                   "roundup_note": "fög counts an article for every proposal it covers, "
-                   "roundups included; this filter excludes roundups."}  # fmt: skip
+    counts = state["full_run"]["counts_vote"]
+    # fög reports AHV 21 and its VAT financing (659, 660) as one "AHV-Reform":
+    # our two counts are summed for that row.
+    fog["ours"] = fog["anr"].map(lambda a: sum(counts.get(x, 0) for x in a.split("+")))
+    rho, p = spearmanr(fog["fog_articles"], fog["ours"])
+    by_lang = {}
+    state["v3"] = {
+        "done": True,
+        "source": str(fog_csv.relative_to(REPO_ROOT)),
+        "n_rows": len(fog),
+        "spearman_rho": float(rho),
+        "p": float(p),
+        "pairs": fog[["anr", "fog_articles", "ours"]].to_dict(orient="records"),
+        "differences": "fög: final Abstimmungsmonitor reports (via Swissvotes), ~26 "
+        "titles of its own sample (mostly news sites, SRF/RTS, a few print), 11 "
+        "weeks ending one week before the vote, an article covering several "
+        "proposals counted for each (roundups included). Ours: 15 outlets of "
+        "docs/outlets.md, J-56..J+3, main subject only, roundups excluded. Only "
+        "the rank order is compared.",
+    }
+    del by_lang
     save_state(state)
     print(state["v3"])
 
@@ -990,9 +1019,52 @@ def main() -> int:
         ],
     )
     ap.add_argument("--version", type=int, default=0)
-    ap.add_argument("--fog", type=Path, default=None)
+    ap.add_argument("--fog", type=Path, default=DATA_OUT / "vote_filter_fog.csv")
+    ap.add_argument(
+        "--exploratory",
+        action="store_true",
+        help="probe/full/v2/v3 with the closest candidate when none passes the "
+        "bar; outputs labelled exploratory, outside the verdict",
+    )
     a = ap.parse_args()
     state = load_state()
+    ROOT.update(state)
+    state = ROOT
+    if a.exploratory:
+        global OUT_LABELS
+        if state.get("choice", {}).get("model"):
+            raise SystemExit("a candidate passed the bar: no exploratory run needed")
+        ex = state.setdefault("exploratory", {})
+        for k in SHARED:
+            if k in state:
+                ex[k] = state[k]
+        if "choice" not in ex:
+            tested = [r for r in state["v1_test"] if r.get("tested")]
+
+            def shortfall(r: dict) -> tuple[int, float]:
+                m, ok = r["metrics"]["all"], r["passes"]
+                gap = 0.0
+                if not ok["precision"]:
+                    gap += BAR["precision"] - m["precision"]
+                if not ok["recall"]:
+                    gap += BAR["recall"] - m["recall"]
+                if not ok["count_error"]:
+                    gap += abs(m["count_error"]) - BAR["count_error"]
+                return (sum(not v for v in ok.values()), gap)
+
+            best = min(tested, key=shortfall)
+            ex["choice"] = {
+                "model": best["model"],
+                "cut": best["cut"],
+                "projected_usd": best["projected_usd"],
+                "rule": "EXPLORATORY, outside the verdict: no candidate passed the "
+                "bar; closest = fewest failed criteria, then smallest total "
+                "shortfall. Run at the user's request to obtain the filtered "
+                "articles; its outputs carry no validated precision/recall.",
+                "shortfall": shortfall(best),
+            }
+        state = ex
+        OUT_LABELS = DATA_OUT / "vote_filter_labels_exploratory.parquet"
     state.setdefault("spec", "docs/vote_filter_spec.md")
     state.setdefault("seed", SEED)
     state.setdefault("config", {
