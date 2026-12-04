@@ -4,7 +4,7 @@
 
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
-- [ ] Score how each article depicts each entity it mentions, towards the actor only
+- [.] Score how each article depicts each entity it mentions, towards the actor only — 2021 votes, masked, itemised codebook v2; spec in `docs/depiction_spec.md`
 - [ ] Analyse the yes/no depiction gap per outlet, census the other entities, then decide on Q2/Q3
 
 ## Done
