@@ -106,6 +106,67 @@ bucket, downloaded back and hashed, and its counts written to two tables.
   depend on the vote-filter spec.
 
 **Commits:** `67a90ba`, `ce7557f`, `7484b6a`, `0d05cee`, `f4c110e`, `c310105`, `c367e3c`, `4cba6b3`, `5f9235e`, `c426ed2`, `826abb7`
+## 2026-12-04 — Relevance-method test on A-631: no method is sufficient for counting vote coverage per outlet
+
+**What we wanted**
+
+Step 3 counts, per vote and outlet, the articles *about* the vote. The regex
+also catches passing mentions (1,086 hits on A-631 DE, 343 kept after review).
+Before running anything over 168 votes, we tested which method is cheap and
+still good enough, against the hand review, with the bar and the verdict rule
+fixed beforehand in `docs/relevance_method_test_spec.md`.
+
+**How we went about it**
+
+`scripts/16_relevance_method_test.py` fetches the staged inputs from the private
+bucket (sha256 checked), runs M0 (old Haiku label), M1 (keyword rule), M2
+(bge-m3 cosine to a fixed reference, threshold by 5-fold CV, out-of-fold only)
+and M3 (Haiku 5.5 on the full body), and computes every metric of the spec with
+seed 0. Choices the spec left open (week in Europe/Zurich, tie-breaking of the
+M2 threshold, "closest" method) were fixed in the script before the first run
+and are listed in the JSON. M0–M2 ran first in a cloud session without an
+Anthropic key; M3 ran the next day on a local machine. M2 reproduced there:
+same labels on all 1,086 articles, max score difference 1.2e-6.
+
+**The result**
+
+Negative. On the full gold set (473 articles, 343 positive):
+
+| | P | R | count error | outlets > ±25 % | strong P / R |
+|---|---|---|---|---|---|
+| M0 | 0.725 | 1.000 | +37.9 % | 10 of 14 | 0.482 / 1.000 |
+| M1 | 0.812 | 0.854 | +5.2 % | BU +40 %, NZZ −32 % | 0.572 / 0.752 |
+| M2 | 0.749 | 0.930 | +24.2 % | 5 of 14 | 0.500 / 0.884 |
+| M3 | 0.787 | 0.980 | +24.5 % | 5 of 14 | 0.569 / 0.992 |
+
+Verdict: none sufficient; closest M1, failing precision and the per-outlet
+criterion. M1 gets the overall count right only because its errors cancel —
+BU over-counted, NZZ under-counted — which is exactly the outlet-dependent
+error the bar is there to catch. Reading the whole body did not fix M0: M3
+keeps nearly every positive but also 61–83 % of each negative tier (framework,
+passing, roundup, page), so it over-counts as much as embeddings do. M2 ranks
+poorly (AUC 0.767, 0.679 on the strong subset). Every number reproduces from
+`data/out/relevance_method_test_labels.parquet` (P, R and count errors
+recomputed independently). M3 cost $1.03, about twice the pre-run estimate.
+
+**Decisions to keep**
+
+The 4,000-character cut was not M0's main flaw: with the full body, Haiku
+still disagrees with the reviewer on what "main subject" means. The strong
+subset matters: every method loses most of its precision without the
+headline-only positives. The gold set is conditioned on the old Haiku label,
+so recall among the 613 unreviewed articles stays unmeasured.
+
+**Deferred, on purpose**
+
+No exploratory variant (another prompt, a tighter M2 threshold, M1 with other
+k) was tried: anything tuned after reading these results could not enter the
+verdict. Step 3 needs a decision on what to count instead, and the step 3
+precision for the report still comes from a stratified hand-labelled sample.
+
+**Commits:** `fd40a1f`, `79c0515`, `be1de78`
+
+---
 
 ## 2026-12-03 — Inventaire des votations fédérales 2000–2026, avec les mots d'ordre comme vérité terrain
 
