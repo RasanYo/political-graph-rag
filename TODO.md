@@ -4,7 +4,7 @@
 
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
-- [ ] Extract entities, link them to Wikidata, and tag each as vote actor or other
+- [.] Extract entities, link them to Wikidata, and tag each as vote actor or other
 - [ ] Score how each article depicts each entity it mentions, towards the actor only
 - [ ] Analyse the yes/no depiction gap per outlet, census the other entities, then decide on Q2/Q3
 

@@ -1,0 +1,176 @@
+# Entities in the vote-filtered articles, linked to Wikidata
+
+Status: spec, fixed before any run · TODO: "Extract entities, link them to
+Wikidata, and tag each as vote actor or other" · Follows
+`docs/vote_filter_spec.md` and the A-631 prototype (DEVLOG 2026-11-04).
+
+## Why
+
+The outlet–actor graph needs, for every kept article, **who is named and how
+often**, with one node per actor across languages: *SVP*, *UDC* and *Swiss
+People's Party* are one Wikidata QID. If the French and German names stay
+apart, the graph splits along the language border and every position
+downstream measures region. This step produces the edge weights of that graph.
+
+The A-631 prototype (German, one vote) showed the method: inline tagging by an
+LLM, name resolution inside the article, Wikidata linking, merge by QID. It
+has never run in French, and nothing from it is reproducible yet (no seed, no
+manifest). This spec turns it into a run over the whole filtered set.
+
+Decisions taken by the user before this spec:
+
+- **Model:** a small, fast model through OpenRouter. The Swissdox licence
+  question is settled: the user confirmed that Swissdox knows the project
+  sends text to LLMs, whatever the provider. Zero-data-retention endpoints
+  only.
+- **Full text:** headline, subhead and the whole body, no truncation.
+- **No hand-labelled sample.** No precision or recall is measured. The checks
+  below are agreement and consistency checks, and every output says so.
+
+## Input
+
+- The 9,658 articles of `article_votes` (Supabase), i.e. the vote-filter labels
+  accepted by the user (`data/out/vote_filter.json`, `user_decision`): votes
+  of 2020–2024, the 15 outlets, 6,469 German and 3,189 French articles.
+- Text from the quarterly Parquet files of the continuous pull, checked
+  against `data/out/continuous_pull_manifest.json` (sha256). Captions, boxes
+  and notes are left out.
+- Size, measured: 40.2 M characters (mean 4,335 de, 3,821 fr; max 32,743;
+  12 articles above 20k).
+
+## What counts as an entity
+
+Two types, as in the prototype: **person** and **organisation** (parties,
+associations, companies, authorities, committees, media). Places, events,
+laws and proposals are not entities here. A party named as an adjective
+("die SVP-Basis", "l'aile UDC") counts as a mention of the party.
+
+## Method
+
+### 1. Tagging
+
+- The existing inline method (`mediapos.ner`): the article is cut into pieces
+  of 400 words; the model returns each piece with `<e id="P1">…</e>` /
+  `<e id="O1">…</e>` tags; ids carry across pieces through a running name
+  table; the tagged text is aligned back on the original, and passages the
+  model dropped are re-tagged (depth 2). Taking a list of names and searching
+  for it in the text is **not** retried (it failed on A-631).
+- The prompt is made bilingual (German and French examples, invented). Its
+  hash is recorded; it is frozen before the full run.
+- Temperature 0, or the provider's lowest setting.
+
+### 2. Model
+
+Candidates, cheapest output first (OpenRouter prices of 2026-12-04, per
+million tokens, input / output). Output price dominates: inline tagging
+writes the text back.
+
+| Order | Model | in / out |
+|---|---|---|
+| 1 | DeepSeek V4.1 Flash, snapshot `1017` | $0.02 / $0.20 |
+| 2 | Gemini 2.5 Flash-Lite | $0.10 / $0.40 |
+| 3 | Claude Haiku 5.5 (Anthropic API, the A-631 reference) | $0.10 / $0.50 |
+
+**Technical gate**, on a fixed slice (seed 0): 100 German and 100 French
+articles drawn from the filtered set, stratified by outlet. A candidate passes
+if, on the slice:
+
+1. ≥ 99 % of the pieces come back with well-formed tags;
+2. ≤ 1 % of the characters are lost after alignment and re-tagging;
+3. it agrees with the reference model (Haiku) on the set of entities per
+   article (normalised mention strings, both types): F1 ≥ 0.80, in each
+   language separately.
+
+The first candidate in the order that passes runs everything. Criterion 3 is
+**agreement with another model, not accuracy**. Haiku is the reference
+because it is the method kept on A-631, not because it was measured correct.
+If none passes, there is no full run; the result is logged and the decision
+returns to the user.
+
+### 3. Names inside an article
+
+The prototype's resolution (`mediapos.actors`): a bare surname or a short
+name is attached to the full name given earlier in the same article; titles
+are stripped. Extended to French: French titles (conseiller fédéral,
+conseillère nationale, président·e de parti, …) and French stop words. No
+resolution across articles before linking.
+
+### 4. Wikidata linking
+
+The prototype's linker (`mediapos.linking`): rule, then the LLM, then a second
+search under the official name; merge by QID. Kept from A-631:
+
+- a Wikidata class (P279) is never an actor;
+- a place without a seat is never an organisation;
+- no `maxlag` on reads; an error response is never cached as an empty result.
+
+The LLM step of the linker uses the chosen tagging model. Searches run in
+German and in French; a QID found in either language is the node.
+
+### 5. Vote actor or other
+
+An entity is a **vote actor** if it is:
+
+- an organisation of `public.actors` (parties, associations, conferences with
+  a recommendation in `party_recommendations`), matched by QID; the QIDs
+  found fill `actors.wikidata_qid`, which is empty so far; or
+- a person whose Wikidata party membership (P102) is one of those parties; or
+- a member of the Federal Council during 2020–2024 (P39).
+
+Everything else is **other**. The rule is fixed here; it is not tuned on the
+counts.
+
+## Checks (no hand labels)
+
+All reported, none of them used to tune anything:
+
+- **Link rate:** share of mentions under a QID, per language and per type.
+- **Cross-lingual nodes:** for each party of `public.actors`, whether its
+  German and French mentions land on the same QID, and its mention count per
+  language. A party seen in one language only, or under two QIDs, is listed.
+- **Region diagnostic, first look:** the share of entities seen in one
+  language only, overall and among vote actors. This is not the confounder
+  analysis, only its first number.
+- **Totals:** mentions per article sum to the counts; every article id is in
+  `article_votes`.
+
+## Outputs
+
+- `scripts/22_ner.py`: slice, gate, full run, linking, tagging, checks;
+  reruns end to end from `article_votes` and the corpus manifest, seed 0.
+- `data/interim/ner/` (gitignored): tagged pieces cache, mentions with
+  character offsets and surface strings. **Never committed.**
+- Supabase, no text:
+  - `entities`: QID, labels de/fr, type, `is_vote_actor`, actor code if any,
+    party QID (persons);
+  - `article_entities`: article id, QID, number of mentions;
+  - the outlet × entity × vote × month counts derive from these two and
+    `article_votes` (a view).
+- `data/out/ner.json`: config, prompt hash, model choice and gate evidence,
+  checks, counts, cost and runtime.
+- A `DEVLOG.md` entry; a negative result is logged as one.
+
+## Budget
+
+- Cost: hard cap **$15** (slice and gate included). Projected for candidate
+  1: ~$3 (≈ 26 M input tokens with the prompt, ≈ 13 M output tokens).
+- Time: 4 h wall clock at most. Concurrency adapts to rate limits.
+
+## Limits, stated in every output
+
+- No measured precision or recall: no hand-labelled sample, by decision. The
+  gate measures agreement with Haiku, which was itself never measured.
+- Linking errors are not measured either; the link rate says how much is
+  linked, not how much is linked correctly.
+- Copies of one text in several outlets (Tamedia, print/online) count once
+  per outlet; nothing is de-duplicated.
+- The article set inherits the vote filter's limits (recall 0.849 on one
+  German vote, paired proposals undercounted).
+
+## Guardrails
+
+- No article text in any committed file, log line, prompt example or PR text.
+  Surface strings of mentions stay in `data/interim/`.
+- Keys in `.env` only.
+- Nothing fixed here changes after a result is seen; a change is a new,
+  labelled, exploratory run.
