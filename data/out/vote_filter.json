@@ -1556,7 +1556,7 @@
         }
       }
     },
-    "corpus_manifest_note": "Stage 1 read the manifest copy of rewritten at a later run of 18_corpus_to_parquet.py; only created_at differs, every quarter hash is identical. The committed manifest is the later one.",
+    "corpus_manifest_note": "Stage 1 read an earlier copy of this manifest; a later run of 18_corpus_to_parquet.py rewrote it and only created_at differs, every quarter hash is identical. The committed manifest is the later one.",
     "corpus_manifest_sha256_committed": "7989a298f26e7f26135fc4f3ae8fbc9e416f9d2dcce55fa2875081f035b1a405"
   },
   "updated_at": "2026-12-04T03:40:58+00:00",
