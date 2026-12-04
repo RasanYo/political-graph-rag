@@ -174,7 +174,7 @@ All reported, none of them used to tune anything:
   German and French mentions land on the same QID, and its mention count per
   language. A party seen in one language only, or under two QIDs, is listed.
 - **Region diagnostic, first look:** the share of entities seen in one
-  language only, overall and among vote actors. This is not the confounder
+  language only, overall and among participants. This is not the confounder
   analysis, only its first number.
 - **Roles:** per vote, the participants and third parties with their counts;
   every organisation with a recommendation on a proposal and at least one
@@ -208,7 +208,8 @@ All reported, none of them used to tune anything:
 ## Budget
 
 - Cost: hard cap **$5** (slice and gate included). Projected for candidate
-  1: ~$1 (≈ 4,800 pieces of 400 words; ≈ 10 M input tokens with the prompt
+  1: ~$1.2, of which ~$0.2 for the role calls (one per article, full text
+  and entity list); tagging (≈ 4,800 pieces of 400 words; ≈ 10 M input tokens with the prompt
   repeated per piece, ≈ 4 M output tokens).
 - Time: 2 h wall clock at most. Concurrency adapts to rate limits.
 
