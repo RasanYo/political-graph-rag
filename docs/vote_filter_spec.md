@@ -142,6 +142,21 @@ compare them with our counts over the proposals in common: Spearman ρ, and the
 roundup difference stated. Used for validation only, never to tune anything.
 If the reports do not give usable counts, V3 is reported as not done.
 
+## Amendments before any result (2026-12-04)
+
+- Script numbers 17 and 18 are taken by the continuous pull (PR #11); the
+  scripts are `19_vote_keywords.py` and `20_vote_filter.py`.
+- The continuous pull ended on 2026-11-30, which cut the window of the last
+  voting day (2026-11-29, J+3 = 2026-12-02). Its bound moved to 2026-12-02 and
+  2026Q4 was pulled again; every window of 2018–2026 is now whole. December
+  2026 after the 2nd is not needed and not read.
+- Licence: the Swissdox terms of use (version of 2026-07-22, clause 4) forbid
+  sending the data to any LLM without written permission from Swissdox and
+  UZH. The user confirmed the project's use of Anthropic models is known to
+  them. The text does not clearly allow other providers, so the two
+  OpenRouter models (four candidates) are dropped before any call, as this
+  spec requires. Two candidates remain: Claude Haiku 5.5 at 4,000 and 2,000.
+
 ## Throughput and cost
 
 - Before the full run, a 2-minute probe at full concurrency measures the real
@@ -154,8 +169,8 @@ If the reports do not give usable counts, V3 is reported as not done.
 
 ## Outputs
 
-- `scripts/17_vote_keywords.py`: builds and freezes the keyword lists.
-- `scripts/18_vote_filter.py`: stage 1, model choice, stage 2, V1–V3; reruns end
+- `scripts/19_vote_keywords.py`: builds and freezes the keyword lists.
+- `scripts/20_vote_filter.py`: stage 1, model choice, stage 2, V1–V3; reruns end
   to end from the corpus manifest with seed 0.
 - `data/out/vote_filter_labels.parquet`: one row per (article id, voting day),
   with `medium_code`, `pubtime`, `main`, `category`, model, prompt hash. **No
