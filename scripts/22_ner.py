@@ -89,6 +89,9 @@ INTERPRETATIONS = [
     "actors.wikidata_qid: for each actor, its names are searched on Wikidata (de, fr); "
     "per query the first hit that linking assigned to a mention and that fits an "
     "organisation is kept; filled only when every query that found one agrees.",
+    "actors.wikidata_qid, added after the first store (a collision the rule did not "
+    "foresee, kvp and cvp both finding Q659461): a QID found for several actors is "
+    "given to none of them.",
 ]
 LIMITS = [
     "No measured precision or recall: no hand-labelled sample, by decision. The gate "
@@ -458,8 +461,15 @@ def fill_actor_qids(sb, linked_qids: set[str], summary: dict, wd: er.BilingualWi
         qid = found.pop() if len(found) == 1 else None
         rows.append({"actor_code": a.actor_code, "kind": a.kind, "qid": qid,
                      "status": "found" if qid else ("conflict" if len(set(hits.values())) > 1 else "not found"),
-                     "hits": hits, "previous": a.wikidata_qid})  # fmt: skip
-    return pd.DataFrame(rows)
+                     "hits": json.dumps(hits, ensure_ascii=False), "previous": a.wikidata_qid})  # fmt: skip
+    out = pd.DataFrame(rows)
+    # A QID found for several actors (kvp and cvp both find the PDC) belongs to none
+    # of them: one QID must map to one actor code.
+    shared = out["qid"].dropna().duplicated(keep=False)
+    shared_idx = shared[shared].index
+    out.loc[shared_idx, "status"] = "shared"
+    out.loc[shared_idx, "qid"] = None
+    return out
 
 
 def build_tables(state: dict, actor_qids: pd.DataFrame, recs: pd.DataFrame) -> dict[str, pd.DataFrame]:
@@ -588,8 +598,9 @@ def phase_store(state: dict) -> None:
 
     # actors.wikidata_qid: found ones only.
     filled = actor_qids.dropna(subset=["qid"])
-    for r in filled.itertuples():
-        sb.table("actors").update({"wikidata_qid": r.qid}).eq("actor_code", r.actor_code).execute()
+    for r in actor_qids.itertuples():
+        qid = r.qid if isinstance(r.qid, str) else None
+        sb.table("actors").update({"wikidata_qid": qid}).eq("actor_code", r.actor_code).execute()
 
     # Read back and compare with the local rows, column by column.
     keys = {"entities": ["entity_id"], "article_entities": ["article_id", "entity_id"],
@@ -611,14 +622,15 @@ def phase_store(state: dict) -> None:
     remote_actors = {r["actor_code"]: r["wikidata_qid"] for r in read_all(sb, "actors", "actor_code,wikidata_qid")}
     read_back["actors_wikidata_qid"] = {
         "filled": len(filled),
-        "identical": all(remote_actors.get(r.actor_code) == r.qid for r in filled.itertuples()),
+        "identical": all(remote_actors.get(r.actor_code) == (r.qid if isinstance(r.qid, str) else None)
+                         for r in actor_qids.itertuples()),
     }
     state["store"] = {
         "at": datetime.now(UTC).isoformat(timespec="seconds"),
         "migration": MIGRATION,
         "rows": {k: len(v) for k, v in payload.items()},
         "read_back": read_back,
-        "actor_qids": records(actor_qids.assign(hits=actor_qids["hits"].map(json.dumps)),
+        "actor_qids": records(actor_qids,
                               ["actor_code", "kind", "qid", "status", "hits"]),  # fmt: skip
     }
     save_state(state)
@@ -653,6 +665,7 @@ def phase_checks(state: dict) -> None:
     org = lk[lk["actor"].str[0] == "O"]
     for a in actors[actors["kind"] == "party"].itertuples():
         qid = actor_qids.set_index("actor_code")["qid"].get(a.actor_code)
+        qid = qid if isinstance(qid, str) else None
         row = {"actor_code": a.actor_code, "qid": qid,
                "mentions_de": int(per_q_lang.get((qid, "de"), 0)) if qid else 0,
                "mentions_fr": int(per_q_lang.get((qid, "fr"), 0)) if qid else 0}  # fmt: skip
@@ -665,7 +678,7 @@ def phase_checks(state: dict) -> None:
             top_fr = next(iter(row["qids_fr_by_form"]), None)
             row["forms_same_qid"] = bool(top_de and top_de == top_fr and top_de != "unlinked")
         row["status"] = (
-            "no QID" if not qid else
+            "no QID in actors.wikidata_qid" if not qid else
             "one language only" if (row["mentions_de"] == 0) != (row["mentions_fr"] == 0) else
             "not mentioned" if row["mentions_de"] == row["mentions_fr"] == 0 else
             "same QID in both languages"

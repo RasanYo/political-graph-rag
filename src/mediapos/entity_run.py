@@ -1034,6 +1034,8 @@ def nan_to_none(obj: Any) -> Any:
         return {k: nan_to_none(v) for k, v in obj.items()}
     if isinstance(obj, list | tuple):
         return [nan_to_none(v) for v in obj]
+    if isinstance(obj, np.bool_):
+        return bool(obj)
     if isinstance(obj, np.integer):
         return int(obj)
     if isinstance(obj, np.floating):
