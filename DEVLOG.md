@@ -38,6 +38,72 @@ Omettre si aucun.]
 
 ---
 
+## 2026-12-04 — Every article of the outlet set, 2017-01 → 2026-11, pulled, checked and stored
+
+**What we wanted**
+
+A per-outlet article count around any vote, over any horizon, with its
+denominator. Until now the corpus was 19 event windows of 44 days: nothing
+before or after them, and no way to tell an outlet that wrote little from an
+archive with a hole.
+
+**How we went about it**
+
+A spec first (`docs/continuous_pull_spec.md`), with the coverage thresholds
+fixed before any count was read. Then one unfiltered query per calendar
+quarter for the 23 codes of `outlets.csv` (core, reserves, Der Bund): 40
+queries, all validated with `test=1` on the first pass. The pull started one
+quarter at a time and was switched mid-run to 4 compiles in flight; the
+quarters already done were skipped by their sha256. Each archive was measured,
+converted to zstd Parquet in 10k-row chunks, checked, uploaded to a private
+bucket, downloaded back and hashed, and its counts written to two tables.
+
+**The result**
+
+- 3,729,539 articles, 4.08 GB of `.tsv.xz`, 5.0 GB of Parquet, every quarter
+  far below the 1 M cap (max 134,271). The spec's estimate (3.75 M) held.
+- Hard checks pass: 23 known codes; 40 contiguous quarters; no truncation;
+  archive sha256 = receipt; Parquet rows = archive rows = receipt in 40/40;
+  0 rows outside their quarter; 41/41 Storage objects identical after the
+  round trip. `corpus_pulls` holds 40 rows, `outlet_month_counts` 2,737
+  (23 codes × 119 months, empty months written as 0).
+- Coverage (§ 8): all 15 outlets, the 4 reserves and Der Bund pass, with no
+  thin and no empty month. `docs/outlets.md` is final for 2017–2026.
+- Reproducibility against the September pulls: 396 of 399 code × window
+  counts are identical. **Flagged:** on 2023-02-17 → 2023-04-02, NZZ went
+  from 1,606 to 1,988 (+24 %) and NZZ am Sonntag from 408 to 624 (+53 %).
+  Swissdox has added articles to that period since September; the old A-631
+  work is not affected (other window), but any count on that window from the
+  old pull is now stale.
+
+**Decisions to keep**
+
+- **Dates are local, not UTC.** Swissdox filters on the local date of
+  `pubtime` (`+01`/`+02`); in UTC an article at 00:31 on 1 January lands on 31
+  December. Months, quarter bounds and `outlet_month_counts` use the local
+  date; the Parquet stores `pubtime` in UTC, so any later date window must
+  convert to Europe/Zurich first.
+- **Nothing is de-duplicated.** Repeated ids and print/online overlap are
+  measured, not dropped. The 20 Minuten print and online codes coexist for
+  108 months and share only ~2.6 % of their headlines within a week, so
+  "print until the splice" leaves out most of their online output; that
+  choice is the vote filter's, not this pull's.
+- **Uploads go over plain HTTP/1.1.** The supabase client forces HTTP/2 and
+  sent a 140 MB file at ~1 Mbit/s with a core saturated; streaming with
+  `requests` went at ~145 Mbit/s. The trap will bite any other large upload.
+- **4 compiles in flight, submits 20 s apart**: enough to cut the pull to
+  ~1 h 15 on a shared academic service, without the bursts that make the API
+  return false 500s. Two quarters (2018Q3, 2018Q4) sat ~40 min in the server
+  queue while later ones finished; the bound is what kept them from blocking.
+
+**Deferred, on purpose**
+
+- 2008–2016: out of scope until the method works on this slice.
+- The relevance filter and the `articles` / `article_votes` tables: they
+  depend on the vote-filter spec.
+
+**Commits:** `67a90ba`, `ce7557f`, `7484b6a`, `0d05cee`, `f4c110e`, `c310105`, `c367e3c`, `4cba6b3`, `5f9235e`, `c426ed2`, `826abb7`
+
 ## 2026-12-03 — Inventaire des votations fédérales 2000–2026, avec les mots d'ordre comme vérité terrain
 
 **Ce qu'on voulait**
