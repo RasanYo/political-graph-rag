@@ -91,6 +91,11 @@ On that run, descriptive only:
   pairs: Mietrecht Eigenbedarf 10 vs 169, Pestizid 92 vs 525, Trinkwasser
   117 vs 559, Renteninitiative 86 vs 295.
 
+The kept articles are in Supabase, without text: `articles` (9,658, with the
+quarter file that holds each text) and `article_votes` (article × proposal,
+lag in days, label provenance), both read back exactly
+(`scripts/21_store_vote_filter.py`).
+
 Cost $6.61 (keywords 0.50, validation 2.68 of 5, full run and probe 3.43 of
 25); wall clock 0.84 h of 6. Outputs: `data/out/vote_filter.json`,
 `data/out/vote_filter_labels_exploratory.parquet` (no text).

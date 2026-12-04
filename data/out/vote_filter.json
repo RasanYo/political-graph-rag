@@ -5324,5 +5324,27 @@
     "decision": "The user accepts the exploratory labels (Haiku 5.5, cut 4,000, prompt v2) as the vote filter for 2020-2024, knowing they fail the recall bar on the A-631 test half (0.849 < 0.85).",
     "verdict_unchanged": "The spec's verdict stays 'no candidate passes the bar'. The labels carry no validated precision/recall; any claim in the report still needs a stratified hand-labelled sample.",
     "labels": "data/out/vote_filter_labels_exploratory.parquet"
+  },
+  "supabase": {
+    "at": "2026-12-04T04:02:40+00:00",
+    "tables": [
+      "articles",
+      "article_votes"
+    ],
+    "migration": "supabase/migrations/20261204180000_vote_filter.sql",
+    "labels_file": "data/out/vote_filter_labels_exploratory.parquet",
+    "labels_sha256": "833a2f66a4a5901234b2f58751bf3c0f59f08d694904d14a9a5fa97190e9aa55",
+    "rows": {
+      "articles": 9658,
+      "article_votes": 9658
+    },
+    "read_back": {
+      "articles_match": true,
+      "article_votes_match": true,
+      "articles_remote": 9658,
+      "article_votes_remote": 9658,
+      "missing_remote": 0,
+      "extra_remote": 0
+    }
   }
 }

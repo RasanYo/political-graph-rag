@@ -13,6 +13,8 @@
 
 *Cut off at 3 months. Anything older lives in `DEVLOG.md`.*
 
+- [x] 2026-12-04 — Store the vote-filter ids in Supabase (`articles`,
+      `article_votes`, no text) — 9,658 rows each, read back exactly.
 - [x] 2026-12-04 — Filter the corpus to the articles mainly about a vote —
       scope cut to 2020–2024; no candidate passes the bar (Haiku 5.5 recall
       0.849 / 0.837 on the A-631 test half), verdict negative; exploratory run
