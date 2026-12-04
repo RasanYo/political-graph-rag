@@ -69,15 +69,19 @@ def local_checks(qs: list[pull.Quarter]) -> dict[str, str]:
     for qr in qs:
         yamls[qr.label] = pull.quarter_query(qr)
         pull.check_query(yamls[qr.label], qr)
-    print("queries: all 40 have sources == CODES, one date range, no other filter, "
-          f"maxResults {q.MAX_RESULTS:,}, {len(q.COLUMNS)} columns")
+    print(
+        "queries: all 40 have sources == CODES, one date range, no other filter, "
+        f"maxResults {q.MAX_RESULTS:,}, {len(q.COLUMNS)} columns"
+    )
     return yamls
 
 
 def run_validate(qs: list[pull.Quarter]) -> int:
     yamls = local_checks(qs)
-    print(f"\nserver validation (test=1), {q.PACE_SECONDS} s apart, "
-          "3 attempts per query with back-off\n")
+    print(
+        f"\nserver validation (test=1), {q.PACE_SECONDS} s apart, "
+        "3 attempts per query with back-off\n"
+    )
     print(f"{'quarter':8} {'from':10} {'to':10} {'yaml':12}  result")
     results: dict[str, tuple[bool, str]] = {}
     for i, qr in enumerate(qs):
@@ -85,13 +89,19 @@ def run_validate(qs: list[pull.Quarter]) -> int:
             time.sleep(q.PACE_SECONDS)
         results[qr.label] = q.validate(yamls[qr.label], name=qr.name)
         ok, msg = results[qr.label]
-        print(f"{qr.label:8} {qr.date_from} {qr.date_to} {short(yamls[qr.label])}  "
-              f"{'OK  ' if ok else 'FAIL'} {msg}", flush=True)
+        print(
+            f"{qr.label:8} {qr.date_from} {qr.date_to} {short(yamls[qr.label])}  "
+            f"{'OK  ' if ok else 'FAIL'} {msg}",
+            flush=True,
+        )
 
     # A non-406 failure is believed only if it survives a second, paced pass
     # with the query sent alone.
-    retry = [qr for qr in qs
-             if not results[qr.label][0] and "HTTP 406" not in results[qr.label][1]]
+    retry = [
+        qr
+        for qr in qs
+        if not results[qr.label][0] and "HTTP 406" not in results[qr.label][1]
+    ]
     if retry:
         print(f"\nsecond pass for {len(retry)} non-406 failure(s)")
         for qr in retry:
@@ -101,8 +111,10 @@ def run_validate(qs: list[pull.Quarter]) -> int:
             print(f"{qr.label:8} {'OK  ' if ok else 'FAIL'} {msg}", flush=True)
 
     failed = [label for label, (ok, _) in results.items() if not ok]
-    print(f"\nvalid {len(qs) - len(failed)}/{len(qs)}"
-          + (f"; FAILED: {failed}" if failed else ""))
+    print(
+        f"\nvalid {len(qs) - len(failed)}/{len(qs)}"
+        + (f"; FAILED: {failed}" if failed else "")
+    )
     return 1 if failed else 0
 
 
@@ -173,14 +185,19 @@ def pull_one(qr: pull.Quarter, receipts: dict, commit: str, pace: bool) -> None:
     pull.save_receipts(receipts)
 
     lang = measured["by_language"]
-    print(f"  {n:,} articles, {dest.stat().st_size / 1e6:,.0f} MB, "
-          f"local dates {measured['local_date_min']} -> {measured['local_date_max']}, "
-          f"de {lang.get('de', 0):,} fr {lang.get('fr', 0):,} "
-          f"other {n - lang.get('de', 0) - lang.get('fr', 0):,}")
-    print(f"  codes absent {measured['codes_absent'] or 'none'}, "
-          f"unexpected {measured['codes_unexpected'] or 'none'}, "
-          f"out of quarter {sum(measured['out_of_bounds_by_code'].values()):,}, "
-          f"repeated ids {measured['n_repeated_ids']:,}", flush=True)
+    print(
+        f"  {n:,} articles, {dest.stat().st_size / 1e6:,.0f} MB, "
+        f"local dates {measured['local_date_min']} -> {measured['local_date_max']}, "
+        f"de {lang.get('de', 0):,} fr {lang.get('fr', 0):,} "
+        f"other {n - lang.get('de', 0) - lang.get('fr', 0):,}"
+    )
+    print(
+        f"  codes absent {measured['codes_absent'] or 'none'}, "
+        f"unexpected {measured['codes_unexpected'] or 'none'}, "
+        f"out of quarter {sum(measured['out_of_bounds_by_code'].values()):,}, "
+        f"repeated ids {measured['n_repeated_ids']:,}",
+        flush=True,
+    )
     if n >= q.MAX_RESULTS:
         print(f"  TRUNCATED: {n:,} == maxResults. Split {qr.label} into months.")
 
@@ -191,13 +208,17 @@ def run_pull(qs: list[pull.Quarter]) -> int:
     receipts = pull.load_receipts()
     failures: list[str] = []
     submitted_before = False
-    print(f"\npull at git {commit[:12]}, archives in "
-          f"{pull.ARCHIVE_DIR.relative_to(REPO_ROOT)}\n")
+    print(
+        f"\npull at git {commit[:12]}, archives in "
+        f"{pull.ARCHIVE_DIR.relative_to(REPO_ROOT)}\n"
+    )
     for i, qr in enumerate(qs, start=1):
         receipt = receipts.get(qr.label)
         dest = pull.archive_path(qr)
-        print(f"[{i}/{len(qs)}] {qr.label}  {qr.date_from} -> {qr.date_to}  {now()}",
-              flush=True)
+        print(
+            f"[{i}/{len(qs)}] {qr.label}  {qr.date_from} -> {qr.date_to}  {now()}",
+            flush=True,
+        )
         if receipt and receipt.get("state") == "done":
             if pull.receipt_valid(receipt, dest):
                 print(f"  skip: archive matches receipt ({receipt['n_articles']:,})")
@@ -232,8 +253,11 @@ def run_pull(qs: list[pull.Quarter]) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--validate", action="store_true",
-                        help="check locally and submit with test=1 only")
+    parser.add_argument(
+        "--validate",
+        action="store_true",
+        help="check locally and submit with test=1 only",
+    )
     args = parser.parse_args()
     qs = pull.quarters()
     return run_validate(qs) if args.validate else run_pull(qs)

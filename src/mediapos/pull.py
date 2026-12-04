@@ -130,7 +130,9 @@ def check_contiguous(
     if not qs:
         raise ValueError("no quarters")
     if qs[0].date_from != start or qs[-1].date_to != until:
-        raise ValueError(f"span {qs[0].date_from}..{qs[-1].date_to} != {start}..{until}")
+        raise ValueError(
+            f"span {qs[0].date_from}..{qs[-1].date_to} != {start}..{until}"
+        )
     for prev, nxt in zip(qs, qs[1:], strict=False):
         if prev.date_from > prev.date_to:
             raise ValueError(f"{prev.label}: empty range")
