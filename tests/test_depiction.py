@@ -269,6 +269,11 @@ def test_key_is_deterministic_and_field_sensitive():
     assert len(k) == 64
 
 
+def test_codebook_frozen_at_2_0():
+    # Frozen at the pilot gate (2026-12-04): any edit of the prompt text fails here.
+    assert sha256(codebook_text()).startswith("12c6e620da78973026ad")
+
+
 def test_prompt_sha_and_codebook_start():
     assert PROMPT_SHA == sha256(USER_TEMPLATE)
     assert codebook_text().startswith("## The task")

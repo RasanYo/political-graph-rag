@@ -1,8 +1,10 @@
 # Depiction codebook v2 — how the article depicts one actor, item by item
 
-**Version:** 2.0-draft. **Status:** draft, 2026-12-04, not frozen. It is frozen
-by the pilot gate of `docs/depiction_spec.md` (§ 8, P3). Any change after that
-is a new version with a new hash, recorded in every scored row.
+**Version:** 2.0. **Status:** frozen at the pilot gate, 2026-12-04
+(`docs/depiction_spec.md` § 8, P2), with no change to the text the models
+read: `codebook_sha` 12c6e620da78…, the sha256 of the system prompt (the
+section headed "The task" to the end). Any change after that is a new version
+with a new hash, recorded in every scored row.
 
 **Replaces** `docs/tone_codebook.md` (v1.0) for the 2021 run. v1 asked for one
 overall label. On A-631 the three models agreed on direction far more than on
