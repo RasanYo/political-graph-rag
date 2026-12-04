@@ -1,6 +1,6 @@
 {
   "spec": "docs/relevance_method_test_spec.md",
-  "created_at": "2026-12-03T18:53:25+00:00",
+  "created_at": "2026-12-04T01:12:53+00:00",
   "limits": "One vote (A-631), German only, 2020 only. The gold set is conditioned on the old Haiku label: it covers only the 473 articles Haiku labelled related, so recall among the 613 unreviewed articles cannot be measured here.",
   "config": {
     "seed": 0,
@@ -902,6 +902,279 @@
         "precision_ge_0.85": false,
         "recall_ge_0.85": true
       }
+    },
+    "M3": {
+      "full": {
+        "n": 473,
+        "gold_pos": 343,
+        "pred_pos": 427,
+        "tp": 336,
+        "precision": 0.7868852459016393,
+        "recall": 0.9795918367346939,
+        "f1": 0.8727272727272727,
+        "ci95": {
+          "precision": [
+            0.7477064220183486,
+            0.8242384415350497
+          ],
+          "recall": [
+            0.9639585204539888,
+            0.9917636395027621
+          ],
+          "f1": [
+            0.8468708388814914,
+            0.8961201501877347
+          ]
+        },
+        "count_error": 0.24489795918367346,
+        "weekly_r": 0.9659774997759887,
+        "per_outlet": {
+          "AZM": {
+            "n_gold": 32,
+            "gold_pos": 28,
+            "pred_pos": 32,
+            "count_error": 0.14285714285714285,
+            "weekly_r": 0.9852949444577921
+          },
+          "BAZ": {
+            "n_gold": 28,
+            "gold_pos": 16,
+            "pred_pos": 25,
+            "count_error": 0.5625,
+            "weekly_r": 0.9489531103535712
+          },
+          "BU": {
+            "n_gold": 26,
+            "gold_pos": 15,
+            "pred_pos": 23,
+            "count_error": 0.5333333333333333,
+            "weekly_r": 0.8001111342646191
+          },
+          "LUZ": {
+            "n_gold": 28,
+            "gold_pos": 24,
+            "pred_pos": 27,
+            "count_error": 0.125,
+            "weekly_r": 0.9767711267050466
+          },
+          "NNBE": {
+            "n_gold": 29,
+            "gold_pos": 21,
+            "pred_pos": 26,
+            "count_error": 0.23809523809523808,
+            "weekly_r": 0.9558822666542376
+          },
+          "NNBS": {
+            "n_gold": 30,
+            "gold_pos": 22,
+            "pred_pos": 26,
+            "count_error": 0.18181818181818182,
+            "weekly_r": 0.9718760085930709
+          },
+          "NNBU": {
+            "n_gold": 28,
+            "gold_pos": 21,
+            "pred_pos": 26,
+            "count_error": 0.23809523809523808,
+            "weekly_r": 0.9333909518371591
+          },
+          "NNTA": {
+            "n_gold": 27,
+            "gold_pos": 19,
+            "pred_pos": 23,
+            "count_error": 0.21052631578947367,
+            "weekly_r": 0.9561955006030803
+          },
+          "NZZ": {
+            "n_gold": 24,
+            "gold_pos": 19,
+            "pred_pos": 20,
+            "count_error": 0.05263157894736842,
+            "weekly_r": 0.9911894842227357
+          },
+          "NZZO": {
+            "n_gold": 22,
+            "gold_pos": 13,
+            "pred_pos": 19,
+            "count_error": 0.46153846153846156,
+            "weekly_r": 0.9315595825851901
+          },
+          "SGT": {
+            "n_gold": 30,
+            "gold_pos": 26,
+            "pred_pos": 28,
+            "count_error": 0.07692307692307693,
+            "weekly_r": 0.9743911956946195
+          },
+          "SGTO": {
+            "n_gold": 20,
+            "gold_pos": 13,
+            "pred_pos": 17,
+            "count_error": 0.3076923076923077,
+            "weekly_r": 0.9423089956349046
+          },
+          "SRF": {
+            "n_gold": 33,
+            "gold_pos": 27,
+            "pred_pos": 31,
+            "count_error": 0.14814814814814814,
+            "weekly_r": 0.9866112008238684
+          },
+          "TA": {
+            "n_gold": 27,
+            "gold_pos": 16,
+            "pred_pos": 24,
+            "count_error": 0.5,
+            "weekly_r": 0.794996299293326
+          }
+        }
+      },
+      "strong": {
+        "n": 251,
+        "gold_pos": 121,
+        "pred_pos": 211,
+        "tp": 120,
+        "precision": 0.5687203791469194,
+        "recall": 0.9917355371900827,
+        "f1": 0.7228915662650602,
+        "ci95": {
+          "precision": [
+            0.5045861134278565,
+            0.634169460178014
+          ],
+          "recall": [
+            0.9734513274336283,
+            1.0
+          ],
+          "f1": [
+            0.6687301753119717,
+            0.772589209855565
+          ]
+        },
+        "count_error": 0.743801652892562,
+        "weekly_r": 0.791777614994562,
+        "per_outlet": {
+          "AZM": {
+            "n_gold": 11,
+            "gold_pos": 7,
+            "pred_pos": 11,
+            "count_error": 0.5714285714285714,
+            "weekly_r": 0.7337993857053428
+          },
+          "BAZ": {
+            "n_gold": 25,
+            "gold_pos": 13,
+            "pred_pos": 22,
+            "count_error": 0.6923076923076923,
+            "weekly_r": 0.9170338058401885
+          },
+          "BU": {
+            "n_gold": 23,
+            "gold_pos": 12,
+            "pred_pos": 20,
+            "count_error": 0.6666666666666666,
+            "weekly_r": 0.5811877117829862
+          },
+          "LUZ": {
+            "n_gold": 10,
+            "gold_pos": 6,
+            "pred_pos": 9,
+            "count_error": 0.5,
+            "weekly_r": 0.8436614877321075
+          },
+          "NNBE": {
+            "n_gold": 12,
+            "gold_pos": 4,
+            "pred_pos": 10,
+            "count_error": 1.5,
+            "weekly_r": 0.5095246653650681
+          },
+          "NNBS": {
+            "n_gold": 12,
+            "gold_pos": 4,
+            "pred_pos": 9,
+            "count_error": 1.25,
+            "weekly_r": 0.7343031958475686
+          },
+          "NNBU": {
+            "n_gold": 10,
+            "gold_pos": 3,
+            "pred_pos": 9,
+            "count_error": 2.0,
+            "weekly_r": 0.6004805767690767
+          },
+          "NNTA": {
+            "n_gold": 11,
+            "gold_pos": 3,
+            "pred_pos": 8,
+            "count_error": 1.6666666666666667,
+            "weekly_r": 0.7076731463403722
+          },
+          "NZZ": {
+            "n_gold": 10,
+            "gold_pos": 5,
+            "pred_pos": 7,
+            "count_error": 0.4,
+            "weekly_r": 0.8583950752789522
+          },
+          "NZZO": {
+            "n_gold": 12,
+            "gold_pos": 3,
+            "pred_pos": 9,
+            "count_error": 2.0,
+            "weekly_r": 0.7463904912524669
+          },
+          "SGT": {
+            "n_gold": 13,
+            "gold_pos": 9,
+            "pred_pos": 11,
+            "count_error": 0.2222222222222222,
+            "weekly_r": 0.9050971106611131
+          },
+          "SGTO": {
+            "n_gold": 10,
+            "gold_pos": 3,
+            "pred_pos": 7,
+            "count_error": 1.3333333333333333,
+            "weekly_r": 0.816496580927726
+          },
+          "SRF": {
+            "n_gold": 8,
+            "gold_pos": 2,
+            "pred_pos": 7,
+            "count_error": 2.5,
+            "weekly_r": 0.8660254037844386
+          },
+          "TA": {
+            "n_gold": 22,
+            "gold_pos": 11,
+            "pred_pos": 19,
+            "count_error": 0.7272727272727273,
+            "weekly_r": 0.6363961030678927
+          }
+        }
+      },
+      "unreviewed_pred_pos": 53,
+      "bar": {
+        "criteria": {
+          "precision_ge_0.85": false,
+          "recall_ge_0.85": true,
+          "abs_count_error_le_0.10": false,
+          "every_outlet_abs_count_error_le_0.25": false
+        },
+        "outlets_failing": [
+          "BAZ",
+          "BU",
+          "NZZO",
+          "SGTO",
+          "TA"
+        ],
+        "sufficient": false
+      },
+      "strong_subset_check": {
+        "precision_ge_0.85": false,
+        "recall_ge_0.85": true
+      }
     }
   },
   "m1_info_mentions_ge_k": {
@@ -980,33 +1253,36 @@
   },
   "m2_info": {
     "fold_thresholds": [
-      0.47890812158584595,
-      0.37567025423049927,
-      0.4773730933666229,
-      0.37567025423049927,
-      0.37567025423049927
+      0.47890836000442505,
+      0.37567049264907837,
+      0.4773729741573334,
+      0.37567049264907837,
+      0.37567049264907837
     ],
-    "full_gold_threshold": 0.37567025423049927,
-    "roc_auc_full": 0.7671787396277192,
+    "full_gold_threshold": 0.37567049264907837,
+    "roc_auc_full": 0.7671899529042386,
     "roc_auc_strong": 0.6792752701843611,
-    "runtime_s": 0.0
+    "runtime_s": 0.2
   },
   "m3_info": {
-    "status": "not_run",
-    "reason": "ANTHROPIC_API_KEY not set in this environment",
-    "cached_labels": 0,
-    "runtime_s": 0.0
+    "status": "complete",
+    "labelled": 1086,
+    "cost_usd": 1.0309,
+    "stopped_at_cap": false,
+    "errors": [],
+    "n_errors": 0,
+    "runtime_s": 69.8
   },
   "verdict": {
-    "status": "incomplete",
+    "status": "decided",
     "winner": null,
-    "text": "No method before M3 is sufficient and M3 was not run (ANTHROPIC_API_KEY not set in this environment); the verdict is open.",
+    "text": "None sufficient. Closest: M1, failing precision_ge_0.85, every_outlet_abs_count_error_le_0.25.",
     "closest": "M1",
     "closest_failed": [
       "precision_ge_0.85",
       "every_outlet_abs_count_error_le_0.25"
     ]
   },
-  "cost_usd": 0.0,
-  "runtime_s": 2.3
+  "cost_usd": 1.0309,
+  "runtime_s": 72.2
 }

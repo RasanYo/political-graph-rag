@@ -5,7 +5,6 @@
 - [ ] Fix the study window and votes per year so no single campaign dominates
 - [ ] Check per-year Swissdox coverage of the 15 outlets in `docs/outlets.md`, thresholds written before the counts
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
-- [ ] Run M3 (Haiku on the full text) of the relevance-method test with an Anthropic key, and settle its verdict — `scripts/16_relevance_method_test.py`
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
 - [ ] Extract entities, link them to Wikidata, and tag each as vote actor or other
 - [ ] Score how each article depicts each entity it mentions, towards the actor only
@@ -15,6 +14,9 @@
 
 *Cut off at 3 months. Anything older lives in `DEVLOG.md`.*
 
+- [x] 2026-12-04 — Run M3 (Haiku on the full text) of the relevance-method
+      test and settle its verdict — P 0.787, R 0.980, count error +24.5 %,
+      fails five outlets. Verdict: none sufficient, closest M1. $1.03.
 - [x] 2026-12-03 — Test which relevance method (keywords, embeddings, full-text
       LLM) is good enough on the A-631 review — spec in
       `docs/relevance_method_test_spec.md`. M1 keywords: P 0.812, R 0.854, count
