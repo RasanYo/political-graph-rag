@@ -3,6 +3,9 @@
 `[ ]` to do · `[.]` in progress · `[x]` done → moves to the list at the bottom.
 
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
+- [.] Draw how each outlet depicts the yes and no camps of each 2021 vote —
+      organisations only, `overall` sign, three figures in notebook 05; spec
+      in `docs/depiction_camp_figures_spec.md`
 - [ ] Analyse the yes/no depiction gap per outlet, census the other entities, then decide on Q2/Q3
 
 ## Done
