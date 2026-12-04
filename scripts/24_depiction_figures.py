@@ -65,7 +65,9 @@ def instrument(rep: dict, pairs: pd.DataFrame, out: Path) -> None:
                      0.38, label=lang, color=["#555555", "#aaaaaa"][k])  # fmt: skip
     for lang, ls in (("de", "-"), ("fr", "--")):
         a = rep["gate"]["by_language"][lang]["alpha_index"]
-        ax[0, 0].axhline(a, color="black", ls=ls, lw=0.8, label=f"index α {lang} = {a:.2f}")
+        ax[0, 0].axhline(a, color="black", ls=ls, lw=0.8, label=f"index α {lang} = {a:.2f} (kept items)")
+        b = rep["gate"]["by_language"][lang]["alpha_index_all_items"]
+        ax[0, 0].axhline(b, color="#999999", ls=ls, lw=0.8, label=f"index α {lang} = {b:.2f} (all six items)")
     ax[0, 0].axhline(rep["gate"]["bar_use"], color="red", lw=0.8, label="bar 0.667")
     ax[0, 0].set_xticks(x, names, rotation=40, ha="right")
     ax[0, 0].set_ylabel("Krippendorff α (3 models, masked)")
@@ -106,7 +108,8 @@ def instrument(rep: dict, pairs: pd.DataFrame, out: Path) -> None:
     ax[1, 1].set_xticks(range(len(models)), [f"{mm}\n{rep['models'][mm].split('/')[-1]}" for mm in models])
     ax[1, 1].set_title("Health per model (all calls)")
     ax[1, 1].legend(fontsize=6)
-    fig.suptitle("Depiction 2021 — instrument (masked score; Mistral replaced by GPT-6 Luna after P2)")
+    fig.suptitle("Depiction 2021 — instrument (masked score; Mistral replaced by GPT-6 Luna after P2)\n"
+                 f"index = items kept by the agreement rule: {', '.join(rep['gate']['items_kept'])}", fontsize=9)
     fig.tight_layout()
     fig.savefig(out / "depiction_instrument.png")
     plt.close(fig)
@@ -149,8 +152,9 @@ def outlet_camp_figures(rep: dict, pairs: pd.DataFrame, out: Path, mod) -> dict:
         cells = [c for c in pooled if c["language"] == lang]
         outlets = sorted({c["outlet"] for c in cells})
         heat(ax[k], cells, outlets, limit, f"{lang}, 2021 votes pooled{tag(rep, lang)}")
-    fig.suptitle(f"Outlet's masked index minus all-outlet mean, per camp (one article once; "
-                 f"hatched: 90 % CI contains 0; — under {MIN_ARTICLES} articles; colour ±{limit})")  # fmt: skip
+    fig.suptitle(f"Outlet's masked index minus all-outlet mean, per camp\n(one article once; "
+                 f"hatched: 90 % CI contains 0; — under {MIN_ARTICLES} articles; colour ±{limit})",
+                 fontsize=8)  # fmt: skip
     fig.tight_layout()
     fig.savefig(out / "depiction_outlet_camp.png")
     plt.close(fig)
@@ -166,7 +170,8 @@ def outlet_camp_figures(rep: dict, pairs: pd.DataFrame, out: Path, mod) -> dict:
             heat(axes[k, j], cl, outlets, limit, f"vote {v} {lang}")
             if j:
                 axes[k, j].set_yticklabels([])
-    fig.suptitle(f"Outlet x camp per 2021 vote (same rule and colour range ±{limit}){tag(rep, 'de')}{tag(rep, 'fr')}")
+    fig.suptitle(f"Outlet x camp per 2021 vote (same rule and colour range ±{limit})\n"
+                 f"de{tag(rep, 'de') or ': gate passed'} · fr{tag(rep, 'fr') or ': gate passed'}", fontsize=8)
     fig.tight_layout()
     fig.savefig(out / "depiction_outlet_camp_votes.png")
     plt.close(fig)

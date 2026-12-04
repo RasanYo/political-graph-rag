@@ -494,8 +494,11 @@ def model_matrix(calls: pd.DataFrame, column: str, models: list[str], encode=Non
     """Models x units (article, entity), values encoded, NaN where absent."""
     c = calls[calls["error"].isna()].copy()
     c["v"] = c[column].map(encode) if encode else c[column]
-    m = c.pivot_table(index="model", columns=["article_id", "entity_id"], values="v",
-                      aggfunc="first", dropna=False)  # fmt: skip
+    c["v"] = pd.to_numeric(c["v"], errors="coerce")
+    # One unit per pair. A two-level column index with dropna=False would cross
+    # every article with every entity (millions of empty units).
+    c["unit"] = c["article_id"] + "|" + c["entity_id"]
+    m = c.pivot_table(index="model", columns="unit", values="v", aggfunc="first", dropna=False)
     return m.reindex(models).to_numpy(dtype=float)
 
 
@@ -1043,6 +1046,26 @@ def phase_checks(state: dict, dry_run: bool) -> None:
     # Outlet x camp (pooled over votes, per language), and without leaked pairs.
     rep["outlet_camp"] = outlet_camp(main_pairs, rng)
     rep["outlet_camp_no_leak"] = outlet_camp(main_pairs[lk == 0], rng)
+    # The index with all six items (no agreement selection), shown alongside (§ 3.6).
+    rep["outlet_camp_all_items"] = outlet_camp(main_pairs, rng, column="index_all")
+    allm = main_pairs.set_index(["article_id", "entity_id"])["index_all"]
+    alu = pairs[pairs["condition"] == "unmasked"].set_index(["article_id", "entity_id"])
+    ba = alu[["index_all", "medium_code", "camp"]].rename(columns={"index_all": "u_index"}).join(
+        allm.rename("m_index"), how="inner").dropna(subset=["u_index", "m_index"]).reset_index()
+    ba["pair_id"] = ba["article_id"] + "|" + ba["entity_id"]
+    ba["delta"] = ba["u_index"] - ba["m_index"]
+    rep["name_effect_all_items"] = {
+        "pairs_with_both": len(ba),
+        "share_index_changes": float((ba["delta"].abs() > 1e-12).mean()) if len(ba) else None,
+        "delta_mean": float(ba["delta"].mean()),
+        "regression": fe_regression(ba) if len(ba) > 10 else None,
+        "by_camp": {c: {"n": len(g), "mean": float(g["delta"].mean()), "ci95": boot_ci(g["delta"].to_numpy(), rng)}
+                    for c, g in ba.groupby("camp")},
+    }  # fmt: skip
+    rep["coverage"] = {lang: {"pairs": int(len(g)), "index": int(g["index"].notna().sum()),
+                              "index_all": int(g["index_all"].notna().sum()),
+                              "majority_passing": int((g["maj_prominence"] == "passing").sum())}
+                       for lang, g in main_pairs.groupby("language")}  # fmt: skip
     # Item profiles by outlet and camp (shares of pairs with a majority value).
     prof = []
     mp2 = main_pairs[main_pairs["camp"].isin(["yes", "no"])]

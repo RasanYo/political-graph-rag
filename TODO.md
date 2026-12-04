@@ -4,13 +4,19 @@
 
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
-- [.] Score how each article depicts each entity it mentions, towards the actor only — 2021 votes, masked, itemised codebook v2; spec in `docs/depiction_spec.md`
 - [ ] Analyse the yes/no depiction gap per outlet, census the other entities, then decide on Q2/Q3
 
 ## Done
 
 *Cut off at 3 months. Anything older lives in `DEVLOG.md`.*
 
+- [x] 2026-12-04 — Score how each article depicts each entity it mentions,
+      towards the actor only — 2021 votes, masked, itemised codebook v2; spec
+      in `docs/depiction_spec.md`. 24,536 pairs, 83,508 calls, $48.28.
+      Negative for the construct: the six-item index fails (α 0.521 de /
+      0.475 fr); only a two-item index (`outcome`, `competence`) passes after
+      the agreement rule (0.768 / 0.776), on 20 % / 16 % of pairs; no outlet
+      difference beyond chance. Mistral replaced by GPT-6 Luna after P2.
 - [x] 2026-12-04 — Extract entities, link them to Wikidata, and tag each as
       vote actor or other — 2021 votes, DeepSeek V4.1 Flash passes the gate;
       5,361 entities, 80–81 % of mentions under a QID; FDP and SP lack an
