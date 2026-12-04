@@ -26,17 +26,31 @@ Decisions taken by the user before this spec:
 - **Full text:** headline, subhead and the whole body, no truncation.
 - **No hand-labelled sample.** No precision or recall is measured. The checks
   below are agreement and consistency checks, and every output says so.
+- **Scope: the votes of 2021 only** (decided before any run, to save time):
+  4 voting days, 13 proposals. The other years of the vote filter (2020,
+  2022–2024) are not processed in this run.
 
 ## Input
 
-- The 9,658 articles of `article_votes` (Supabase), i.e. the vote-filter labels
-  accepted by the user (`data/out/vote_filter.json`, `user_decision`): votes
-  of 2020–2024, the 15 outlets, 6,469 German and 3,189 French articles.
+- The articles of `article_votes` (Supabase) whose `voting_day` is in 2021,
+  i.e. the vote-filter labels accepted by the user
+  (`data/out/vote_filter.json`, `user_decision`): **3,024 articles**, 2,074
+  German and 950 French, the 15 outlets. The article–vote mapping already
+  exists, so no new window is drawn: each article keeps the filter's window,
+  56 days before to 3 days after its voting day (published 2021-01-10 →
+  2021-12-01).
+
+  | Voting day | Proposals (kept articles) |
+  |---|---|
+  | 2021-03-07 | 638 Verhüllungsverbot (326), 639 E-ID (168), 640 Indonesia FTA (122) |
+  | 2021-06-13 | 641 Trinkwasser (117), 642 Pestizide (92), 643 Covid-19 law (173), 644 CO2 law (495), 645 PMT anti-terror (135) |
+  | 2021-09-26 | 646 99 % initiative (172), 647 Ehe für alle (345) |
+  | 2021-11-28 | 648 Pflege (183), 649 Justiz (104), 650 Covid-19 law, 2nd revision (592) |
+
 - Text from the quarterly Parquet files of the continuous pull, checked
   against `data/out/continuous_pull_manifest.json` (sha256). Captions, boxes
   and notes are left out.
-- Size, measured: 40.2 M characters (mean 4,335 de, 3,821 fr; max 32,743;
-  12 articles above 20k).
+- Size, measured: 12.9 M characters (mean 4,438 de, 3,849 fr; max 29,266).
 
 ## What counts as an entity
 
@@ -72,7 +86,7 @@ writes the text back.
 | 3 | Claude Haiku 5.5 (Anthropic API, the A-631 reference) | $0.10 / $0.50 |
 
 **Technical gate**, on a fixed slice (seed 0): 100 German and 100 French
-articles drawn from the filtered set, stratified by outlet. A candidate passes
+articles drawn from the 2021 set, stratified by outlet. A candidate passes
 if, on the slice:
 
 1. ≥ 99 % of the pieces come back with well-formed tags;
@@ -145,16 +159,16 @@ All reported, none of them used to tune anything:
     party QID (persons);
   - `article_entities`: article id, QID, number of mentions;
   - the outlet × entity × vote × month counts derive from these two and
-    `article_votes` (a view).
+    `article_votes` (a view), for the 2021 votes.
 - `data/out/ner.json`: config, prompt hash, model choice and gate evidence,
   checks, counts, cost and runtime.
 - A `DEVLOG.md` entry; a negative result is logged as one.
 
 ## Budget
 
-- Cost: hard cap **$15** (slice and gate included). Projected for candidate
-  1: ~$3 (≈ 26 M input tokens with the prompt, ≈ 13 M output tokens).
-- Time: 4 h wall clock at most. Concurrency adapts to rate limits.
+- Cost: hard cap **$5** (slice and gate included). Projected for candidate
+  1: ~$1 (≈ 8 M input tokens with the prompt, ≈ 4 M output tokens).
+- Time: 2 h wall clock at most. Concurrency adapts to rate limits.
 
 ## Limits, stated in every output
 
@@ -165,7 +179,10 @@ All reported, none of them used to tune anything:
 - Copies of one text in several outlets (Tamedia, print/online) count once
   per outlet; nothing is de-duplicated.
 - The article set inherits the vote filter's limits (recall 0.849 on one
-  German vote, paired proposals undercounted).
+  German vote, paired proposals undercounted: here Trinkwasser and
+  Pestizide).
+- One year, 13 proposals: the graph covers 2021 only, and its actors are
+  those of these campaigns.
 
 ## Guardrails
 
