@@ -33,7 +33,9 @@ from .config import DATA_OUT, DATA_RAW, REPO_ROOT
 
 # Fixed constants, not "today": a rerun must reproduce the counts.
 PULL_FROM = date(2017, 1, 1)
-PULL_UNTIL = date(2026, 11, 30)
+# Moved from 2026-11-30 on 2026-12-04 so the window of the last voting day
+# (2026-11-29, J-56..J+3, docs/vote_filter_spec.md) is whole. Spec section 1.
+PULL_UNTIL = date(2026, 12, 2)
 
 OUTLETS_CSV = DATA_OUT / "outlets.csv"
 SOURCE_LIST = DATA_RAW / "swissdox" / "swissdox_sources.json"

@@ -11,7 +11,7 @@ round-trip). This spec does not repeat them.
 ## 1. Goal
 
 One rerunnable, resumable pipeline that downloads **every article** published
-by the outlet set between **2017-01-01 and 2026-11-30**, with no topic filter,
+by the outlet set between **2017-01-01 and 2026-12-02**, with no topic filter,
 and turns it into:
 
 1. Quarterly `.tsv.xz` archives as Swissdox delivers them (local cache).
@@ -33,8 +33,16 @@ give the denominator: visibility is a share of attention.
 **Why these bounds.** The study covers the votes of 2018–2026 (80 proposals on
 28 voting days, from the `votes` table). Starting on 2017-01-01 leaves at least
 14 months before the first of them (2018-03-04). The upper bound is a **fixed
-constant**, `PULL_UNTIL = 2026-11-30`, not "today", for the same reason as
-`VOTES_UNTIL` in the vote inventory: a rerun must reproduce the counts. 2008–2017
+constant**, `PULL_UNTIL = 2026-12-02`, not "today", for the same reason as
+`VOTES_UNTIL` in the vote inventory: a rerun must reproduce the counts.
+
+*Amended 2026-12-04, before any vote-filter result:* the bound was first
+2026-11-30. The vote filter (`docs/vote_filter_spec.md`) takes articles up to
+3 days after each voting day, and the last voting day of the study is
+2026-11-29, so the bound moved to 2026-12-02. Only 2026Q4 was pulled again;
+the superseded 2026Q4 receipt is kept in
+`data/out/continuous_pull_superseded.json`. December 2026 is a partial month
+and, like October and November, is left out of the coverage verdict. 2008–2017
 is out of scope until the method works on this slice.
 
 ## 2. Out of scope

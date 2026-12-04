@@ -2,6 +2,7 @@
 
 `[ ]` to do · `[.]` in progress · `[x]` done → moves to the list at the bottom.
 
+- [.] Extend the continuous pull to 2026-12-02 so the last voting day's window is whole
 - [ ] Fix the study window and votes per year so no single campaign dominates
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
