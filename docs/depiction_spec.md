@@ -235,7 +235,25 @@ Each item maps to a signed value in [−1, 1]:
   3. the replicates.
 - **Detached:** `setsid nohup … > data/interim/depiction/logs/<phase>.log`.
   The log holds counts, ETA and spend, never text.
-- **Resume:** rerunning the same command calls only the missing keys.
+- **Stored as it goes, resumable:**
+  - **What is written:** every answered call is appended at once, as one
+    JSON line, to `data/interim/depiction/calls_<model>.jsonl`. The line holds
+    the key, the raw answer, tokens and cost; each write opens and closes the
+    file.
+  - **Where:** the `entity_run.Model` cache, given the depiction work
+    directory instead of the NER one. That cache path is a parameter added
+    without changing the NER behaviour.
+  - **On a crash, a kill or a closed laptop,** at most the calls in flight
+    are lost (32 per model at most).
+  - **Resume:** rerunning the same command calls only the keys that are not
+    yet in the file. A failed call is never written, so it is retried.
+  - **Hard crash:** on start-up, a truncated last line (a crash in the middle
+    of a write) is dropped and counted in the log, instead of stopping the
+    load.
+  - **Budget:** `Budget` starts from `spent_so_far()` of the depiction files,
+    so the $60 cap holds across restarts.
+  - **Parsing and the pair table** are rebuilt from these files at each
+    phase. Supabase gets them only at P5.
 - **Key:** sha256 of `article_id, entity_id, model, condition, replicate,
   codebook_sha, prompt_sha`.
 
