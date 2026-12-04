@@ -207,11 +207,13 @@ All reported, none of them used to tune anything:
 
 ## Budget
 
-- Cost: hard cap **$5** (slice and gate included). Projected for candidate
-  1: ~$1.2, of which ~$0.2 for the role calls (one per article, full text
-  and entity list); tagging (≈ 4,800 pieces of 400 words; ≈ 10 M input tokens with the prompt
-  repeated per piece, ≈ 4 M output tokens).
-- Time: 2 h wall clock at most. Concurrency adapts to rate limits.
+- Cost: hard cap **$20** (slice and gate included); a hard stop, not a
+  warning. The model choice does not change with the cap: DeepSeek V4.1 Flash
+  stays first, and the order of the candidates is unchanged. Projected for
+  candidate 1: ~$1.2 (tagging ≈ 4,800 pieces of 400 words, ≈ 10 M input
+  tokens with the prompt repeated per piece and ≈ 4 M output tokens; role
+  calls ~$0.2).
+- Time: no wall-clock cap (user decision). Concurrency adapts to rate limits.
 
 ## Limits, stated in every output
 
