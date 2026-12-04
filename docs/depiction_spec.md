@@ -95,9 +95,16 @@ the call that also scores the depiction.
 | replicates, masked, stratified sample | 300 | 900 |
 | **total** | | **83,508** |
 
-**Projected cost.** A-631 cost $8.16 for 18,462 calls ($0.00044 a call), with
-output at most 400 tokens. v2 answers are longer, so the projection is about
-$40. The pilot measures it and the projection is posted before the full run.
+**Projected cost.** About 27,800 calls per model. The assumptions are about
+2,700 input and 350 output tokens per call, at the cheapest ZDR prices in
+§ 3.2. That gives:
+- Mistral about $17;
+- Gemini about $17;
+- DeepSeek $2–7;
+- **about $35–40 in total.**
+
+The pilot measures the real tokens and cost, and the projection is posted
+before the full run.
 
 **Hard cap: $60**, enforced by `entity_run.Budget` (a reserve per call in
 flight). Hitting the cap stops the run, and the partial run is reported as
@@ -105,22 +112,40 @@ such.
 
 ### 3.2 Models
 
-Three labs, every endpoint with zero data retention (the Swissdox condition):
+Three labs, all through OpenRouter, every call routed with
+`{"zdr": true, "data_collection": "deny", "sort": "price"}` (zero data
+retention: the Swissdox condition):
 
-| Slot | Model | Route | Settings |
+| Slot | Model | ZDR endpoints on 2026-12-04 | $ / M tokens in / out (cheapest ZDR) |
 |---|---|---|---|
-| `haiku` | `claude-haiku-5-5` | Anthropic API | thinking off, effort low, no `temperature` (the API refuses it) |
-| `deepseek` | `deepseek/deepseek-v4.1-flash-1017` | OpenRouter, `{"zdr": true, "data_collection": "deny", "sort": "price"}` | reasoning off, `temperature` 0 |
-| `gemini` | `google/gemini-2.5-flash-lite` | OpenRouter, same provider block | reasoning off, `temperature` 0 |
+| `deepseek` | `deepseek/deepseek-v4.1-flash-1017` | third-party hosts | 0.02–0.05 / 0.20–0.48 |
+| `mistral` | `mistralai/mistral-small-2603` | Mistral | 0.15 / 0.60 |
+| `gemini` | `google/gemini-3.1-flash-lite` | Google | 0.125 / 0.75 |
 
-- `max_tokens` = 700.
-- Structured output with the codebook's JSON schema.
-- `served_model`, `provider`, token counts and `usage.cost` are stored for every
-  call.
+**Why these three:**
+- They come from three labs, and all accept `temperature` 0. Haiku 5.5 and
+  GPT-6 Luna do not.
+- DeepSeek passed the NER gate, and Mistral Small was one of the A-631 models,
+  so the agreement of v1 and v2 can be compared on one shared model.
+- All three run on one code path, the `entity_run` OpenRouter client.
 
-**P0 checks that each model has a ZDR endpoint.** If one has none, the
-stand-ins are, in order, `mistralai/mistral-small-2603` and then
-`qwen/qwen3.8-flash-20260826`. The swap is recorded in the report.
+**Settings, the same for all three:**
+- reasoning off;
+- `temperature` 0;
+- `max_tokens` 700;
+- structured output with the codebook's JSON schema.
+
+`served_model`, `provider`, token counts and `usage.cost` are stored for every
+call.
+
+**ZDR availability** comes from OpenRouter's public list
+`GET /api/v1/endpoints/zdr`, read on 2026-12-04. `google/gemini-2.5-flash-lite`,
+in an earlier draft, has no ZDR endpoint. P0 reads the list again and sends one
+call per model.
+
+**Stand-in:** `openai/gpt-6-luna` (ZDR via OpenAI and Azure, no
+`temperature`). It replaces a model that has no ZDR endpoint at P0 or that
+fails the instrument-health bar (§ 5). The swap is recorded in the report.
 
 ### 3.3 Prompt
 
@@ -201,7 +226,7 @@ Each item maps to a signed value in [−1, 1]:
 
 - **Code:** the `entity_run` model layer (disk cache keyed by request and
   attempt, `Budget`, retries), and the NER's ZDR routing.
-- **Concurrency per model:** deepseek 32, gemini 32, haiku 10, tuned in the
+- **Concurrency per model:** deepseek 32, mistral 16, gemini 32, tuned in the
   pilot.
 - **Order:**
   1. masked, every pair, sorted by vote then outlet, so a partial run already
