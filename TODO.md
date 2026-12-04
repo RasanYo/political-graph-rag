@@ -4,7 +4,6 @@
 
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
-- [ ] Extract entities, link them to Wikidata, and tag each as vote actor or other
 - [ ] Score how each article depicts each entity it mentions, towards the actor only
 - [ ] Analyse the yes/no depiction gap per outlet, census the other entities, then decide on Q2/Q3
 
@@ -12,6 +11,10 @@
 
 *Cut off at 3 months. Anything older lives in `DEVLOG.md`.*
 
+- [x] 2026-12-04 — Extract entities, link them to Wikidata, and tag each as
+      vote actor or other — 2021 votes, DeepSeek V4.1 Flash passes the gate;
+      5,361 entities, 80–81 % of mentions under a QID; FDP and SP lack an
+      actor QID; $1.38.
 - [x] 2026-12-04 — Store the vote-filter ids in Supabase (`articles`,
       `article_votes`, no text) — 9,658 rows each, read back exactly.
 - [x] 2026-12-04 — Filter the corpus to the articles mainly about a vote —

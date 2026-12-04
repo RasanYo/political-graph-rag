@@ -38,6 +38,78 @@ Omettre si aucun.]
 
 ---
 
+## 2026-12-04 — Entities of the 2021 vote articles, linked to Wikidata, with a participant / third-party label per vote
+
+**What we wanted**
+
+The outlet–actor graph needs, for every kept article, who is named and how
+often, one node per actor across languages. `docs/ner_spec.md` fixed the
+method before any run: the A-631 inline tagging made bilingual, Wikidata
+linking in German and French, and per vote a participant / third-party label
+(Swissvotes recommendation, or the article's own role call). Scope: the 2021
+votes, 3,024 articles (2,074 de, 950 fr), 12.87 M characters.
+
+**How we went about it**
+
+`mediapos.entity_run` reuses `mediapos.ner`, `actors` and `linking` without
+touching the A-631 prompts; the French lexicon (titles, articles, ballot
+words, stop words) is swapped in for French articles only. Gate on a fixed
+slice (seed 0, 100 de + 100 fr, stratified by outlet), against Haiku 5.5:
+DeepSeek V4.1 Flash (`1017`, OpenRouter, ZDR endpoints) passes all four
+criteria in both languages — well-formed pieces 1.00 / 1.00, characters lost
+0.000 / 0.000, entity F1 0.815 / 0.816 (bar 0.80), role κ 0.668 / 0.724 (bar
+0.60, on DeepSeek's own entity list). Then the full tagging, linking, one role
+call per article, Supabase, checks (`scripts/22_ner.py`, phase by phase).
+
+**The result**
+
+- 49,228 mentions, 5,361 entities, 3,019 with a QID; 80.0 % of German and
+  81.1 % of French mentions sit under a QID (persons 73 % / 70 %, organisations
+  85 % / 86 %).
+- Parties: SVP/UDC, SP/PS, FDP/PLR, Grüne/Verts, GLP/PVL, EVP, EDU, PdA, MCG and
+  CVP/PDC land on one QID across languages. Die Mitte does too, but 361 German
+  mentions of the bare form "Mitte" stay unlinked.
+- 7,784 entity × proposal rows: 2,964 participants, 4,820 third parties. Of the
+  recommending organisations mentioned in a proposal's articles, 96.5 % are
+  also found participant by the article role.
+- Supabase `entities`, `article_entities`, `vote_entities` and the view
+  `outlet_entity_vote_month`, read back identical to the local tables;
+  `actors.wikidata_qid` filled for 28 of 46 actors.
+- Cost $1.38 (DeepSeek $1.04, Haiku reference $0.33), about 1 h 40 of phases.
+
+**Decisions to keep**
+
+- **FDP and SP have no `actors.wikidata_qid`.** The rule fixed before the run
+  fills it only when every name search agrees; "Freisinnig-demokratische
+  Partei" finds the historical FDP and "Sozialdemokratische Partei" finds the
+  German SPD. Their mentions are linked correctly, but their Swissvotes
+  recommendations do not reach rule (a), so for 2021 they are participants only
+  through the article role. Not patched after the fact: a fix is a new,
+  labelled run.
+- **A QID found for several actors goes to none** (kvp and cvp both found the
+  PDC). Added after the first store, when the collision showed up; recorded in
+  the interpretations.
+- **Stimmfreigabe does not make a participant**: it states no side.
+- **Wikidata needs a contact in the User-Agent.** Without one, Wikimedia counts
+  the client as unidentified, 10 requests a minute; the gate stalled on 429s.
+  `WIKIDATA_CONTACT` is read from `.env`, never written to a file.
+- **Haiku 5.5 takes no temperature** through the API; the reference uses its
+  default sampling (thinking disabled, effort low).
+
+**Deferred, on purpose**
+
+- The region diagnostic is only a first number: 89 % of entities (83 % of
+  participants) are seen in one language only. That is the confounder the
+  project assumes until a diagnostic says otherwise.
+- The participant label is generous: one article saying participant is
+  enough, and the article role supplies most participants. The share is
+  stored so a stricter threshold can be applied later, labelled exploratory.
+- No precision or recall: no hand labels, by decision.
+
+**Commits:** `19d3673`, `869baeb`
+
+---
+
 ## 2026-12-04 — Vote filter, 2020–2024: no candidate passes the bar; an exploratory run keeps 9,658 articles
 
 **What we wanted**

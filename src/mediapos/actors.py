@@ -43,6 +43,9 @@ TITLES = {
     "prof.",
 }
 BALLOT = re.compile(r"(initiative|gesetz|vorlage|abstimmung|referendum)$")
+# Articles stripped before a person's name. German only here; the 2021 run
+# (mediapos.entity_run) adds the French ones.
+ARTICLES = {"der", "die", "den", "dem", "des"}
 
 
 def key(form: str) -> str:
@@ -53,9 +56,7 @@ def key(form: str) -> str:
 def strip_title(k: str) -> str:
     """'der bundespräsident ueli maurer' -> 'ueli maurer'; a lone title stays."""
     words = k.split()
-    while len(words) > 1 and (
-        words[0] in TITLES or words[0] in {"der", "die", "den", "dem", "des"}
-    ):
+    while len(words) > 1 and (words[0] in TITLES or words[0] in ARTICLES):
         words = words[1:]
     return " ".join(words)
 

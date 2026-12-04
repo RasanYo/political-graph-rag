@@ -1,0 +1,1077 @@
+{
+  "created_at": "2026-12-04T06:36:56+00:00",
+  "git_commit": "19d367314a78f2f2928f249d6f001c8bf51e21fe",
+  "spec": "docs/ner_spec.md",
+  "script": "scripts/22_ner.py",
+  "config": {
+    "year": "2021",
+    "seed": 0,
+    "slice_per_language": 100,
+    "candidates": [
+      "deepseek/deepseek-v4.1-flash-1017",
+      "google/gemini-2.5-flash-lite",
+      "claude-haiku-5-5"
+    ],
+    "reference": "claude-haiku-5-5",
+    "openrouter_provider": {
+      "zdr": true,
+      "data_collection": "deny",
+      "sort": "price"
+    },
+    "temperature": 0,
+    "reasoning": "disabled",
+    "budget_usd": 20.0,
+    "piece_words": 400,
+    "patch_depth": 2,
+    "retries": 2
+  },
+  "prompt_sha": {
+    "tag": "af58fd24126c",
+    "link": "a7e619d8406f",
+    "name": "640b57a31053",
+    "role": "c2e29997f89b"
+  },
+  "interpretations": [
+    "Gate criterion 1: a piece is well-formed when the first response for it is finished and every tag opens, closes and is not nested (no stray tag markup).",
+    "Gate criterion 2: lost characters are those still untagged after alignment and re-tagging at depth 2 (`missing_chars`), over all characters of the slice.",
+    "Gate criterion 3: micro F1 over articles of the per-article sets of normalised tagged strings (mediapos.actors.key), both types, repeats filled in excluded; the reference is Haiku.",
+    "Gate criterion 4 (fixed before any result): kappa on the role is measured on the candidate model's entity list (after its own linking), which both the candidate and Haiku label, so a linking gap does not mix with a role gap.",
+    "Haiku as reference: thinking disabled, effort low (user decision); the Anthropic API of Haiku 5.5 takes no temperature, so its default sampling is used.",
+    "Recommendation (5a): 'yes', 'no', 'blank' and 'prefer_*' state a side and make a participant; 'free' (Stimmfreigabe) is stored but states no side, so it does not.",
+    "Generic bodies (Parlament, Regierungsrat, Grand Conseil, ...) are not linked, as on A-631; they stay one unlinked entity per spelling. The A-631 per-article resolution of vague names was not run: the spec lists rule, model, rename.",
+    "Unlinked entities enter Supabase under a hashed id ('x:' + 12 hex), never under their spelling: surface strings stay in data/interim/ner/.",
+    "actors.wikidata_qid: for each actor, its names are searched on Wikidata (de, fr); per query the first hit that linking assigned to a mention and that fits an organisation is kept; filled only when every query that found one agrees.",
+    "actors.wikidata_qid, added after the first store (a collision the rule did not foresee, kvp and cvp both finding Q659461): a QID found for several actors is given to none of them."
+  ],
+  "input": {
+    "articles": 3024,
+    "by_language": {
+      "de": 2074,
+      "fr": 950
+    },
+    "by_vote": {
+      "638": 326,
+      "639": 168,
+      "640": 122,
+      "641": 117,
+      "642": 92,
+      "643": 173,
+      "644": 495,
+      "645": 135,
+      "646": 172,
+      "647": 345,
+      "648": 183,
+      "649": 104,
+      "650": 592
+    },
+    "outlets": 17,
+    "chars": 12866975,
+    "mean_chars": {
+      "de": 4440.0,
+      "fr": 3851.0
+    },
+    "max_chars": 29268,
+    "published": [
+      "2021-01-11",
+      "2021-12-01"
+    ],
+    "parquet_sha256_checked": {
+      "2021Q1": "4727aa3eae5251dfc41502f0c23d43aff1645b2e44c9fbca8e8afc35cb72418e",
+      "2021Q2": "a7969aa9eae37285b8da55ca259429da6a05bf46df834264fb44afd43d9fa140",
+      "2021Q3": "b9b025655fc280b1bd0b6e98e3b9ea5cd22aabadb09f86a7ce87af5ec2eaa5c6",
+      "2021Q4": "7145097c7730e815e88becff7e4df6e775e29a390ef6f880e6b85e2a48ea1134"
+    },
+    "pull_manifest": "data/out/continuous_pull_manifest.json"
+  },
+  "slice": {
+    "seed": 0,
+    "by_language": {
+      "fr": 100,
+      "de": 100
+    },
+    "ids_sha": "cfb25f096149"
+  },
+  "gate": {
+    "at": "2026-12-04T04:54:20+00:00",
+    "results": [
+      {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "pass": true,
+        "criteria": {
+          "de": {
+            "1_wellformed_pieces": {
+              "value": 1.0,
+              "bar": ">= 0.99",
+              "pass": true
+            },
+            "2_chars_lost": {
+              "value": 0.0,
+              "bar": "<= 0.01",
+              "pass": true
+            },
+            "3_entity_f1_vs_haiku": {
+              "value": 0.8150105708245242,
+              "bar": ">= 0.80",
+              "pass": true
+            },
+            "4_role_kappa_vs_haiku": {
+              "value": 0.6683237970171655,
+              "bar": ">= 0.60",
+              "pass": true
+            }
+          },
+          "fr": {
+            "1_wellformed_pieces": {
+              "value": 1.0,
+              "bar": ">= 0.99",
+              "pass": true
+            },
+            "2_chars_lost": {
+              "value": 0.0,
+              "bar": "<= 0.01",
+              "pass": true
+            },
+            "3_entity_f1_vs_haiku": {
+              "value": 0.8155339805825242,
+              "bar": ">= 0.80",
+              "pass": true
+            },
+            "4_role_kappa_vs_haiku": {
+              "value": 0.7238404956968092,
+              "bar": ">= 0.60",
+              "pass": true
+            }
+          }
+        },
+        "tagging": {
+          "de": {
+            "articles": 100,
+            "articles_failed": 0,
+            "pieces": 222,
+            "pieces_wellformed_first_response": 222,
+            "share_pieces_wellformed": 1.0,
+            "responses": 226,
+            "responses_wellformed": 226,
+            "chars": 475672,
+            "missing_chars": 0,
+            "share_chars_lost": 0.0,
+            "patched_chars": 1679,
+            "dropped_tags": 1,
+            "cost_usd": 0.032533508
+          },
+          "fr": {
+            "articles": 100,
+            "articles_failed": 0,
+            "pieces": 190,
+            "pieces_wellformed_first_response": 190,
+            "share_pieces_wellformed": 1.0,
+            "responses": 190,
+            "responses_wellformed": 190,
+            "chars": 346026,
+            "missing_chars": 0,
+            "share_chars_lost": 0.0,
+            "patched_chars": 0,
+            "dropped_tags": 0,
+            "cost_usd": 0.02329092
+          }
+        },
+        "entity_f1": {
+          "de": {
+            "precision_vs_ref": 0.7551420176297747,
+            "recall_vs_ref": 0.8851894374282434,
+            "f1": 0.8150105708245242,
+            "tp": 771,
+            "fp": 250,
+            "fn": 100
+          },
+          "fr": {
+            "precision_vs_ref": 0.7325581395348837,
+            "recall_vs_ref": 0.9197080291970803,
+            "f1": 0.8155339805825242,
+            "tp": 504,
+            "fp": 184,
+            "fn": 44
+          }
+        },
+        "role_kappa": {
+          "de": {
+            "kappa": 0.6683237970171655,
+            "pairs": 832,
+            "pairs_unanswered": 0,
+            "agreement": 0.8365384615384616,
+            "participant_share_candidate": 0.4519230769230769,
+            "participant_share_reference": 0.4254807692307692
+          },
+          "fr": {
+            "kappa": 0.7238404956968092,
+            "pairs": 645,
+            "pairs_unanswered": 0,
+            "agreement": 0.862015503875969,
+            "participant_share_candidate": 0.4945736434108527,
+            "participant_share_reference": 0.4682170542635659
+          }
+        },
+        "slice_cost_usd": {
+          "tagging": 0.055824428,
+          "link_and_roles": 0.017925585
+        },
+        "slice_chars": 821698
+      }
+    ],
+    "chosen": "deepseek/deepseek-v4.1-flash-1017",
+    "projection": {
+      "tagging_usd": 0.8741551269022195,
+      "link_and_roles_usd": 0.28069686679945066,
+      "method": "slice cost x (all characters / slice characters)",
+      "total_usd": 1.1548519937016701
+    },
+    "spent_after_gate_usd": 0.40758101300000027
+  },
+  "full": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "tag_sha": "af58fd24126c",
+    "quality": {
+      "de": {
+        "articles": 2074,
+        "articles_failed": 0,
+        "pieces": 4347,
+        "pieces_wellformed_first_response": 4346,
+        "share_pieces_wellformed": 0.9997699562916954,
+        "responses": 4465,
+        "responses_wellformed": 4464,
+        "chars": 9208440,
+        "missing_chars": 105,
+        "share_chars_lost": 1.1402582847909092e-05,
+        "patched_chars": 8317,
+        "dropped_tags": 15,
+        "cost_usd": 0.627470082
+      },
+      "fr": {
+        "articles": 950,
+        "articles_failed": 0,
+        "pieces": 1947,
+        "pieces_wellformed_first_response": 1947,
+        "share_pieces_wellformed": 1.0,
+        "responses": 2304,
+        "responses_wellformed": 2304,
+        "chars": 3658535,
+        "missing_chars": 456,
+        "share_chars_lost": 0.00012464005401069007,
+        "patched_chars": 1184,
+        "dropped_tags": 5,
+        "cost_usd": 0.243242881
+      }
+    },
+    "failed": [],
+    "seconds_this_run": 911,
+    "spent_usd": 1.2139701060000052
+  },
+  "link": {
+    "mentions": 49228,
+    "actors": 5958,
+    "entities": 5361,
+    "methods": {
+      "model": 1608,
+      "rule": 1544,
+      "renamed, none": 1516,
+      "renamed, model: none": 332,
+      "renamed, rule": 271,
+      "none": 266,
+      "renamed, model": 193,
+      "model: none": 98,
+      "place": 90,
+      "renamed, place": 23,
+      "generic": 17
+    },
+    "seconds_this_run": 3927,
+    "spent_usd": 1.256030342
+  },
+  "roles": {
+    "pairs": 24536,
+    "unanswered": 0,
+    "labels": {
+      "third_party": 12313,
+      "participant": 12223
+    },
+    "seconds_this_run": 201,
+    "spent_usd": 1.3761563889999993
+  },
+  "store": {
+    "at": "2026-12-04T06:35:48+00:00",
+    "migration": "supabase/migrations/20261205120000_entities.sql",
+    "rows": {
+      "entities": 5361,
+      "article_entities": 24536,
+      "vote_entities": 7784
+    },
+    "read_back": {
+      "entities": {
+        "local": 5361,
+        "remote": 5361,
+        "identical": true,
+        "missing_remote": 0,
+        "extra_remote": 0,
+        "differing": 0
+      },
+      "article_entities": {
+        "local": 24536,
+        "remote": 24536,
+        "identical": true,
+        "missing_remote": 0,
+        "extra_remote": 0,
+        "differing": 0
+      },
+      "vote_entities": {
+        "local": 7784,
+        "remote": 7784,
+        "identical": true,
+        "missing_remote": 0,
+        "extra_remote": 0,
+        "differing": 0
+      },
+      "actors_wikidata_qid": {
+        "filled": 28,
+        "identical": true
+      }
+    },
+    "actor_qids": [
+      {
+        "actor_code": "acs",
+        "kind": "association",
+        "qid": "Q787474",
+        "status": "found",
+        "hits": "{\"de:Automobil Club der Schweiz\": \"Q787474\"}"
+      },
+      {
+        "actor_code": "bdp",
+        "kind": "party",
+        "qid": "Q151768",
+        "status": "found",
+        "hits": "{\"de:Bürgerlich-Demokratische Partei\": \"Q151768\", \"fr:Parti bourgeois-démocratique\": \"Q151768\"}"
+      },
+      {
+        "actor_code": "bpuk",
+        "kind": "conference",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      },
+      {
+        "actor_code": "cvp",
+        "kind": "party",
+        "qid": null,
+        "status": "shared",
+        "hits": "{\"de:Christlichdemokratische Volkspartei\": \"Q659461\", \"fr:Parti démocrate-chrétien\": \"Q659461\"}"
+      },
+      {
+        "actor_code": "eco",
+        "kind": "association",
+        "qid": "Q680738",
+        "status": "found",
+        "hits": "{\"de:Economiesuisse\": \"Q680738\", \"fr:economiesuisse\": \"Q680738\"}"
+      },
+      {
+        "actor_code": "edk",
+        "kind": "conference",
+        "qid": "Q1705494",
+        "status": "found",
+        "hits": "{\"fr:Conférence suisse des directeurs cantonaux de l'instruction publique\": \"Q1705494\"}"
+      },
+      {
+        "actor_code": "edu",
+        "kind": "party",
+        "qid": "Q667836",
+        "status": "found",
+        "hits": "{\"de:Eidgenössisch-Demokratische Union\": \"Q667836\", \"fr:Union démocratique fédérale\": \"Q667836\"}"
+      },
+      {
+        "actor_code": "endk",
+        "kind": "conference",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      },
+      {
+        "actor_code": "evp",
+        "kind": "party",
+        "qid": "Q667718",
+        "status": "found",
+        "hits": "{\"de:Evangelische Volkspartei\": \"Q667718\", \"fr:Parti évangélique\": \"Q667718\"}"
+      },
+      {
+        "actor_code": "fdk",
+        "kind": "conference",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      },
+      {
+        "actor_code": "fdp",
+        "kind": "party",
+        "qid": null,
+        "status": "conflict",
+        "hits": "{\"de:FDP.Die Liberalen\": \"Q202638\", \"de:Freisinnig-demokratische Partei\": \"Q13850128\", \"fr:PLR.Les Libéraux-Radicaux\": \"Q202638\", \"fr:Parti libéral-radical\": \"Q202638\"}"
+      },
+      {
+        "actor_code": "fps",
+        "kind": "party",
+        "qid": "Q672946",
+        "status": "found",
+        "hits": "{\"de:Autopartei\": \"Q672946\", \"fr:Parti des automobilistes\": \"Q672946\"}"
+      },
+      {
+        "actor_code": "gdk",
+        "kind": "conference",
+        "qid": "Q2256517",
+        "status": "found",
+        "hits": "{\"de:Schweizerische Gesundheitsdirektorenkonferenz\": \"Q2256517\"}"
+      },
+      {
+        "actor_code": "gem",
+        "kind": "association",
+        "qid": "Q21122037",
+        "status": "found",
+        "hits": "{\"de:Schweizerischer Gemeindeverband\": \"Q21122037\", \"fr:Association des Communes Suisses\": \"Q21122037\"}"
+      },
+      {
+        "actor_code": "glp",
+        "kind": "party",
+        "qid": "Q545900",
+        "status": "found",
+        "hits": "{\"de:Grünliberale Partei\": \"Q545900\", \"fr:Parti vert'libéral\": \"Q545900\"}"
+      },
+      {
+        "actor_code": "gps",
+        "kind": "party",
+        "qid": "Q659739",
+        "status": "found",
+        "hits": "{\"de:Grüne Partei der Schweiz\": \"Q659739\", \"fr:Les Vert-e-s suisses\": \"Q659739\"}"
+      },
+      {
+        "actor_code": "kdk",
+        "kind": "conference",
+        "qid": "Q2992893",
+        "status": "found",
+        "hits": "{\"de:Konferenz der Kantonsregierungen\": \"Q2992893\", \"fr:Conférence des gouvernements cantonaux\": \"Q2992893\"}"
+      },
+      {
+        "actor_code": "kkjpd",
+        "kind": "conference",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      },
+      {
+        "actor_code": "kvp",
+        "kind": "party",
+        "qid": null,
+        "status": "shared",
+        "hits": "{\"de:Katholische Volkspartei\": \"Q659461\", \"fr:Parti populaire catholique\": \"Q659461\"}"
+      },
+      {
+        "actor_code": "ldk",
+        "kind": "conference",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      },
+      {
+        "actor_code": "ldu",
+        "kind": "party",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      },
+      {
+        "actor_code": "lega",
+        "kind": "party",
+        "qid": "Q668101",
+        "status": "found",
+        "hits": "{\"de:Lega dei Ticinesi\": \"Q668101\", \"fr:Lega dei Ticinesi\": \"Q668101\"}"
+      },
+      {
+        "actor_code": "lps",
+        "kind": "party",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      },
+      {
+        "actor_code": "mcg",
+        "kind": "party",
+        "qid": "Q663580",
+        "status": "found",
+        "hits": "{\"de:Mouvement Citoyens Genevois\": \"Q663580\", \"fr:Mouvement Citoyens Genevois\": \"Q663580\"}"
+      },
+      {
+        "actor_code": "mitte",
+        "kind": "party",
+        "qid": "Q100934025",
+        "status": "found",
+        "hits": "{\"de:Die Mitte\": \"Q100934025\", \"fr:Le Centre\": \"Q100934025\"}"
+      },
+      {
+        "actor_code": "pda",
+        "kind": "party",
+        "qid": "Q661771",
+        "status": "found",
+        "hits": "{\"de:Partei der Arbeit\": \"Q661771\", \"fr:Parti suisse du Travail\": \"Q661771\"}"
+      },
+      {
+        "actor_code": "poch",
+        "kind": "party",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      },
+      {
+        "actor_code": "rep",
+        "kind": "party",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      },
+      {
+        "actor_code": "sav",
+        "kind": "association",
+        "qid": "Q2256616",
+        "status": "found",
+        "hits": "{\"de:Schweizerischer Arbeitgeberverband\": \"Q2256616\", \"fr:Union patronale suisse\": \"Q2256616\"}"
+      },
+      {
+        "actor_code": "sbk",
+        "kind": "association",
+        "qid": "Q392048",
+        "status": "found",
+        "hits": "{\"de:Schweizer Bischofskonferenz\": \"Q392048\", \"fr:Conférence des évêques suisses\": \"Q392048\"}"
+      },
+      {
+        "actor_code": "sbv",
+        "kind": "association",
+        "qid": "Q2256617",
+        "status": "found",
+        "hits": "{\"de:Schweizer Bauernverband\": \"Q2256617\", \"fr:Union suisse des paysans\": \"Q2256617\"}"
+      },
+      {
+        "actor_code": "sd",
+        "kind": "party",
+        "qid": "Q660046",
+        "status": "found",
+        "hits": "{\"de:Schweizer Demokraten\": \"Q660046\", \"fr:Démocrates suisses\": \"Q660046\"}"
+      },
+      {
+        "actor_code": "sgb",
+        "kind": "association",
+        "qid": "Q668944",
+        "status": "found",
+        "hits": "{\"de:Schweizerischer Gewerkschaftsbund\": \"Q668944\", \"fr:Union syndicale suisse\": \"Q668944\"}"
+      },
+      {
+        "actor_code": "sgv",
+        "kind": "association",
+        "qid": "Q693891",
+        "status": "found",
+        "hits": "{\"de:Schweizerischer Gewerbeverband\": \"Q693891\", \"fr:Union suisse des arts et métiers\": \"Q693891\"}"
+      },
+      {
+        "actor_code": "sodk",
+        "kind": "conference",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      },
+      {
+        "actor_code": "sps",
+        "kind": "party",
+        "qid": null,
+        "status": "conflict",
+        "hits": "{\"de:Sozialdemokratische Partei\": \"Q49768\", \"fr:Parti socialiste\": \"Q303745\"}"
+      },
+      {
+        "actor_code": "ssv",
+        "kind": "association",
+        "qid": "Q15846878",
+        "status": "found",
+        "hits": "{\"de:Schweizerischer Städteverband\": \"Q15846878\", \"fr:Union des villes suisses\": \"Q15846878\"}"
+      },
+      {
+        "actor_code": "svp",
+        "kind": "party",
+        "qid": "Q385258",
+        "status": "found",
+        "hits": "{\"de:Schweizerische Volkspartei\": \"Q385258\", \"fr:Union démocratique du centre\": \"Q385258\"}"
+      },
+      {
+        "actor_code": "tcs",
+        "kind": "association",
+        "qid": "Q692936",
+        "status": "found",
+        "hits": "{\"de:Touring Club Schweiz\": \"Q692936\", \"fr:Touring Club Suisse\": \"Q692936\"}"
+      },
+      {
+        "actor_code": "travs",
+        "kind": "association",
+        "qid": "Q661385",
+        "status": "found",
+        "hits": "{\"de:Travail.Suisse\": \"Q661385\", \"fr:Travail.Suisse\": \"Q661385\"}"
+      },
+      {
+        "actor_code": "ucsp",
+        "kind": "party",
+        "qid": "Q667725",
+        "status": "found",
+        "hits": "{\"de:Christlichsoziale Partei der Schweiz\": \"Q667725\"}"
+      },
+      {
+        "actor_code": "vcs",
+        "kind": "association",
+        "qid": "Q2516097",
+        "status": "found",
+        "hits": "{\"de:Verkehrs-Club der Schweiz\": \"Q2516097\", \"fr:Association transports et environnement\": \"Q2516097\"}"
+      },
+      {
+        "actor_code": "vdk",
+        "kind": "conference",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      },
+      {
+        "actor_code": "voev",
+        "kind": "association",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      },
+      {
+        "actor_code": "vpod",
+        "kind": "association",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      },
+      {
+        "actor_code": "vsa",
+        "kind": "association",
+        "qid": null,
+        "status": "not found",
+        "hits": "{}"
+      }
+    ]
+  },
+  "checks": {
+    "link_rate": {
+      "de": {
+        "all": 0.8000902287564354,
+        "organization": 0.8461607664972336,
+        "person": 0.7338036373050288,
+        "mentions": 37682
+      },
+      "fr": {
+        "all": 0.8108435821929673,
+        "organization": 0.8623085831939261,
+        "person": 0.7049006622516556,
+        "mentions": 11546
+      }
+    },
+    "parties_cross_lingual": [
+      {
+        "actor_code": "bdp",
+        "qid": "Q151768",
+        "mentions_de": 8,
+        "mentions_fr": 0,
+        "qids_de_by_form": {
+          "Q151768": 8
+        },
+        "qids_fr_by_form": {},
+        "forms_same_qid": false,
+        "status": "one language only"
+      },
+      {
+        "actor_code": "cvp",
+        "qid": null,
+        "mentions_de": 0,
+        "mentions_fr": 0,
+        "qids_de_by_form": {
+          "Q659461": 82
+        },
+        "qids_fr_by_form": {
+          "Q659461": 60
+        },
+        "forms_same_qid": true,
+        "status": "no QID in actors.wikidata_qid"
+      },
+      {
+        "actor_code": "edu",
+        "qid": "Q667836",
+        "mentions_de": 61,
+        "mentions_fr": 26,
+        "qids_de_by_form": {
+          "Q667836": 59
+        },
+        "qids_fr_by_form": {
+          "Q667836": 25
+        },
+        "forms_same_qid": true,
+        "status": "same QID in both languages"
+      },
+      {
+        "actor_code": "evp",
+        "qid": "Q667718",
+        "mentions_de": 108,
+        "mentions_fr": 7,
+        "qids_de_by_form": {
+          "Q667718": 108
+        },
+        "qids_fr_by_form": {
+          "Q667718": 3
+        },
+        "forms_same_qid": true,
+        "status": "same QID in both languages"
+      },
+      {
+        "actor_code": "fdp",
+        "qid": null,
+        "mentions_de": 0,
+        "mentions_fr": 0,
+        "qids_de_by_form": {
+          "Q202638": 1062
+        },
+        "qids_fr_by_form": {
+          "Q202638": 427
+        },
+        "forms_same_qid": true,
+        "status": "no QID in actors.wikidata_qid"
+      },
+      {
+        "actor_code": "fps",
+        "qid": "Q672946",
+        "mentions_de": 1,
+        "mentions_fr": 0,
+        "status": "one language only"
+      },
+      {
+        "actor_code": "glp",
+        "qid": "Q545900",
+        "mentions_de": 329,
+        "mentions_fr": 109,
+        "qids_de_by_form": {
+          "Q545900": 264
+        },
+        "qids_fr_by_form": {
+          "Q545900": 36
+        },
+        "forms_same_qid": true,
+        "status": "same QID in both languages"
+      },
+      {
+        "actor_code": "gps",
+        "qid": "Q659739",
+        "mentions_de": 451,
+        "mentions_fr": 223,
+        "qids_de_by_form": {
+          "Q659739": 131
+        },
+        "qids_fr_by_form": {
+          "Q659739": 25
+        },
+        "forms_same_qid": true,
+        "status": "same QID in both languages"
+      },
+      {
+        "actor_code": "kvp",
+        "qid": null,
+        "mentions_de": 0,
+        "mentions_fr": 0,
+        "status": "no QID in actors.wikidata_qid"
+      },
+      {
+        "actor_code": "ldu",
+        "qid": null,
+        "mentions_de": 0,
+        "mentions_fr": 0,
+        "status": "no QID in actors.wikidata_qid"
+      },
+      {
+        "actor_code": "lega",
+        "qid": "Q668101",
+        "mentions_de": 3,
+        "mentions_fr": 0,
+        "status": "one language only"
+      },
+      {
+        "actor_code": "lps",
+        "qid": null,
+        "mentions_de": 0,
+        "mentions_fr": 0,
+        "status": "no QID in actors.wikidata_qid"
+      },
+      {
+        "actor_code": "mcg",
+        "qid": "Q663580",
+        "mentions_de": 3,
+        "mentions_fr": 1,
+        "status": "same QID in both languages"
+      },
+      {
+        "actor_code": "mitte",
+        "qid": "Q100934025",
+        "mentions_de": 71,
+        "mentions_fr": 108,
+        "qids_de_by_form": {
+          "unlinked": 361,
+          "Q100934025": 44
+        },
+        "qids_fr_by_form": {
+          "Q100934025": 108
+        },
+        "forms_same_qid": false,
+        "status": "same QID, but some de/fr forms under another QID"
+      },
+      {
+        "actor_code": "pda",
+        "qid": "Q661771",
+        "mentions_de": 2,
+        "mentions_fr": 8,
+        "qids_de_by_form": {
+          "Q661771": 1
+        },
+        "qids_fr_by_form": {
+          "Q661771": 8
+        },
+        "forms_same_qid": true,
+        "status": "same QID in both languages"
+      },
+      {
+        "actor_code": "poch",
+        "qid": null,
+        "mentions_de": 0,
+        "mentions_fr": 0,
+        "status": "no QID in actors.wikidata_qid"
+      },
+      {
+        "actor_code": "rep",
+        "qid": null,
+        "mentions_de": 0,
+        "mentions_fr": 0,
+        "status": "no QID in actors.wikidata_qid"
+      },
+      {
+        "actor_code": "sd",
+        "qid": "Q660046",
+        "mentions_de": 1,
+        "mentions_fr": 0,
+        "status": "one language only"
+      },
+      {
+        "actor_code": "sps",
+        "qid": null,
+        "mentions_de": 0,
+        "mentions_fr": 0,
+        "qids_de_by_form": {
+          "Q303745": 782
+        },
+        "qids_fr_by_form": {
+          "Q303745": 231,
+          "Q124753248": 6
+        },
+        "forms_same_qid": true,
+        "status": "no QID in actors.wikidata_qid"
+      },
+      {
+        "actor_code": "svp",
+        "qid": "Q385258",
+        "mentions_de": 2173,
+        "mentions_fr": 582,
+        "qids_de_by_form": {
+          "Q385258": 2156
+        },
+        "qids_fr_by_form": {
+          "Q385258": 582
+        },
+        "forms_same_qid": true,
+        "status": "same QID in both languages"
+      },
+      {
+        "actor_code": "ucsp",
+        "qid": "Q667725",
+        "mentions_de": 1,
+        "mentions_fr": 0,
+        "status": "one language only"
+      }
+    ],
+    "region_first_look": {
+      "entities": 5361,
+      "share_one_language_only": 0.8901324379779891,
+      "participants": 2034,
+      "share_one_language_only_participants": 0.827433628318584,
+      "linked_entities": 3019,
+      "share_one_language_only_linked": 0.8294137131500496,
+      "note": "first number only, not the confounder analysis"
+    },
+    "roles": {
+      "per_vote": {
+        "638": {
+          "participants": 322,
+          "third_parties": 546,
+          "participants_by_recommendation": 8,
+          "participants_by_article_role_only": 314,
+          "recommending_orgs_mentioned": 8,
+          "recommending_orgs_also_found_by_article_role": 8
+        },
+        "639": {
+          "participants": 175,
+          "third_parties": 247,
+          "participants_by_recommendation": 12,
+          "participants_by_article_role_only": 163,
+          "recommending_orgs_mentioned": 12,
+          "recommending_orgs_also_found_by_article_role": 11
+        },
+        "640": {
+          "participants": 127,
+          "third_parties": 179,
+          "participants_by_recommendation": 10,
+          "participants_by_article_role_only": 117,
+          "recommending_orgs_mentioned": 10,
+          "recommending_orgs_also_found_by_article_role": 10
+        },
+        "641": {
+          "participants": 168,
+          "third_parties": 198,
+          "participants_by_recommendation": 8,
+          "participants_by_article_role_only": 160,
+          "recommending_orgs_mentioned": 8,
+          "recommending_orgs_also_found_by_article_role": 8
+        },
+        "642": {
+          "participants": 151,
+          "third_parties": 155,
+          "participants_by_recommendation": 7,
+          "participants_by_article_role_only": 144,
+          "recommending_orgs_mentioned": 7,
+          "recommending_orgs_also_found_by_article_role": 7
+        },
+        "643": {
+          "participants": 201,
+          "third_parties": 430,
+          "participants_by_recommendation": 9,
+          "participants_by_article_role_only": 192,
+          "recommending_orgs_mentioned": 9,
+          "recommending_orgs_also_found_by_article_role": 8
+        },
+        "644": {
+          "participants": 449,
+          "third_parties": 660,
+          "participants_by_recommendation": 16,
+          "participants_by_article_role_only": 433,
+          "recommending_orgs_mentioned": 16,
+          "recommending_orgs_also_found_by_article_role": 16
+        },
+        "645": {
+          "participants": 124,
+          "third_parties": 179,
+          "participants_by_recommendation": 7,
+          "participants_by_article_role_only": 117,
+          "recommending_orgs_mentioned": 7,
+          "recommending_orgs_also_found_by_article_role": 7
+        },
+        "646": {
+          "participants": 136,
+          "third_parties": 302,
+          "participants_by_recommendation": 9,
+          "participants_by_article_role_only": 127,
+          "recommending_orgs_mentioned": 9,
+          "recommending_orgs_also_found_by_article_role": 8
+        },
+        "647": {
+          "participants": 390,
+          "third_parties": 570,
+          "participants_by_recommendation": 9,
+          "participants_by_article_role_only": 381,
+          "recommending_orgs_mentioned": 9,
+          "recommending_orgs_also_found_by_article_role": 8
+        },
+        "648": {
+          "participants": 176,
+          "third_parties": 281,
+          "participants_by_recommendation": 4,
+          "participants_by_article_role_only": 172,
+          "recommending_orgs_mentioned": 4,
+          "recommending_orgs_also_found_by_article_role": 4
+        },
+        "649": {
+          "participants": 69,
+          "third_parties": 148,
+          "participants_by_recommendation": 5,
+          "participants_by_article_role_only": 64,
+          "recommending_orgs_mentioned": 5,
+          "recommending_orgs_also_found_by_article_role": 5
+        },
+        "650": {
+          "participants": 476,
+          "third_parties": 925,
+          "participants_by_recommendation": 10,
+          "participants_by_article_role_only": 466,
+          "recommending_orgs_mentioned": 10,
+          "recommending_orgs_also_found_by_article_role": 10
+        }
+      },
+      "recommending_orgs_all_participants": true,
+      "share_recommending_orgs_found_by_article_role": 0.9649122807017544
+    },
+    "totals": {
+      "mentions": 49228,
+      "mentions_sum_article_entities": 49228,
+      "mentions_sum_vote_entities": 49228,
+      "mentions_sum_entities": 49228,
+      "all_equal": true,
+      "articles_with_entities": 2962,
+      "articles": 3024,
+      "every_article_in_article_votes": true,
+      "article_entities_without_role": 0
+    }
+  },
+  "counts": {
+    "by_language": {
+      "de": {
+        "mentions": 37682,
+        "entities": 4131,
+        "linked_entities": 2447,
+        "share_mentions_linked": 0.8000902287564354
+      },
+      "fr": {
+        "mentions": 11546,
+        "entities": 1819,
+        "linked_entities": 1087,
+        "share_mentions_linked": 0.8108435821929673
+      }
+    },
+    "entities": 5361,
+    "entities_linked": 3019,
+    "mentions": 49228
+  },
+  "cost_usd": {
+    "total": 1.3761563889999993,
+    "by_model": {
+      "claude-haiku-5-5": 0.333831,
+      "deepseek-deepseek-v4-1-flash-1017": 1.042325389
+    }
+  },
+  "runtime": {
+    "slice": 4,
+    "gate": 763,
+    "full": 912,
+    "link": 3928,
+    "roles": 202,
+    "store": 159,
+    "checks": 0
+  },
+  "limits": [
+    "No measured precision or recall: no hand-labelled sample, by decision. The gate measures agreement with Haiku, which was itself never measured.",
+    "Linking errors are not measured; the link rate says how much is linked, not how much is linked correctly.",
+    "The participant / third-party role is a model judgment, checked only against Haiku and against the Swissvotes recommendations, not against hand labels.",
+    "Copies of one text in several outlets (Tamedia, print/online) count once per outlet; nothing is de-duplicated.",
+    "The article set inherits the vote filter's limits (recall 0.849 on one German vote, paired proposals undercounted: here Trinkwasser and Pestizide).",
+    "One year, 13 proposals: the graph covers 2021 only, and its actors are those of these campaigns."
+  ]
+}
