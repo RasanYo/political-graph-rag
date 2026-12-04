@@ -38,6 +38,82 @@ Omettre si aucun.]
 
 ---
 
+## 2026-12-04 — Vote filter, 2020–2024: no candidate passes the bar; an exploratory run keeps 9,658 articles
+
+**What we wanted**
+
+Step 3 counts, per vote and outlet, the articles whose *main subject* is that
+vote. The relevance-method test showed the failure was a missing definition, so
+`docs/vote_filter_spec.md` gives the model one: a codebook with five negative
+categories (passing, context, roundup, other proposal, page), one call per
+(article, voting day), and a bar fixed beforehand on the A-631 test half:
+precision ≥ 0.85, recall ≥ 0.85, |count error| ≤ 0.10.
+
+**How we went about it**
+
+Amendments recorded in the spec before any result: script numbers 19/20; the
+Swissdox terms of use (2026-07-22, clause 4) forbid sending text to an LLM
+without permission, the user confirmed the Anthropic use is known to Swissdox,
+so the four OpenRouter candidates were dropped before any call; and, by user
+decision before any count, the scope shrank to the votes of **2020–2024**
+(15 voting days, 48 proposals, the 15 outlets). Keywords: titles plus variants
+proposed once by Opus 5.5 from the titles only, frozen before stage 1 (1,570,
+$0.50). Stage 1 (J−56..J+3, whole-word, inflections allowed) gave **17,516**
+candidates (10,626 de, 6,890 fr). Budget gate: Haiku 5.5 projected at $6.12
+(cut 4,000) and $4.97 (cut 2,000), both kept. Prompt written on the dev half
+only, from metrics by tier (no article text read): v0 P 0.832 / R 0.871, v1
+0.855 / 0.895, v2 0.876 / 0.865; v2 frozen (largest smallest margin), 2 of 3
+revisions used.
+
+**The result**
+
+Negative. On the A-631 test half (237 articles, 172 positive):
+
+| | P | R | count error | strong P / R |
+|---|---|---|---|---|
+| Haiku 5.5, cut 4,000 | 0.859 | **0.849** | −1.2 % | 0.667 / 0.787 |
+| Haiku 5.5, cut 2,000 | 0.889 | **0.837** | −5.8 % | 0.723 / 0.770 |
+
+Both fail recall, the first by one article (146/172). Under the spec there is no
+full run and the verdict is "none". At the user's request, an **exploratory**
+run, outside the verdict, used the closest candidate (Haiku, 4,000, prompt v2):
+all 17,516 candidates labelled in 2 min (107 calls/s, no rate limit, 47 % of
+input tokens from cache), **9,658 kept** (6,469 de, 3,189 fr), 6,747 none
+(4,299 passing, 1,442 page, 967 context), 1,106 roundups, 44 invalid answers.
+On that run, descriptive only:
+
+- V2, Opus 5.5 on 300 stratified candidates: κ (main label) 0.796 overall,
+  0.794 de, 0.797 fr; positive agreement 0.861. Disagreement is one-sided:
+  Haiku positive / Opus negative 35 times, the reverse 2 times.
+- V3, fög Abstimmungsmonitor counts (47 rows, Swissvotes copies of the final
+  reports): Spearman ρ = 0.75. Our counts are lower everywhere, as expected
+  (roundups excluded, main subject only), and collapse for proposals voted in
+  pairs: Mietrecht Eigenbedarf 10 vs 169, Pestizid 92 vs 525, Trinkwasser
+  117 vs 559, Renteninitiative 86 vs 295.
+
+Cost $6.61 (keywords 0.50, validation 2.68 of 5, full run and probe 3.43 of
+25); wall clock 0.84 h of 6. Outputs: `data/out/vote_filter.json`,
+`data/out/vote_filter_labels_exploratory.parquet` (no text).
+
+**Decisions to keep**
+
+- The exploratory labels are usable for profiling, not for a claim: they carry
+  no validated precision or recall, and the measured recall sits just under
+  the bar on one German vote.
+- Paired proposals are the main weakness of "main subject, roundups excluded":
+  twin initiatives covered together lose most of their articles. Any count for
+  such a pair must say so, or be reported for the pair.
+- Haiku is more inclusive than Opus with the same prompt; if a precision
+  sample is drawn, stratify it by the Haiku label.
+
+**Deferred, deliberately**
+
+- A third prompt revision: allowed, but the test half is spent; a new prompt
+  would need a new held-out set.
+- 2018–2019 and 2025–2026 votes: out of this run's scope.
+- A hand-labelled stratified sample (other votes, French): still needed before
+  the report claims a precision.
+
 ## 2026-12-04 — Relevance-method test on A-631: no method is sufficient for counting vote coverage per outlet
 
 **What we wanted**

@@ -856,7 +856,10 @@ def phase_v2(state: dict) -> None:
     if not state.get("full_run", {}).get("complete"):
         print("warning: full run incomplete; V2 samples among labelled candidates")
     days, _ = days_and_keywords()
-    labels = pd.read_parquet(OUT_LABELS)
+    labels = pd.read_parquet(OUT_LABELS).merge(
+        pd.read_parquet(CANDIDATES)[["id", "voting_day", "local_date"]],
+        on=["id", "voting_day"],
+    )
     pool = labels[
         (labels["voting_day"] != A631_DAY.isoformat()) & labels["main"].notna()
     ].copy()

@@ -3,7 +3,6 @@
 `[ ]` to do · `[.]` in progress · `[x]` done → moves to the list at the bottom.
 
 - [ ] Check per-year Swissdox coverage of the 15 outlets in `docs/outlets.md`, thresholds written before the counts
-- [.] Filter the 2018–2026 corpus to the articles mainly about a vote — spec in `docs/vote_filter_spec.md`
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
 - [ ] Extract entities, link them to Wikidata, and tag each as vote actor or other
@@ -14,6 +13,10 @@
 
 *Cut off at 3 months. Anything older lives in `DEVLOG.md`.*
 
+- [x] 2026-12-04 — Filter the corpus to the articles mainly about a vote —
+      scope cut to 2020–2024; no candidate passes the bar (Haiku 5.5 recall
+      0.849 / 0.837 on the A-631 test half), verdict negative; exploratory run
+      keeps 9,658 of 17,516 candidates, V2 κ 0.80, V3 ρ 0.75; $6.61.
 - [x] 2026-12-04 — Test which relevance method (keywords, embeddings, full-text
       LLM) is good enough on the A-631 review — spec in
       `docs/relevance_method_test_spec.md`. None sufficient; closest M1
