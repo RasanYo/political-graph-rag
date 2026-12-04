@@ -31,7 +31,6 @@ import csv
 import hashlib
 import json
 import subprocess
-import tempfile
 from collections import Counter, defaultdict
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -359,12 +358,34 @@ def ensure_private_bucket(sb) -> None:
     assert bucket.public is False, f"bucket {BUCKET!r} is not private"
 
 
+def storage_endpoint() -> tuple[str, dict[str, str]]:
+    """The Storage REST base URL and auth headers, from .env only."""
+    import os
+
+    from dotenv import load_dotenv
+
+    load_dotenv(REPO_ROOT / ".env")
+    url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SECRET_KEY")
+    if not url or not key:
+        raise RuntimeError("SUPABASE_URL and SUPABASE_SECRET_KEY must be set")
+    base = f"{url.rstrip('/')}/storage/v1/object/{BUCKET}"
+    return base, {"Authorization": f"Bearer {key}", "apikey": key}
+
+
 def upload_and_verify(manifest: dict, checks: Checks) -> None:
+    """Stream every object up, then stream it back and hash it on the fly.
+
+    Plain HTTP/1.1 through `requests`, not the supabase client: storage3 forces
+    HTTP/2 through httpx, which sent a 140 MB Parquet at ~1 Mbit/s with one CPU
+    core saturated; the same file streamed over HTTP/1.1 went at ~145 Mbit/s.
+    Files are streamed from disk, never read whole into memory.
+    """
+    import requests
+
     from mediapos.remote_inputs import client
 
-    sb = client()
-    ensure_private_bucket(sb)
-    storage = sb.storage.from_(BUCKET)
+    ensure_private_bucket(client())
+    base, headers = storage_endpoint()
     objects = {
         object_path(label): (pull.PARQUET_DIR / f"{label}.parquet", f["parquet_sha256"])
         for label, f in manifest["quarters"].items()
@@ -374,24 +395,37 @@ def upload_and_verify(manifest: dict, checks: Checks) -> None:
         kind = (
             "application/json" if name.endswith(".json") else "application/octet-stream"
         )
-        storage.upload(
-            name,
-            path.read_bytes(),
-            file_options={"upsert": "true", "content-type": kind},
-        )
-        print(
-            f"  uploaded {BUCKET}/{name} ({path.stat().st_size / 1e6:,.0f} MB)",
-            flush=True,
-        )
+        size = path.stat().st_size
+        with path.open("rb") as fh:
+            resp = requests.post(
+                f"{base}/{name}",
+                data=fh,
+                headers={
+                    **headers,
+                    "x-upsert": "true",
+                    "Content-Type": kind,
+                    "Content-Length": str(size),
+                },
+                timeout=3600,
+            )
+        if resp.status_code != 200:
+            raise RuntimeError(
+                f"upload {name}: HTTP {resp.status_code} {resp.text[:200]}"
+            )
+        print(f"  uploaded {BUCKET}/{name} ({size / 1e6:,.0f} MB)", flush=True)
 
     mismatched = []
-    with tempfile.TemporaryDirectory() as tmp:
-        for name, (_, expected) in objects.items():
-            local = Path(tmp) / "object"
-            local.write_bytes(storage.download(name))
-            if sha256_file(local) != expected:
-                mismatched.append(name)
-            local.unlink()
+    for name, (_, expected) in objects.items():
+        digest = hashlib.sha256()
+        with requests.get(
+            f"{base}/{name}", headers=headers, stream=True, timeout=3600
+        ) as resp:
+            resp.raise_for_status()
+            for chunk in resp.iter_content(chunk_size=1 << 20):
+                digest.update(chunk)
+        if digest.hexdigest() != expected:
+            mismatched.append(name)
+        print(f"  verified {BUCKET}/{name}", flush=True)
     checks.record(
         "4c_storage_round_trip",
         not mismatched,
