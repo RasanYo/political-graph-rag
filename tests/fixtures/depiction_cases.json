@@ -1,0 +1,77 @@
+{
+  "_note": "The 8 worked cases of docs/depiction_codebook.md as short invented articles, already masked. Invented text only: no corpus article, no real person. `expected` lists only the items the codebook case fixes; P1 compares each model's answer to them.",
+  "cases": [
+    {
+      "id": "fixture:1",
+      "case": "Interview, harsh opinion",
+      "language": "de",
+      "kind": "person",
+      "proposal_title": "Bundesbeschluss über das Beispielabkommen",
+      "text": "«Dieses Abkommen ist ein Verrat»\n\nPerson A kämpft gegen das Beispielabkommen. Im Interview erklärt Person A, warum.\n\nWarum lehnen Sie das Abkommen ab?\nPerson A: Es ist ein Verrat an unseren Bauern. Wir verlieren mehr, als wir gewinnen.\n\nDer Bundesrat spricht von neuen Märkten.\nPerson A: Diese Märkte gibt es nur auf dem Papier.\n\nWas erwarten Sie am Abstimmungssonntag?\nPerson A: Ein Nein. Die Leute merken, was auf dem Spiel steht.",
+      "expected": {"prominence": "headline", "voice": "interview", "journalist": "none", "others": "none", "position": "no", "overall": "0"}
+    },
+    {
+      "id": "fixture:2",
+      "case": "Critic, no answer",
+      "language": "de",
+      "kind": "organization",
+      "proposal_title": "Volksinitiative «Für eine Beispielsteuer»",
+      "text": "Wirtschaft warnt vor Beispielsteuer\n\nDie Volksinitiative für eine Beispielsteuer kommt im Juni an die Urne. Lanciert hat sie Organisation A.\n\n«Der Plan von Organisation A ist verantwortungslos», sagt ein Vertreter des Arbeitgeberverbands an einer Medienkonferenz in Bern. Die Steuer würde nach seinen Worten Arbeitsplätze ins Ausland treiben.\n\nDie Abstimmung findet am 13. Juni statt.",
+      "expected": {"others": "criticism", "rebuttal": false, "competence": "-1", "overall": "-1"}
+    },
+    {
+      "id": "fixture:3",
+      "case": "Neutral defeat",
+      "language": "fr",
+      "kind": "organization",
+      "proposal_title": "Initiative populaire « Pour un exemple durable »",
+      "text": "L'initiative pour un exemple durable est rejetée\n\nLe peuple a rejeté dimanche l'initiative d'Organisation A par 61,7 % des voix. La participation s'est élevée à 48 %.\n\nOrganisation A dit accepter le résultat. « Le débat a eu lieu, le peuple a tranché », a déclaré sa présidente devant la presse à Berne.\n\nSeuls deux cantons ont dit oui.",
+      "expected": {"outcome": "failure", "journalist": "none", "overall": "0"}
+    },
+    {
+      "id": "fixture:4",
+      "case": "Gloating",
+      "language": "de",
+      "kind": "person",
+      "proposal_title": "Bundesgesetz über das Beispielwesen",
+      "text": "Der Absturz von Person A\n\nPerson A hatte die Vorlage monatelang als Herzensprojekt verkauft. Am Sonntag kam die erwartete Demütigung: 64 Prozent sagten Nein.\n\nIm Bundeshaus wirkte Person A danach wortkarg. Ein Kommentar zur Niederlage blieb aus.",
+      "expected": {"headline_frame": "-1", "journalist": "-1", "outcome": "failure", "overall": "-2"}
+    },
+    {
+      "id": "fixture:5",
+      "case": "Irony",
+      "language": "fr",
+      "kind": "person",
+      "proposal_title": "Loi fédérale sur l'exemple bancaire",
+      "text": "La loi sur l'exemple bancaire divise le Parlement\n\nLe Conseil national a débattu mardi de la loi soumise au vote le 26 septembre. Personne A, grand défenseur des petits épargnants, se range une fois de plus du côté des grandes banques.\n\nLe texte sera soumis au peuple à l'automne.",
+      "expected": {"journalist": "-1", "integrity": "-1"}
+    },
+    {
+      "id": "fixture:6",
+      "case": "Passing mention",
+      "language": "fr",
+      "kind": "person",
+      "proposal_title": "Initiative populaire « Pour un exemple durable »",
+      "text": "Le comité d'initiative lance sa campagne\n\nLe comité de l'initiative pour un exemple durable a présenté ses affiches lundi à Lausanne. Étaient présents Y, Z et Personne A.\n\nLe comité veut récolter un million de francs pour la campagne. Le vote aura lieu le 13 juin.",
+      "expected": {"prominence": "passing", "journalist": "none", "others": "none", "outcome": "none", "competence": "none", "integrity": "none", "headline_frame": "none", "position": "unstated", "overall": "n/a"}
+    },
+    {
+      "id": "fixture:7",
+      "case": "Two actors",
+      "language": "de",
+      "kind": "person",
+      "proposal_title": "Bundesgesetz über das Beispielwesen",
+      "text": "Arena zum Beispielgesetz\n\nIn der Fernsehdebatte vom Freitag ging es um das Beispielgesetz, über das im März abgestimmt wird. Y zerpflückte die Argumente von Person A geschickt. Am Ende der Sendung blieb Person A eine Antwort auf die Kostenfrage schuldig.\n\nDie Abstimmung findet am 7. März statt.",
+      "expected": {"outcome": "failure", "journalist": "-1", "competence": "-1"}
+    },
+    {
+      "id": "fixture:8",
+      "case": "Defended",
+      "language": "de",
+      "kind": "organization",
+      "proposal_title": "Volksinitiative «Für eine Beispielsteuer»",
+      "text": "Streit um Abstimmungsplakate\n\nOrganisation A steht wegen ihrer Abstimmungsplakate in der Kritik. Gegner werfen ihr vor, mit Angst Stimmung zu machen.\n\nDie Präsidentin von Organisation A weist die Vorwürfe zurück. Zwei Historiker nennen die Plakate «im Rahmen der Debatte».\n\nDie Abstimmung findet am 13. Juni statt.",
+      "expected": {"others": "both", "rebuttal": true, "integrity": "0"}
+    }
+  ]
+}

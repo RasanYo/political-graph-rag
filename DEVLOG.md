@@ -38,6 +38,100 @@ Omettre si aucun.]
 
 ---
 
+## 2026-12-04 — Itemised, masked depiction of the 2021 vote actors: the gate passes only for a two-item index; the six-item index fails
+
+**What we wanted**
+
+After the A-631 failure (one overall label, α = 0.550), measure how each
+outlet depicts each actor through narrow, quoted items, with the target
+masked, and see whether three models from three labs agree enough to use the
+score. Spec `docs/depiction_spec.md`, codebook `docs/depiction_codebook.md`
+(v2). Slice: the 2021 votes, all 24,536 (article, entity) pairs (17,901 de,
+6,635 fr), single mentions included.
+
+**How we went about it**
+
+`mediapos.depiction` holds the pure rules (masking with French elision,
+`leak_count`, prompt, schema, quote check, item mapping, aggregation; 29
+tests). `entity_run.Model` gained a cache directory, a spec cache key, a
+concurrency and an optional temperature, with the NER behaviour unchanged.
+`scripts/23_depiction.py` ran the phases. P0: 49,228 spans checked, the three
+ZDR endpoints answered. P1: the 8 invented cases, DeepSeek 34/34, Gemini 33/34.
+P2 pilot (60 pairs): **Mistral Small failed the pilot gate** with 22 % of its
+quoted items voided (bar 10 %): paraphrases, quotes shortened with "…",
+missing quotes. No mechanical fix brought it under 10 %. With the user's
+decision, it was replaced by the stand-in GPT-6 Luna: 9.2 % voided, 0 %
+invalid, 33/34 on the fixtures. The spec names the stand-in only for > 10 %
+invalid calls, so this swap is a recorded decision, not a spec rule. Then the
+codebook was frozen at 2.0 (prompt text unchanged, sha `12c6e620da78…`), and
+P3 masked (73,608 calls), P4 unmasked sample (3,000 pairs) and replicates
+(300 pairs) ran. P5 stored them in `depiction_calls` and the
+`depiction_pairs` view; P6 ran the checks, P7 the figures
+(`scripts/24_depiction_figures.py`).
+
+**The result**
+
+- **Gate (α interval, masked index, 3 models): formally PASS, but only after
+  the agreement rule removed 4 of the 6 items.** The rule keeps an item whose α
+  is ≥ 0.667 in de and fr. Only `outcome` (0.884 / 0.878) and `competence`
+  (0.690 / 0.745) stay. `journalist` (0.552 / 0.525), `others` (0.464 /
+  0.400), `integrity` (0.532 / 0.617) and `headline_frame` (0.611 / 0.533) are
+  dropped. The two-item index has α 0.768 [0.754, 0.784] de and 0.776 [0.747,
+  0.804] fr. **The six-item index as designed fails: 0.521 de, 0.475 fr.**
+- **The passing index covers few pairs:** 3,540 of 17,901 de pairs (20 %) and
+  1,079 of 6,635 fr (16 %). It is dominated by `outcome`, a mostly factual
+  item (won or lost) that tracks the vote result as much as the depiction.
+- Other items: `voice` 0.684 / 0.694, `position` 0.624 / 0.628, `prominence`
+  0.323 / 0.350. DeepSeek calls 31 % of targets `passing`, Gemini 11 %, Luna
+  10 %. `overall` α 0.537 / 0.487, no better than v1's 0.561.
+- Name effect, unmasked sample: on the two-item index (353 pairs with both),
+  the index changes in 17 %, β = −0.003 [−0.043, 0.038]. On the six-item index
+  (1,134 pairs), it changes in 47 %, β = −0.002 [−0.022, 0.017]. By camp, the
+  yes camp moves −0.069 [−0.141, −0.006] when named. That is a small sample.
+- External check: for organisations with a Swissvotes yes/no recommendation,
+  the majority `position` agrees on 90.1 % (n = 1,664; de 90.3 %, fr 89.7 %;
+  638 unstated or split). This is above the 0.80 bar.
+- Stability, replicate 0 vs 1: α 0.98 (DeepSeek), 1.00 (Gemini), 0.98 (Luna).
+- Leakage: 1.5 % of masked pairs (bar 5 %).
+- Health: invalid calls 0.9 % / 0.04 % / 3.4 %, mostly "overall n/a without
+  passing"; quote-voided items 3.9 % / 5.5 % / 3.8 %.
+- Outlet × camp on the two-item index: 2 of 33 cells have a 90 % interval
+  that excludes 0 (WOZ no camp, n = 7; Blick yes camp, n = 19). That is about
+  what chance gives, so no outlet difference can be claimed.
+- P5: 83,508 calls read back identical, and the `depiction_pairs` view
+  matches the Python aggregation on all 27,836 pairs.
+- Cost $48.28 for 83,508 calls plus the pilots (Gemini $39.6, Luna $7.0,
+  DeepSeek $1.7). The calls took 58 min.
+
+**Decisions to keep**
+
+- **Read this as a negative result for the depiction construct.** The models
+  agree on what is factual or near-factual (`outcome`, `voice`, the actor's
+  `position`). They disagree on evaluation (`journalist`, `others`,
+  `integrity`, `headline_frame`), which is what depiction means. The
+  two-item index passed only through an agreement selection made after
+  seeing the data. The spec allows that, but it is not the instrument we set
+  out to build. It must not weight the graph as a "depiction" score.
+- Mistral was replaced on voided quotes, not on invalid calls. The v1/v2
+  comparison on a shared model is lost.
+- Item α for the ordinal items is computed with `none` as missing (agreement
+  on direction when an item is present). Presence agreement is reported
+  separately and is poor: `journalist` 0.04 / −0.05. Models mostly disagree
+  on *whether* the journalist characterises the target at all.
+- A missing quote voids its item (like a quote not found) instead of
+  invalidating the call. This is our reading of spec § 3.5.
+
+**Deferred on purpose**
+
+- Human labels, still: without them, nothing here measures validity.
+- Using `voice` (α ≈ 0.69) or the actors' `position` (90 % against
+  Swissvotes) as graph features instead of depiction. That is a new question
+  and needs its own spec.
+
+**Commits:** `5de1c0a`, `327fd70`, `c86afb4`, and the closing commit of this entry.
+
+---
+
 ## 2026-12-04 — Entities of the 2021 vote articles, linked to Wikidata, with a participant / third-party label per vote
 
 **What we wanted**

@@ -311,15 +311,34 @@ class Budget:
         self.spent += cost
 
 
-def cache_path(model: str) -> Path:
-    return WORK / f"calls_{slug(model)}.jsonl"
+def cache_path(model: str, work: Path = WORK) -> Path:
+    return work / f"calls_{slug(model)}.jsonl"
 
 
-def spent_so_far() -> float:
+def read_cache(path: Path) -> tuple[list[dict], int]:
+    """The rows of one cache file, and how many truncated last lines were dropped.
+
+    A crash in the middle of a write leaves a partial last line; it is dropped
+    (that call is simply made again) instead of stopping the load. A bad line
+    anywhere else is a real corruption and still raises.
+    """
+    lines = path.read_text().splitlines() if path.exists() else []
+    rows, dropped = [], 0
+    for k, line in enumerate(lines):
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            if k != len(lines) - 1:
+                raise
+            dropped += 1
+    return rows, dropped
+
+
+def spent_so_far(work: Path = WORK) -> float:
     total = 0.0
-    for path in WORK.glob("calls_*.jsonl"):
-        for line in path.read_text().splitlines():
-            total += json.loads(line)["cost"]
+    for path in work.glob("calls_*.jsonl"):
+        rows, _ = read_cache(path)
+        total += sum(r["cost"] for r in rows)
     return total
 
 
@@ -339,17 +358,30 @@ class Model:
     same request is a new call while a rerun of the script is free.
     """
 
-    def __init__(self, name: str, budget: Budget):
+    def __init__(
+        self,
+        name: str,
+        budget: Budget,
+        work: Path = WORK,
+        concurrency: int | None = None,
+        temperature: float | None = 0,
+    ):
+        """`temperature` None omits the field (models that refuse it)."""
         load_dotenv(REPO_ROOT / ".env")
         self.name, self.budget = name, budget
-        self.gate = asyncio.Semaphore(CONCURRENCY[name])
-        self.path = cache_path(name)
+        self.temperature = temperature
+        self.gate = asyncio.Semaphore(concurrency or CONCURRENCY[name])
+        self.path = cache_path(name, work)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.rows: dict[str, dict] = {}
-        if self.path.exists():
-            for line in self.path.read_text().splitlines():
-                row = json.loads(line)
-                self.rows[row["key"]] = row
+        loaded, self.truncated = read_cache(self.path)
+        if self.truncated:
+            # Rewrite without the partial line, so the next append starts clean.
+            self.path.write_text(
+                "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in loaded)
+            )
+        for row in loaded:
+            self.rows[row["key"]] = row
         self.lock = asyncio.Lock()
         self.calls = 0
         if name == HAIKU:
@@ -373,8 +405,11 @@ class Model:
         schema: dict | None = None,
         max_tokens: int = 8_000,
         attempt: int = 0,
+        key: str | None = None,
     ) -> Reply:
-        k = sha([self.name, system, user, schema, max_tokens, attempt])
+        """`key` replaces the request hash as the cache key (the depiction run's
+        spec key); the default keeps the NER behaviour unchanged."""
+        k = key or sha([self.name, system, user, schema, max_tokens, attempt])
         if k not in self.rows:
             async with self.gate:
                 self.budget.hold()
@@ -390,6 +425,7 @@ class Model:
                 self.calls += 1
                 with self.path.open("a") as sink:
                     sink.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    sink.flush()
         r = self.rows[k]
         return Reply(r["text"], r["finished"], r["cost"], r["input_tokens"], r["output_tokens"])
 
@@ -438,13 +474,14 @@ class Model:
             "provider": OPENROUTER_PROVIDER,
             "reasoning": {"enabled": False},
             "usage": {"include": True},
-            "temperature": 0,
             "max_tokens": max_tokens,
             "messages": [
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ],
         }
+        if self.temperature is not None:
+            body["temperature"] = self.temperature
         if schema is not None:
             body["response_format"] = {
                 "type": "json_schema",
@@ -474,6 +511,7 @@ class Model:
         choice = data["choices"][0]
         return {
             "model": self.name,
+            "served_model": data.get("model"),
             "provider": data.get("provider"),
             "text": choice["message"].get("content") or "",
             "finished": choice.get("finish_reason") == "stop",
