@@ -1,0 +1,773 @@
+{
+  "script": "scripts/26_depiction_camp_profile.py",
+  "spec": "docs/depiction_camp_figures_spec.md",
+  "git_commit": "1ca2865cc8c537a758ec4430c21cb1a082db6f1c",
+  "exploratory": "overall below the agreement bar (alpha 0.54 de / 0.49 fr, bar 0.667)",
+  "inputs": {
+    "pairs": "data/interim/depiction/pairs.parquet",
+    "pairs_sha256": "93c498053d99123a20a6dad215369cb8930267dc56ef20b59d41ea40e8cebeae",
+    "swissvotes": "data/raw/swissvotes/swissvotes_dataset.csv",
+    "swissvotes_sha256": "5c32d0d6e61e9ce90e393852248806f2a0769350a7e8c07b8b4d36765164be75",
+    "outlets_sha256": "d8528d352f4560911fad1434d3e3be2e3d349f871b8c6f80ce13bcf40ca17d34"
+  },
+  "filters": {
+    "condition": "masked",
+    "replicate": 0,
+    "kind": "organization",
+    "camp": [
+      "yes",
+      "no",
+      "neutral"
+    ]
+  },
+  "rows_after_each_filter": {
+    "all_rows": 27836,
+    "condition=masked": 24836,
+    "replicate=0": 24536,
+    "kind=organization": 15628,
+    "camp in yes/no/neutral": 2400
+  },
+  "selected_by_camp": {
+    "yes": 1067,
+    "no": 1235,
+    "neutral": 98
+  },
+  "na": {
+    "models_said_na": 204,
+    "no_valid_score": 26
+  },
+  "category": "sign of overall: >0 fav, =0 neu, <0 unf, missing n/a (left out of shares)",
+  "window": "as in the depiction run: articles J-56 .. J+3",
+  "bootstrap": {
+    "unit": "article, all its pairs kept",
+    "resamples": 2000,
+    "seed": 0,
+    "interval": "90% percentile",
+    "within": "outlet x vote; outlet across votes for pooled",
+    "undefined_resamples": "a camp with no scored pair in a resample has no net; such resamples are left out of that interval",
+    "cells_with_undefined_resamples": {
+      "638 | Neue Zürcher Zeitung": {
+        "net_no": 230,
+        "gap": 230
+      },
+      "638 | Tages-Anzeiger": {
+        "net_no": 13,
+        "gap": 13
+      },
+      "638 | Blick": {
+        "net_no": 2,
+        "gap": 2
+      },
+      "638 | SRF": {
+        "net_neutral": 243
+      },
+      "638 | Aargauer Zeitung": {
+        "net_no": 6,
+        "net_neutral": 726,
+        "gap": 6
+      },
+      "638 | Basler Zeitung": {
+        "net_no": 1,
+        "gap": 1
+      },
+      "638 | Die Weltwoche": {
+        "net_no": 685,
+        "gap": 685
+      },
+      "638 | Le Temps": {
+        "net_no": 4,
+        "gap": 4
+      },
+      "638 | 24 heures": {
+        "net_no": 3,
+        "gap": 3
+      },
+      "638 | Tribune de Genève": {
+        "net_no": 56,
+        "gap": 56
+      },
+      "638 | 20 minutes": {
+        "net_no": 23,
+        "gap": 23
+      },
+      "638 | RTS": {
+        "net_no": 37,
+        "gap": 37
+      },
+      "639 | Neue Zürcher Zeitung": {
+        "net_yes": 9,
+        "net_no": 1,
+        "gap": 10
+      },
+      "639 | Tages-Anzeiger": {
+        "net_no": 526,
+        "gap": 526
+      },
+      "639 | Blick": {
+        "net_yes": 187,
+        "net_no": 3,
+        "gap": 190
+      },
+      "639 | Le Temps": {
+        "net_yes": 30,
+        "gap": 30
+      },
+      "639 | 24 heures": {
+        "net_yes": 130,
+        "gap": 130
+      },
+      "639 | Tribune de Genève": {
+        "net_yes": 134,
+        "gap": 134
+      },
+      "639 | Le Matin": {
+        "net_yes": 572,
+        "gap": 572
+      },
+      "639 | 20 minutes": {
+        "net_yes": 150,
+        "gap": 150
+      },
+      "639 | RTS": {
+        "net_yes": 477,
+        "gap": 477
+      },
+      "640 | Neue Zürcher Zeitung": {
+        "net_yes": 10,
+        "net_no": 609,
+        "gap": 609
+      },
+      "640 | Tages-Anzeiger": {
+        "net_no": 632,
+        "gap": 632
+      },
+      "640 | SRF": {
+        "net_no": 203,
+        "gap": 203
+      },
+      "640 | Basler Zeitung": {
+        "net_no": 584,
+        "gap": 584
+      },
+      "640 | 24 heures": {
+        "net_no": 4,
+        "gap": 4
+      },
+      "640 | Tribune de Genève": {
+        "net_yes": 1,
+        "net_no": 19,
+        "gap": 20
+      },
+      "640 | Le Matin": {
+        "net_no": 512,
+        "gap": 512
+      },
+      "640 | 20 minutes": {
+        "net_no": 80,
+        "gap": 80
+      },
+      "640 | RTS": {
+        "net_no": 11,
+        "gap": 11
+      },
+      "641 | Neue Zürcher Zeitung": {
+        "net_yes": 586,
+        "gap": 586
+      },
+      "641 | Blick": {
+        "net_yes": 29,
+        "net_no": 141,
+        "gap": 170
+      },
+      "641 | 20 Minuten": {
+        "net_yes": 589,
+        "net_no": 61,
+        "gap": 650
+      },
+      "641 | SRF": {
+        "net_yes": 5,
+        "gap": 5
+      },
+      "641 | Basler Zeitung": {
+        "net_yes": 652,
+        "gap": 652
+      },
+      "641 | WOZ Die Wochenzeitung": {
+        "net_yes": 496,
+        "net_no": 504,
+        "gap": 1000
+      },
+      "641 | Le Temps": {
+        "net_yes": 605,
+        "gap": 605
+      },
+      "641 | 20 minutes": {
+        "net_yes": 478,
+        "net_no": 487,
+        "gap": 965
+      },
+      "642 | Neue Zürcher Zeitung": {
+        "net_yes": 494,
+        "net_neutral": 494,
+        "gap": 494
+      },
+      "642 | Tages-Anzeiger": {
+        "net_yes": 582,
+        "net_no": 59,
+        "gap": 641
+      },
+      "642 | Blick": {
+        "net_no": 1,
+        "net_neutral": 183,
+        "gap": 1
+      },
+      "642 | 20 Minuten": {
+        "net_yes": 704,
+        "net_neutral": 704,
+        "gap": 704
+      },
+      "642 | SRF": {
+        "net_yes": 65,
+        "net_neutral": 47,
+        "gap": 65
+      },
+      "642 | Tribune de Genève": {
+        "net_yes": 473,
+        "net_no": 473,
+        "gap": 473
+      },
+      "642 | 20 minutes": {
+        "net_yes": 591,
+        "net_no": 81,
+        "gap": 672
+      },
+      "642 | RTS": {
+        "net_yes": 6,
+        "net_no": 118,
+        "gap": 124
+      },
+      "643 | Neue Zürcher Zeitung": {
+        "net_neutral": 80
+      },
+      "643 | SRF": {
+        "net_no": 727,
+        "gap": 727
+      },
+      "643 | Aargauer Zeitung": {
+        "net_yes": 9,
+        "net_no": 714,
+        "gap": 722
+      },
+      "643 | Die Weltwoche": {
+        "net_yes": 535,
+        "net_neutral": 488
+      },
+      "643 | Le Temps": {
+        "net_yes": 67,
+        "net_neutral": 582
+      },
+      "643 | Le Matin": {
+        "net_yes": 493,
+        "net_neutral": 493
+      },
+      "643 | 20 minutes": {
+        "net_yes": 12
+      },
+      "643 | RTS": {
+        "net_yes": 112
+      },
+      "644 | Blick": {
+        "net_yes": 2,
+        "gap": 2
+      },
+      "644 | SRF": {
+        "net_neutral": 711
+      },
+      "644 | Aargauer Zeitung": {
+        "net_neutral": 237
+      },
+      "644 | Die Weltwoche": {
+        "net_yes": 45,
+        "gap": 45
+      },
+      "644 | WOZ Die Wochenzeitung": {
+        "net_yes": 601,
+        "gap": 601
+      },
+      "644 | Le Temps": {
+        "net_no": 8,
+        "net_neutral": 698,
+        "gap": 8
+      },
+      "644 | 24 heures": {
+        "net_neutral": 266
+      },
+      "644 | Tribune de Genève": {
+        "net_neutral": 15
+      },
+      "644 | RTS": {
+        "net_yes": 14,
+        "net_neutral": 63,
+        "gap": 14
+      },
+      "645 | Tages-Anzeiger": {
+        "net_yes": 70,
+        "net_no": 604,
+        "gap": 604
+      },
+      "645 | Blick": {
+        "net_yes": 465,
+        "net_no": 498,
+        "gap": 963
+      },
+      "645 | 20 Minuten": {
+        "net_yes": 26,
+        "net_no": 153,
+        "gap": 179
+      },
+      "645 | Aargauer Zeitung": {
+        "net_yes": 61,
+        "net_no": 77,
+        "gap": 138
+      },
+      "645 | Basler Zeitung": {
+        "net_yes": 3,
+        "net_no": 674,
+        "gap": 674
+      },
+      "645 | Le Temps": {
+        "net_yes": 8
+      },
+      "645 | 24 heures": {
+        "net_yes": 517,
+        "net_no": 456,
+        "gap": 973
+      },
+      "645 | Le Matin": {
+        "net_yes": 507,
+        "net_no": 495,
+        "gap": 1002
+      },
+      "645 | RTS": {
+        "net_yes": 34,
+        "net_no": 2,
+        "gap": 36
+      },
+      "646 | Tages-Anzeiger": {
+        "net_yes": 9,
+        "gap": 9
+      },
+      "646 | Blick": {
+        "net_yes": 734,
+        "gap": 734
+      },
+      "646 | 20 Minuten": {
+        "net_yes": 235,
+        "gap": 235
+      },
+      "646 | SRF": {
+        "net_yes": 1,
+        "gap": 1
+      },
+      "646 | Aargauer Zeitung": {
+        "net_yes": 151,
+        "gap": 151
+      },
+      "646 | Basler Zeitung": {
+        "net_yes": 2,
+        "gap": 2
+      },
+      "646 | Die Weltwoche": {
+        "net_yes": 505,
+        "gap": 505
+      },
+      "646 | WOZ Die Wochenzeitung": {
+        "net_yes": 20,
+        "gap": 20
+      },
+      "646 | Le Temps": {
+        "net_yes": 698,
+        "net_no": 1,
+        "gap": 698
+      },
+      "646 | 24 heures": {
+        "net_yes": 77,
+        "net_no": 87,
+        "gap": 164
+      },
+      "646 | Tribune de Genève": {
+        "net_yes": 164,
+        "net_no": 189,
+        "gap": 352
+      },
+      "646 | Le Matin": {
+        "net_yes": 589,
+        "net_no": 71,
+        "gap": 660
+      },
+      "646 | RTS": {
+        "net_yes": 156,
+        "net_no": 1,
+        "gap": 157
+      },
+      "647 | Neue Zürcher Zeitung": {
+        "net_yes": 164,
+        "gap": 164
+      },
+      "647 | Tages-Anzeiger": {
+        "net_yes": 87,
+        "gap": 87
+      },
+      "647 | Blick": {
+        "net_yes": 714,
+        "gap": 714
+      },
+      "647 | Basler Zeitung": {
+        "net_yes": 68,
+        "gap": 68
+      },
+      "647 | Le Temps": {
+        "net_yes": 78,
+        "gap": 78
+      },
+      "647 | 24 heures": {
+        "net_no": 4,
+        "gap": 4
+      },
+      "647 | Le Matin": {
+        "net_yes": 623,
+        "net_no": 7,
+        "gap": 630
+      },
+      "647 | 20 minutes": {
+        "net_yes": 21,
+        "gap": 21
+      },
+      "648 | Neue Zürcher Zeitung": {
+        "net_no": 75,
+        "net_neutral": 585
+      },
+      "648 | 20 Minuten": {
+        "net_no": 85,
+        "gap": 85
+      },
+      "648 | SRF": {
+        "net_yes": 23,
+        "gap": 23
+      },
+      "648 | Aargauer Zeitung": {
+        "net_yes": 51,
+        "net_no": 3,
+        "net_neutral": 6,
+        "gap": 54
+      },
+      "648 | WOZ Die Wochenzeitung": {
+        "net_yes": 555,
+        "net_no": 82,
+        "gap": 637
+      },
+      "648 | Tribune de Genève": {
+        "net_yes": 606,
+        "net_no": 614,
+        "gap": 1134
+      },
+      "648 | 20 minutes": {
+        "net_no": 520,
+        "gap": 520
+      },
+      "648 | RTS": {
+        "net_no": 24,
+        "net_neutral": 661
+      },
+      "649 | Le Temps": {
+        "net_no": 64
+      },
+      "649 | RTS": {
+        "net_no": 63
+      },
+      "650 | Tages-Anzeiger": {
+        "net_yes": 5,
+        "gap": 5
+      },
+      "650 | Blick": {
+        "net_yes": 78,
+        "gap": 78
+      },
+      "650 | Basler Zeitung": {
+        "net_yes": 1,
+        "gap": 1
+      },
+      "650 | WOZ Die Wochenzeitung": {
+        "net_yes": 173,
+        "net_no": 16,
+        "gap": 188
+      },
+      "650 | Le Temps": {
+        "net_yes": 1,
+        "gap": 1
+      },
+      "650 | 24 heures": {
+        "net_yes": 58,
+        "gap": 58
+      },
+      "650 | Tribune de Genève": {
+        "net_yes": 11,
+        "gap": 11
+      },
+      "650 | Le Matin": {
+        "net_yes": 8,
+        "gap": 8
+      },
+      "650 | 20 minutes": {
+        "net_yes": 1,
+        "gap": 1
+      },
+      "650 | RTS": {
+        "net_yes": 4,
+        "gap": 4
+      },
+      "pooled | Neue Zürcher Zeitung": {
+        "net_neutral": 28
+      },
+      "pooled | Tages-Anzeiger": {
+        "net_neutral": 3
+      },
+      "pooled | Blick": {
+        "net_neutral": 266
+      },
+      "pooled | Basler Zeitung": {
+        "net_neutral": 16
+      },
+      "pooled | Die Weltwoche": {
+        "net_neutral": 700
+      },
+      "pooled | Le Temps": {
+        "net_neutral": 261
+      },
+      "pooled | 24 heures": {
+        "net_neutral": 251
+      },
+      "pooled | Tribune de Genève": {
+        "net_neutral": 30
+      },
+      "pooled | Le Matin": {
+        "net_neutral": 252
+      },
+      "pooled | 20 minutes": {
+        "net_neutral": 40
+      }
+    }
+  },
+  "thin_threshold": 10,
+  "pooling": "pairs of all 13 votes added up; a vote with more coverage weighs more",
+  "outlet_codes": {
+    "Neue Zürcher Zeitung": [
+      "NZZ"
+    ],
+    "Tages-Anzeiger": [
+      "TA"
+    ],
+    "Blick": [
+      "BLI"
+    ],
+    "20 Minuten": [
+      "ZWA",
+      "ZWAO"
+    ],
+    "SRF": [
+      "SRF"
+    ],
+    "Aargauer Zeitung": [
+      "AZM"
+    ],
+    "Basler Zeitung": [
+      "BAZ"
+    ],
+    "Die Weltwoche": [
+      "WEW"
+    ],
+    "WOZ Die Wochenzeitung": [
+      "WOZ"
+    ],
+    "Le Temps": [
+      "TPS"
+    ],
+    "24 heures": [
+      "HEU"
+    ],
+    "Tribune de Genève": [
+      "TDG"
+    ],
+    "Le Matin": [
+      "NNTLM",
+      "TLM"
+    ],
+    "20 minutes": [
+      "ZWAS",
+      "ZWSO"
+    ],
+    "RTS": [
+      "RTS"
+    ]
+  },
+  "outlet_order": [
+    "Neue Zürcher Zeitung",
+    "Tages-Anzeiger",
+    "Blick",
+    "20 Minuten",
+    "SRF",
+    "Aargauer Zeitung",
+    "Basler Zeitung",
+    "Die Weltwoche",
+    "WOZ Die Wochenzeitung",
+    "Le Temps",
+    "24 heures",
+    "Tribune de Genève",
+    "Le Matin",
+    "20 minutes",
+    "RTS"
+  ],
+  "outlet_language": {
+    "Neue Zürcher Zeitung": "de",
+    "Tages-Anzeiger": "de",
+    "Blick": "de",
+    "20 Minuten": "de",
+    "SRF": "de",
+    "Aargauer Zeitung": "de",
+    "Basler Zeitung": "de",
+    "Die Weltwoche": "de",
+    "WOZ Die Wochenzeitung": "de",
+    "Le Temps": "fr",
+    "24 heures": "fr",
+    "Tribune de Genève": "fr",
+    "Le Matin": "fr",
+    "20 minutes": "fr",
+    "RTS": "fr"
+  },
+  "votes": [
+    {
+      "vote_id": "638",
+      "date": "2021-03-07",
+      "title_e": "Initiative for a ban on full facial coverings",
+      "accepted": true
+    },
+    {
+      "vote_id": "639",
+      "date": "2021-03-07",
+      "title_e": "Act on Electronic Identification Services (e-ID Act)",
+      "accepted": false
+    },
+    {
+      "vote_id": "640",
+      "date": "2021-03-07",
+      "title_e": "Economic partnership agreement with Indonesia",
+      "accepted": true
+    },
+    {
+      "vote_id": "641",
+      "date": "2021-06-13",
+      "title_e": "Initiative «For clean drinking water and healthy food»",
+      "accepted": false
+    },
+    {
+      "vote_id": "642",
+      "date": "2021-06-13",
+      "title_e": "Initiative «For a Switzerland without artificial pesticides»",
+      "accepted": false
+    },
+    {
+      "vote_id": "643",
+      "date": "2021-06-13",
+      "title_e": "COVID-19 Act",
+      "accepted": true
+    },
+    {
+      "vote_id": "644",
+      "date": "2021-06-13",
+      "title_e": "CO2 Act",
+      "accepted": false
+    },
+    {
+      "vote_id": "645",
+      "date": "2021-06-13",
+      "title_e": "Act on police measures to combat terrorism",
+      "accepted": true
+    },
+    {
+      "vote_id": "646",
+      "date": "2021-09-26",
+      "title_e": "«99% Initiative» (Initiative «Reduce tax on salaries, tax capital fairly»)",
+      "accepted": false
+    },
+    {
+      "vote_id": "647",
+      "date": "2021-09-26",
+      "title_e": "Marriage for all",
+      "accepted": true
+    },
+    {
+      "vote_id": "648",
+      "date": "2021-11-28",
+      "title_e": "Nursing initiative",
+      "accepted": true
+    },
+    {
+      "vote_id": "649",
+      "date": "2021-11-28",
+      "title_e": "Justice initiative",
+      "accepted": false
+    },
+    {
+      "vote_id": "650",
+      "date": "2021-11-28",
+      "title_e": "Amendment to the COVID-19 Act (2nd revision)",
+      "accepted": true
+    }
+  ],
+  "summary": {
+    "vote_outlet_camp_cells_with_pairs_yes_no_neutral": 340,
+    "vote_outlet_camp_cells_yes_no_with_pairs": 310,
+    "vote_outlet_camp_cells_yes_no_at_threshold": 73,
+    "vote_outlet_not_thin": 18,
+    "pooled_outlet_not_thin": 15
+  },
+  "rows": 630,
+  "columns_note": "gap, gap_lo, gap_hi and thin belong to the outlet x vote and are repeated on its three camp rows",
+  "output_sha256": "b6eded43b38d3d16c7efd283cb3253222160764c7432eb6cd77ffc530af5d48c",
+  "checks": {
+    "1_selected_counts": {
+      "observed": {
+        "yes": 1067,
+        "no": 1235,
+        "neutral": 98
+      },
+      "expected": {
+        "yes": 1067,
+        "no": 1235,
+        "neutral": 98
+      },
+      "ok": true
+    },
+    "2_cell_identities": {
+      "cells": 630,
+      "fav+neu+unf==n_scored": 630,
+      "n_scored+n_na==n_pairs": 630,
+      "ok": true
+    },
+    "3_votes_sum_to_pooled": {
+      "outlet_camp_cells": 45,
+      "cells_equal": 45,
+      "ok": true
+    },
+    "4_pairs_total": {
+      "selected": 2400,
+      "sum_n_pairs_vote_cells": 2400,
+      "sum_n_pairs_pooled_cells": 2400,
+      "ok": true
+    }
+  },
+  "checks_elsewhere": {
+    "5_hand_recompute": "notebooks/05_depiction_by_camp.ipynb",
+    "6_byte_identical_rerun": "two runs compared by sha256, outside the script"
+  }
+}

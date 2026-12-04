@@ -53,6 +53,7 @@ select = ["E", "F", "I", "UP", "B"]
 # and wrapping them would break the rendered tables.
 "scripts/make_explore_notebook.py" = ["E501"]
 "scripts/make_coverage_notebook.py" = ["E501"]
+"scripts/make_camp_notebook.py" = ["E501"]
 # Prompts must stay byte-exact: they are part of the Haiku cache keys, so rewrapping
 # one would change the key and pay for new answers.
 "src/mediapos/relevance.py" = ["E501"]

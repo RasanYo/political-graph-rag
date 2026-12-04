@@ -9,6 +9,11 @@
 
 *Cut off at 3 months. Anything older lives in `DEVLOG.md`.*
 
+- [x] 2026-12-04 — Draw how each outlet depicts the yes and no camps of each
+      2021 vote — organisations only, `overall` sign, three figures in
+      notebook 05; spec in `docs/depiction_camp_figures_spec.md`. Exploratory.
+      Six § 7 checks pass, rerun byte-identical. Only 18 of 195 vote × outlet
+      cells are not thin; pooled, the gap is positive in 14 of 15 outlets.
 - [x] 2026-12-04 — Profile monthly article counts per outlet around each vote
       to see who covers what, when — keyword hits, weeks -20..+5, 28 voting
       days, 80 proposals, 15 outlets; notebook 04. Rerun byte-identical.
