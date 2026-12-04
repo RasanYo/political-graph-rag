@@ -3,6 +3,7 @@
 `[ ]` to do · `[.]` in progress · `[x]` done → moves to the list at the bottom.
 
 - [ ] Check per-year Swissdox coverage of the 15 outlets in `docs/outlets.md`, thresholds written before the counts
+- [.] Filter the 2018–2026 corpus to the articles mainly about a vote — spec in `docs/vote_filter_spec.md`
 - [ ] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
 - [ ] Extract entities, link them to Wikidata, and tag each as vote actor or other
