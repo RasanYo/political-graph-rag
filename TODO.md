@@ -2,7 +2,6 @@
 
 `[ ]` to do · `[.]` in progress · `[x]` done → moves to the list at the bottom.
 
-- [.] Profile monthly article counts per outlet around each vote to see who covers what, when
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
 - [ ] Analyse the yes/no depiction gap per outlet, census the other entities, then decide on Q2/Q3
 
@@ -10,6 +9,10 @@
 
 *Cut off at 3 months. Anything older lives in `DEVLOG.md`.*
 
+- [x] 2026-12-04 — Profile monthly article counts per outlet around each vote
+      to see who covers what, when — keyword hits, weeks -20..+5, 28 voting
+      days, 80 proposals, 15 outlets; notebook 04. Rerun byte-identical.
+      E-ID (de only) and the film law are inflated by short keywords.
 - [x] 2026-12-04 — Score how each article depicts each entity it mentions,
       towards the actor only — 2021 votes, masked, itemised codebook v2; spec
       in `docs/depiction_spec.md`. 24,536 pairs, 83,508 calls, $48.28.
