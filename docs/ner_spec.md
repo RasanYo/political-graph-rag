@@ -93,10 +93,13 @@ if, on the slice:
 2. ≤ 1 % of the characters are lost after alignment and re-tagging;
 3. it agrees with the reference model (Haiku) on the set of entities per
    article (normalised mention strings, both types): F1 ≥ 0.80, in each
-   language separately.
+   language separately;
+4. it agrees with Haiku on the participant / third-party role (section 5b),
+   over the entities both models found in the same article: Cohen's κ ≥ 0.60,
+   in each language separately.
 
-The first candidate in the order that passes runs everything. Criterion 3 is
-**agreement with another model, not accuracy**. Haiku is the reference
+The first candidate in the order that passes runs everything. Criteria 3 and 4
+are **agreement with another model, not accuracy**. Haiku is the reference
 because it is the method kept on A-631, not because it was measured correct.
 If none passes, there is no full run; the result is logged and the decision
 returns to the user.
@@ -121,18 +124,46 @@ search under the official name; merge by QID. Kept from A-631:
 The LLM step of the linker uses the chosen tagging model. Searches run in
 German and in French; a QID found in either language is the node.
 
-### 5. Vote actor or other
+### 5. Participant in the vote, or third party
 
-An entity is a **vote actor** if it is:
+The end product is, for each vote of 2021, the entities named in its articles,
+each marked as **participant** in that vote or **third party** (only
+mentioned). Participation is judged per vote, not once per entity: the SVP
+can campaign on one proposal and only be cited on another.
 
-- an organisation of `public.actors` (parties, associations, conferences with
-  a recommendation in `party_recommendations`), matched by QID; the QIDs
-  found fill `actors.wikidata_qid`, which is empty so far; or
-- a person whose Wikidata party membership (P102) is one of those parties; or
-- a member of the Federal Council during 2020–2024 (P39).
+Two sources, kept apart in the outputs and combined by a fixed rule:
 
-Everything else is **other**. The rule is fixed here; it is not tuned on the
-counts.
+**a. Recommendation (structural, per entity × proposal).** The organisation
+issued a voting recommendation on that proposal in `party_recommendations`
+(Swissvotes: parties, associations, conferences). Matched through
+`actors.wikidata_qid`, which this run fills (it is empty so far; a QID is
+written there only when linking found it, never guessed).
+
+**b. Role in the article (per entity × article).** After linking, one call per
+article, with the same model: the article (full text) and the list of its
+linked entities. For each entity, the model answers:
+
+- `participant`: in this article the entity acts in the campaign of the
+  article's proposal: it takes or defends a position on it, campaigns,
+  belongs to a campaign or initiative committee, issues a recommendation, or
+  as an authority (Federal Council, Parliament, a department) presents or
+  defends the proposal;
+- `third_party`: it is mentioned, quoted on something else, or concerned by
+  the topic, without acting in the campaign (for example an expert cited on
+  the facts, a company affected by the law, a foreign government).
+
+Invented examples in the prompt, no corpus text. Structured output: one label
+per entity id of the list.
+
+**Rule, per entity × proposal:** **participant** if (a) holds, or if (b) labels
+it `participant` in at least one article about that proposal; **third party**
+otherwise. The number and share of its articles labelled `participant` are
+kept beside the label, so a stricter threshold can be applied later as a
+labelled exploratory choice, never silently.
+
+Persons who are members of a recommending party (Wikidata P102) are **not**
+participants by membership alone: membership is stored as a separate field.
+The rule is fixed here; it is not tuned on the results.
 
 ## Checks (no hand labels)
 
@@ -145,6 +176,11 @@ All reported, none of them used to tune anything:
 - **Region diagnostic, first look:** the share of entities seen in one
   language only, overall and among vote actors. This is not the confounder
   analysis, only its first number.
+- **Roles:** per vote, the participants and third parties with their counts;
+  every organisation with a recommendation on a proposal and at least one
+  mention in its articles is a participant (by the rule); the share of those
+  that the article role (5b) also finds is reported, as a consistency check
+  of 5b against Swissvotes.
 - **Totals:** mentions per article sum to the counts; every article id is in
   `article_votes`.
 
@@ -155,10 +191,15 @@ All reported, none of them used to tune anything:
 - `data/interim/ner/` (gitignored): tagged pieces cache, mentions with
   character offsets and surface strings. **Never committed.**
 - Supabase, no text:
-  - `entities`: QID, labels de/fr, type, `is_vote_actor`, actor code if any,
-    party QID (persons);
-  - `article_entities`: article id, QID, number of mentions;
-  - the outlet × entity × vote × month counts derive from these two and
+  - `entities`: QID, labels de/fr, type, actor code if any (`public.actors`),
+    party QID (persons, P102);
+  - `article_entities`: article id, QID, number of mentions, role in the
+    article (`participant` / `third_party`);
+  - `vote_entities`: proposal, QID, number of articles and of mentions,
+    articles labelled `participant` (number and share), recommendation on
+    that proposal if any (yes / no / free / none), and the final label
+    `participant` / `third_party` of section 5;
+  - the outlet × entity × vote × month counts derive from these and
     `article_votes` (a view), for the 2021 votes.
 - `data/out/ner.json`: config, prompt hash, model choice and gate evidence,
   checks, counts, cost and runtime.
@@ -177,6 +218,9 @@ All reported, none of them used to tune anything:
   gate measures agreement with Haiku, which was itself never measured.
 - Linking errors are not measured either; the link rate says how much is
   linked, not how much is linked correctly.
+- The participant / third-party role is a model judgment, checked only
+  against Haiku and against the Swissvotes recommendations; it is not
+  measured against hand labels.
 - Copies of one text in several outlets (Tamedia, print/online) count once
   per outlet; nothing is de-duplicated.
 - The article set inherits the vote filter's limits (recall 0.849 on one
