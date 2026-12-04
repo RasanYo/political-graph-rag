@@ -208,8 +208,8 @@ Each item maps to a signed value in [−1, 1]:
 | `others` | `criticism` −1, `praise` 1, `both` 0, `none` absent; a `rebuttal` halves a −1 to −0.5 |
 | `outcome` | `failure` −1, `success` 1, `mixed` 0, `none` absent |
 
-- **`index`** (the main score of a call) = the mean of the item values that
-  are present. It is null if none is present or if `prominence = passing`.
+- **`index`** (the main score of a call) = the **unweighted** mean of the item
+  values that are present (equal weights, decided before the run). It is null if none is present or if `prominence = passing`.
 - **Per pair:**
   - `index` = the median of the 3 models' indexes, null if fewer than 2 are
     non-null; the mean is kept alongside;
@@ -352,5 +352,6 @@ this spec measures validity.
 
 - The colour range and the 3-article threshold are set once from the real
   distribution, then fixed.
-- Whether the item mapping should weight `journalist` above `others` stays
-  open. It is not changed after the run.
+- **Item weights: equal (decided 2026-12-04).** No item, `journalist`
+  included, weighs more than another in `index`. A different weighting can
+  only be a labelled exploratory variant, outside the verdict.
