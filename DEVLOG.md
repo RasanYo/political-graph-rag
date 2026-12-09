@@ -38,6 +38,70 @@ Omettre si aucun.]
 
 ---
 
+## 2026-12-04 — How each outlet depicts the yes and no camps of each 2021 vote, in three exploratory figures
+
+**What we wanted**
+
+To see, per vote, whether an outlet depicts the organisations that recommended
+yes more or less favourably than those that recommended no. The depiction run
+had scored every pair, but nothing yet showed the two camps side by side, per
+outlet and per vote.
+
+**How we went about it**
+
+Wrote the spec first (`docs/depiction_camp_figures_spec.md`), with the
+choices that matter fixed before any figure. Organisations only, because a
+person inherits their party's recommendation, which is wrong for dissenters.
+The sign of `overall`, not the two-item `index`: the index is dominated by
+`outcome`, so it would mostly show which camp won. A thin threshold of 10
+scored pairs per camp. Then a script that counts the selected pairs per vote ×
+outlet × camp, with net tone and the yes-minus-no gap, and bootstraps the
+intervals by resampling articles, so that the mentions in one article move
+together. Finally, a generated notebook that draws the three figures: diverging
+bars, dumbbells and a heatmap.
+
+**The result**
+
+`data/out/depiction_camp_profile.{parquet,json}`: 630 rows, counts and shares
+only. Notebook 05 holds 29 figures. All six § 7 checks pass, with their output
+in PR #16. The selected counts match the spec (1,067 / 1,235 / 98). The cells
+add up, and the votes sum to the pooled cells. One cell recomputed by hand
+matches the table. Two runs give the same sha256 on both files.
+
+What the figures show, labelled exploratory everywhere: per vote, almost
+nothing is readable. Only 18 of the 195 vote × outlet cells have 10 scored
+pairs in both camps, 7 of them on the CO2 Act. Pooled, the gap is positive in
+14 of 15 outlets (Weltwoche is the exception), and its 90 % interval excludes 0
+in 5 outlets, 4 of them French-speaking.
+
+Do not read that as a finding yet. Pooling weighs votes by coverage, and a camp
+that wins may be depicted more favourably (7 of the 13 votes were accepted).
+The French-speaking outlets are mostly one owner. And `overall` is below the
+agreement bar (α 0.54 de / 0.49 fr).
+
+**Decisions to keep**
+
+- No timestamp in the manifest, so that a rerun is byte-identical and the check
+  can be made at all. The git commit identifies the run.
+- Favourable / unfavourable are green / purple. Script 24 drew favourable in
+  the no camp's blue, so the camp colours would have been reused.
+- A bootstrap resample in which a camp has no scored pair is left out of that
+  interval, and the manifest lists where this happens. Apart from thin cells,
+  it happens once in 2,000 resamples, for SRF on the 99 % initiative.
+
+**Deferred, on purpose**
+
+- Persons, third parties (`camp = none`), other windows and years, and any
+  formal test across outlets. With most cells thin, such a test would be
+  underpowered.
+- The spec's "about 69 of 334 cells" does not reproduce. The table gives 73 of
+  310 yes/no cells with pairs. The § 2 counts match exactly, so the threshold
+  was kept as fixed.
+
+**Commits:** `8f7dddb`, `1ca2865`, `be8072f`, `bafffbe`
+
+---
+
 ## 2026-12-04 — Weekly keyword-hit profile per outlet around every vote, 2018-2026
 
 **What we wanted**
