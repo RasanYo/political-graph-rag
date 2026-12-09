@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-631 tone map</title>
+<link rel="icon" href="data:,">
+<!-- Local exploration page for the LLM tone run (docs/tone_llm_spec.md § 6).
+     No data in this file: it reads /data.json, served by
+     scripts/11_serve_tone_viz.py. No network, no CDN, no build step. -->
+<style>
+:root {
+  color-scheme: light;
+  --surface: #ffffff; --surface-2: #f6f6f6; --border: #dddddd;
+  --text: #191919; --text-2: #666666;
+  --pos: #257de0; --neg: #ec4647; --mid: #efefef;
+  --s-yes: #f47230; --s-no: #257de0; --s-other: #9c9c9c;
+  --hatch: rgba(25,25,25,.35); --banner: #fff4d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface: #191919; --surface-2: #222222; --border: #3a3a3a;
+    --text: #efefef; --text-2: #9c9c9c;
+    --pos: #338ced; --neg: #eb6263; --mid: #383838;
+    --s-yes: #e76624; --s-no: #338ced; --s-other: #777777;
+    --hatch: rgba(239,239,239,.4); --banner: #3a3020;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #191919; --surface-2: #222222; --border: #3a3a3a;
+  --text: #efefef; --text-2: #9c9c9c;
+  --pos: #338ced; --neg: #eb6263; --mid: #383838;
+  --s-yes: #e76624; --s-no: #338ced; --s-other: #777777;
+  --hatch: rgba(239,239,239,.4); --banner: #3a3020;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 22px; margin: 8px 0 4px; }
+h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+h3 { font-size: 14px; margin: 12px 0 6px; }
+.muted { color: var(--text-2); }
+.banner { background: var(--banner); padding: 8px 12px; border-radius: 6px; margin: 8px 0; }
+.row { display: flex; flex-wrap: wrap; gap: 16px; }
+.card { background: var(--surface-2); border-radius: 8px; padding: 12px; flex: 1 1 340px; min-width: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0; }
+select, input, button { font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; }
+button { cursor: pointer; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-2); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+svg text { fill: var(--text); font-size: 11px; }
+svg .axis { stroke: var(--border); }
+svg .sub { fill: var(--text-2); }
+.tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 8px; font-size: 12px; max-width: 320px; display: none; z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.scroll { overflow-x: auto; }
+details { margin: 2px 0; }
+blockquote { margin: 2px 0 2px 12px; padding-left: 8px; border-left: 2px solid var(--border); color: var(--text-2); }
+.pill { display: inline-block; min-width: 26px; text-align: center; border-radius: 4px; padding: 0 4px; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); align-items: center; }
+nav.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 12px 0 4px; }
+nav.tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none;
+  padding: 8px 14px; color: var(--text-2); font-weight: 600; }
+nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
+:root { --c-yes: #257de0; --c-no: #ec4647; --c-neutral: #8a8a8a; }
+:root[data-theme="dark"] { --c-yes: #338ced; --c-no: #eb6263; --c-neutral: #9c9c9c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-yes: #338ced; --c-no: #eb6263; --c-neutral: #9c9c9c; } }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>How Swiss outlets depict the A-631 camps</h1>
+  <div class="muted" id="meta">Loading /data.json…</div>
+  <div id="banner"></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
+    <button role="tab" aria-selected="false" data-tab="outlet">Per outlet</button>
+  </nav>
+
+  <section id="tab-overview">
+  <h2>Instrument panel</h2>
+  <div class="row">
+    <div class="card"><h3>Agreement (Krippendorff's α, ordinal)</h3><div id="alpha"></div></div>
+    <div class="card"><h3>Per model: invalid and n/a rates</h3><div id="health"></div></div>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <div class="card"><h3>Unmasked vs masked median, per pair</h3><div id="scatter"></div></div>
+    <div class="card"><h3>delta_median by camp (mean, 95 % bootstrap CI)</h3><div id="bycamp"></div></div>
+  </div>
+
+  <h2>V1 · Outlet × camp map</h2>
+  <p class="muted">Cell = outlet score for the camp minus the all-outlet mean for that camp. Blue: the outlet
+    depicts the camp more favourably than the average outlet; red: less. Square size: number of articles.
+    Hatched: the 90 % bootstrap interval includes 0. "—": fewer than 3 articles. Click a column for the drill-down.</p>
+  <div class="controls">
+    <label>Condition <select id="v1cond"><option>unmasked</option><option>masked</option></select></label>
+    <label>Score <select id="v1score"></select></label>
+  </div>
+  <div class="row">
+    <div class="card scroll" style="flex:1 1 420px"><div id="v1"></div><div class="legend" id="v1legend"></div></div>
+    <div class="card" style="flex:1 1 420px"><h3 id="drilltitle">Drill-down</h3><div id="drill" class="muted">Click a column header.</div></div>
+  </div>
+
+  <h2>V2 · Visibility vs depiction</h2>
+  <p class="muted">x = the yes camp's share of mentions among yes and no mentions (no LLM involved). y = centred tone
+    toward the yes camp minus centred tone toward the no camp (median score, condition from V1).</p>
+  <div class="card"><div id="v2"></div></div>
+
+  <h2>Pair explorer</h2>
+  <p class="muted">Rows where the three models disagree by 2 points or more come first: this is where codebook flaws show.</p>
+  <div class="controls">
+    <label>Outlet <select id="fout"><option value="">all</option></select></label>
+    <label>Camp <select id="fcamp"><option value="">all</option></select></label>
+    <label>Entity <input id="fent" placeholder="name contains…"></label>
+    <span class="muted" id="fcount"></span>
+  </div>
+  <div class="scroll"><table id="pairs"><thead></thead><tbody></tbody></table></div>
+  <div class="controls"><button id="more">Show 50 more</button></div>
+  </section>
+
+  <section id="tab-outlet" hidden>
+  <h2>Per outlet · how one outlet depicts each entity</h2>
+  <p class="muted">One point per entity the outlet names: its depiction score in that outlet, i.e. the mean over the
+    outlet's articles of the pair's median label (−2 clearly negative … +2 clearly positive). Colour is the entity's
+    camp on A-631. Point size: number of articles. Ticks under the axis: each camp's mean in this outlet.</p>
+  <div class="controls">
+    <label>Outlet <select id="poOutlet"></select></label>
+    <label>Condition <select id="poCond"><option>unmasked</option><option>masked</option></select></label>
+    <label><input type="checkbox" id="poNone" checked> entities without a camp</label>
+    <span class="muted" id="poCount"></span>
+  </div>
+  <div class="card"><div id="po"></div><div class="legend" id="poLegend"></div></div>
+  </section>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt = (v, d = 2) => (v === null || v === undefined || Number.isNaN(v)) ? "—" : (+v).toFixed(d);
+const sgn = (v, d = 2) => (v === null || v === undefined) ? "—" : (v > 0 ? "+" : "") + (+v).toFixed(d);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NS = "http://www.w3.org/2000/svg";
+let D = null, LIMIT = 1;
+
+const tip = $("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - 330) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
+function hideTip() { tip.style.display = "none"; }
+
+function hexMix(a, b, t) {
+  const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [p(a), p(b)];
+  return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
+}
+function divColour(v) {
+  const t = Math.max(-1, Math.min(1, v / LIMIT));
+  return t >= 0 ? hexMix(css("--mid"), css("--pos"), t) : hexMix(css("--mid"), css("--neg"), -t);
+}
+function campColour(c) { return c === "yes" ? css("--s-yes") : c === "no" ? css("--s-no") : css("--s-other"); }
+
+function svg(w, h) { const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.setAttribute("width", "100%"); s.style.maxWidth = w + "px"; return s; }
+function el(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e); return e; }
+function hatchDefs(s) {
+  const defs = el("defs", {}, s); const p = el("pattern", { id: "hatch", width: 5, height: 5,
+    patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+  el("line", { x1: 0, y1: 0, x2: 0, y2: 5, stroke: css("--hatch"), "stroke-width": 1.5 }, p);
+}
+
+// ------------------------------------------------------------- instrument --
+function renderInstrument() {
+  const a = D.diagnostics.agreement, rows = [];
+  const bar = (v) => v >= 0.8 ? "reliable (≥ 0.80)" : v >= 0.667 ? "usable (≥ 0.667)" : "below 0.667";
+  for (const c of ["unmasked", "masked"]) rows.push(`<tr><td>${c}, 3 models</td><td class="num">${fmt(a[c].alpha, 3)}</td>
+    <td class="num">${fmt(a[c].ci95_bootstrap[0], 3)}–${fmt(a[c].ci95_bootstrap[1], 3)}</td><td>${bar(a[c].alpha)}</td></tr>`);
+  for (const [k, v] of Object.entries(a.pairwise_unmasked)) rows.push(`<tr><td>${k}, unmasked</td><td class="num">${fmt(v, 3)}</td><td></td><td></td></tr>`);
+  const st = D.diagnostics.stability || {};
+  for (const [m, s] of Object.entries(st)) rows.push(`<tr><td>${m}, test–retest</td><td class="num">${fmt(s.alpha_test_retest, 3)}</td>
+    <td class="num">exact ${fmt(100 * s.exact_agreement, 1)} %</td><td>${s.flagged ? "flagged" : ""}</td></tr>`);
+  const reg = D.diagnostics.name_effect.regression;
+  rows.push(`<tr><td>name effect β (masked)</td><td class="num">${sgn(reg.beta_masked, 3)}</td>
+    <td class="num">${sgn(reg.ci95[0], 3)} to ${sgn(reg.ci95[1], 3)}</td><td>${reg.pass ? "passes |β| < 0.10, CI ∋ 0" : "fails |β| < 0.10 or CI ∌ 0"}</td></tr>`);
+  $("alpha").innerHTML = `<table><thead><tr><th>measure</th><th class="num">value</th><th class="num">CI / detail</th><th>bar</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+
+  const H = D.diagnostics.health, models = Object.keys(H), w = 420, rowH = 34, s = svg(w, 48 + models.length * rowH);
+  const x0 = 80, xw = w - x0 - 50, xs = (v) => x0 + v * xw;
+  el("text", { x: x0, y: 12, class: "sub" }, s, "share of calls");
+  [0, 0.25, 0.5].forEach((t) => { el("line", { x1: xs(t), x2: xs(t), y1: 16, y2: 20 + models.length * rowH, class: "axis" }, s);
+    el("text", { x: xs(t), y: 32 + models.length * rowH, "text-anchor": "middle", class: "sub" }, s, (t * 100) + " %"); });
+  models.forEach((m, i) => {
+    const y = 22 + i * rowH, h = H[m];
+    el("text", { x: 0, y: y + 14 }, s, m + (h.excluded ? " (excl.)" : ""));
+    [["invalid", h.invalid_rate, css("--neg")], ["n/a", h.na_rate_of_valid, css("--s-other")]].forEach(([lab, v, col], j) => {
+      const r = el("rect", { x: x0, y: y + j * 13, width: Math.max(2, v * xw), height: 10, rx: 2, fill: col }, s);
+      el("text", { x: x0 + Math.max(2, v * xw) + 4, y: y + j * 13 + 9, class: "sub" }, s, `${lab} ${fmt(100 * v, 1)} %`);
+      r.addEventListener("mousemove", (e) => showTip(e, `<b>${m}</b><br>${lab}: ${fmt(100 * v, 2)} %`)); r.addEventListener("mouseleave", hideTip);
+    });
+  });
+  el("line", { x1: xs(0.1), x2: xs(0.1), y1: 16, y2: 20 + models.length * rowH, stroke: css("--neg"), "stroke-dasharray": "3 3" }, s);
+  el("text", { x: xs(0.1) + 3, y: 44 + models.length * rowH - 4, class: "sub" }, s, "dashed: 10 % invalid bar");
+  $("health").replaceChildren(s);
+
+  // Scatter unmasked vs masked, jittered.
+  const S = D.scatter, sw = 380, sc = svg(sw, sw), p = 36, sx = (v) => p + (v + 2) / 4 * (sw - 2 * p), sy = (v) => sw - p - (v + 2) / 4 * (sw - 2 * p);
+  for (let t = -2; t <= 2; t++) { el("line", { x1: sx(t), x2: sx(t), y1: p, y2: sw - p, class: "axis" }, sc);
+    el("line", { y1: sy(t), y2: sy(t), x1: p, x2: sw - p, class: "axis" }, sc);
+    el("text", { x: sx(t), y: sw - p + 14, "text-anchor": "middle", class: "sub" }, sc, t);
+    el("text", { x: p - 8, y: sy(t) + 4, "text-anchor": "end", class: "sub" }, sc, t); }
+  el("line", { x1: sx(-2), y1: sy(-2), x2: sx(2), y2: sy(2), stroke: css("--text-2"), "stroke-dasharray": "3 3" }, sc);
+  el("text", { x: sw / 2, y: sw - 4, "text-anchor": "middle", class: "sub" }, sc, "unmasked median");
+  el("text", { x: 10, y: sw / 2, transform: `rotate(-90 10 ${sw / 2})`, "text-anchor": "middle", class: "sub" }, sc, "masked median");
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 0.3;
+  S.forEach((d) => el("circle", { cx: sx(d.u_median + rnd()), cy: sy(d.m_median + rnd()), r: 2.2, fill: campColour(d.camp), "fill-opacity": 0.5 }, sc));
+  $("scatter").replaceChildren(sc);
+  $("scatter").insertAdjacentHTML("beforeend", `<div class="legend">${["yes", "no", "other"].map((c) =>
+    `<span><span class="sw" style="background:${campColour(c)}"></span>${c} camp</span>`).join("")}<span>${S.length} pairs, jittered ±0.15</span></div>`);
+
+  const B = D.diagnostics.name_effect.by_camp, camps = Object.keys(B), bw = 420, bs = svg(bw, 30 + camps.length * 30);
+  const lo = Math.min(-0.5, ...camps.map((c) => B[c].ci95[0] ?? 0)), hi = Math.max(0.5, ...camps.map((c) => B[c].ci95[1] ?? 0));
+  const bx = (v) => 90 + (v - lo) / (hi - lo) * (bw - 120);
+  el("line", { x1: bx(0), x2: bx(0), y1: 4, y2: 10 + camps.length * 30, class: "axis" }, bs);
+  camps.forEach((c, i) => { const y = 18 + i * 30, b = B[c];
+    el("text", { x: 0, y: y + 4 }, bs, `${c} (n=${b.n})`);
+    if (b.ci95[0] !== null) el("line", { x1: bx(b.ci95[0]), x2: bx(b.ci95[1]), y1: y, y2: y, stroke: campColour(c), "stroke-width": 2 }, bs);
+    const dot = el("circle", { cx: bx(b.mean), cy: y, r: 5, fill: campColour(c), stroke: css("--surface"), "stroke-width": 2 }, bs);
+    dot.addEventListener("mousemove", (e) => showTip(e, `<b>${c}</b>: mean ${sgn(b.mean, 3)}<br>95 % CI ${sgn(b.ci95[0], 3)} to ${sgn(b.ci95[1], 3)}<br>others ${sgn(b.others_mean, 3)}${b.named ? "<br><b>CI excludes the others'</b>" : ""}`));
+    dot.addEventListener("mouseleave", hideTip); });
+  [lo, 0, hi].forEach((t) => el("text", { x: bx(t), y: 24 + camps.length * 30, "text-anchor": "middle", class: "sub" }, bs, sgn(t, 1)));
+  $("bycamp").replaceChildren(bs);
+}
+
+// ------------------------------------------------------------------- V1 ----
+let drillCamp = null;
+function v1Cells() { return D.v1[`${$("v1cond").value}/${$("v1score").value}`] || []; }
+function renderV1() {
+  const cells = v1Cells(), camps = D.meta.camps, by = {};
+  cells.forEach((c) => by[c.outlet + "|" + c.camp] = c);
+  const outlets = [...D.outlets].sort((a, b) => D.meta.publishers.indexOf(a.publisher) - D.meta.publishers.indexOf(b.publisher) || a.code.localeCompare(b.code));
+  const cw = 70, rh = 26, left = 190, top = 30, maxN = Math.max(1, ...cells.map((c) => c.n_articles));
+  const groups = []; outlets.forEach((o) => { if (!groups.length || groups.at(-1).p !== o.publisher) groups.push({ p: o.publisher, os: [] }); groups.at(-1).os.push(o); });
+  const H = top + outlets.length * rh + groups.length * 18, s = svg(left + camps.length * cw + 10, H);
+  hatchDefs(s);
+  camps.forEach((c, j) => { const t = el("text", { x: left + j * cw + cw / 2, y: 18, "text-anchor": "middle", style: "cursor:pointer;font-weight:600" }, s, c + " camp");
+    t.addEventListener("click", () => { drillCamp = c; renderDrill(); }); });
+  let y = top;
+  groups.forEach((g) => { el("text", { x: 0, y: y + 12, class: "sub", style: "font-weight:600" }, s, g.p); y += 18;
+    g.os.forEach((o) => {
+      el("text", { x: 10, y: y + rh / 2 + 4 }, s, `${o.name} (${o.code})`);
+      camps.forEach((c, j) => { const d = by[o.code + "|" + c], cx = left + j * cw + cw / 2, cy = y + rh / 2;
+        if (!d || !d.shown) { el("text", { x: cx, y: cy + 4, "text-anchor": "middle", class: "sub" }, s, "—"); return; }
+        const side = 6 + 14 * Math.sqrt(d.n_articles / maxN), r = el("rect", { x: cx - side / 2, y: cy - side / 2, width: side, height: side, rx: 2, fill: divColour(d.value) }, s);
+        if (d.hatched) el("rect", { x: cx - side / 2, y: cy - side / 2, width: side, height: side, rx: 2, fill: "url(#hatch)", "pointer-events": "none" }, s);
+        r.addEventListener("mousemove", (e) => showTip(e, `<b>${esc(o.name)}</b> · ${c} camp<br>centred ${sgn(d.value)} (score ${fmt(d.score)}, all-outlet mean ${fmt(d.camp_mean)})<br>90 % CI ${d.ci90 ? sgn(d.ci90[0]) + " to " + sgn(d.ci90[1]) : "—"}<br>${d.n_articles} articles`));
+        r.addEventListener("mouseleave", hideTip); });
+      y += rh; }); });
+  $("v1").replaceChildren(s);
+  const steps = [-1, -0.5, 0, 0.5, 1].map((t) => t * LIMIT);
+  $("v1legend").innerHTML = steps.map((v) => `<span><span class="sw" style="background:${divColour(v)}"></span>${sgn(v, 1)}</span>`).join("")
+    + `<span><span class="sw" style="background:repeating-linear-gradient(45deg,var(--hatch) 0 2px,transparent 2px 5px)"></span>90 % CI includes 0</span><span>fixed scale ±${LIMIT}</span>`;
+  if (drillCamp) renderDrill();
+}
+function renderDrill() {
+  const cells = v1Cells().filter((c) => c.camp === drillCamp && c.shown && c.ci90).sort((a, b) => a.value - b.value);
+  $("drilltitle").textContent = `Drill-down · ${drillCamp} camp (${$("v1cond").value}, ${$("v1score").value})`;
+  if (!cells.length) { $("drill").textContent = "No outlet with 3 articles or more."; return; }
+  const w = 440, rh = 20, s = svg(w, 30 + cells.length * rh), lo = Math.min(-LIMIT, ...cells.map((c) => c.ci90[0])), hi = Math.max(LIMIT, ...cells.map((c) => c.ci90[1]));
+  const x = (v) => 70 + (v - lo) / (hi - lo) * (w - 90);
+  el("line", { x1: x(0), x2: x(0), y1: 0, y2: cells.length * rh + 6, class: "axis" }, s);
+  cells.forEach((c, i) => { const y = 12 + i * rh;
+    el("text", { x: 0, y: y + 4 }, s, c.outlet);
+    el("line", { x1: x(c.ci90[0]), x2: x(c.ci90[1]), y1: y, y2: y, stroke: css("--text-2"), "stroke-width": 2 }, s);
+    const dot = el("circle", { cx: x(c.value), cy: y, r: 5, fill: divColour(c.value), stroke: css("--text"), "stroke-width": 1 }, s);
+    dot.addEventListener("mousemove", (e) => showTip(e, `${c.outlet}: ${sgn(c.value)} [${sgn(c.ci90[0])}, ${sgn(c.ci90[1])}], ${c.n_articles} articles`)); dot.addEventListener("mouseleave", hideTip); });
+  [lo, 0, hi].forEach((t) => el("text", { x: x(t), y: cells.length * rh + 22, "text-anchor": "middle", class: "sub" }, s, sgn(t, 1)));
+  $("drill").replaceChildren(s);
+}
+
+// ------------------------------------------------------------------- V2 ----
+const SHAPES = ["circle", "square", "diamond", "triangle", "cross", "star"];
+function shape(s, kind, cx, cy, r, fill) {
+  const pts = { diamond: [[0, -r], [r, 0], [0, r], [-r, 0]], triangle: [[0, -r], [r, r * .8], [-r, r * .8]],
+    star: [...Array(10)].map((_, i) => { const a = Math.PI / 5 * i - Math.PI / 2, q = i % 2 ? r / 2 : r; return [q * Math.cos(a), q * Math.sin(a)]; }),
+    cross: [[-r / 3, -r], [r / 3, -r], [r / 3, -r / 3], [r, -r / 3], [r, r / 3], [r / 3, r / 3], [r / 3, r], [-r / 3, r], [-r / 3, r / 3], [-r, r / 3], [-r, -r / 3], [-r / 3, -r / 3]] };
+  if (kind === "circle") return el("circle", { cx, cy, r, fill }, s);
+  if (kind === "square") return el("rect", { x: cx - r, y: cy - r, width: 2 * r, height: 2 * r, fill }, s);
+  return el("polygon", { points: pts[kind].map(([a, b]) => `${cx + a},${cy + b}`).join(" "), fill }, s);
+}
+function renderV2() {
+  const P = (D.v2[$("v1cond").value] || []).filter((p) => p.y_tone_gap !== null && p.x_yes_share !== null);
+  const w = 640, h = 380, p = 50, s = svg(w, h);
+  const xl = [Math.min(...P.map((d) => d.x_yes_share)) - 0.03, Math.max(...P.map((d) => d.x_yes_share)) + 0.03];
+  const ya = Math.max(0.2, ...P.map((d) => Math.abs(d.y_tone_gap))) * 1.1;
+  const x = (v) => p + (v - xl[0]) / (xl[1] - xl[0]) * (w - 2 * p), y = (v) => h / 2 - v / ya * (h / 2 - p);
+  el("line", { x1: p, x2: w - p, y1: y(0), y2: y(0), class: "axis" }, s);
+  el("text", { x: w / 2, y: h - 8, "text-anchor": "middle", class: "sub" }, s, "yes camp's share of yes+no mentions");
+  el("text", { x: 12, y: h / 2, transform: `rotate(-90 12 ${h / 2})`, "text-anchor": "middle", class: "sub" }, s, "tone gap, yes − no (centred)");
+  [xl[0], (xl[0] + xl[1]) / 2, xl[1]].forEach((t) => el("text", { x: x(t), y: h - p + 16, "text-anchor": "middle", class: "sub" }, s, (100 * t).toFixed(0) + " %"));
+  [-ya, 0, ya].forEach((t) => el("text", { x: p - 6, y: y(t) + 4, "text-anchor": "end", class: "sub" }, s, sgn(t, 1)));
+  P.forEach((d) => { const k = SHAPES[D.meta.publishers.indexOf(d.publisher)] || "circle";
+    const m = shape(s, k, x(d.x_yes_share), y(d.y_tone_gap), 6, css("--text-2"));
+    el("text", { x: x(d.x_yes_share) + 8, y: y(d.y_tone_gap) + 4, class: "sub" }, s, d.outlet);
+    m.addEventListener("mousemove", (e) => showTip(e, `<b>${d.outlet}</b> (${d.publisher})<br>yes share ${fmt(100 * d.x_yes_share, 1)} % of ${d.mentions_yes_no} mentions<br>tone gap ${sgn(d.y_tone_gap)}`));
+    m.addEventListener("mouseleave", hideTip); });
+  $("v2").replaceChildren(s);
+  const leg = document.createElement("div"); leg.className = "legend";
+  leg.innerHTML = D.meta.publishers.map((pb, i) => `<span>${["●", "■", "◆", "▲", "✚", "★"][i]} ${pb}</span>`).join("");
+  $("v2").appendChild(leg);
+}
+
+// ------------------------------------------------------------ explorer -----
+let shown = 50;
+function labPill(c) {
+  if (!c) return `<span class="pill muted">·</span>`;
+  if (c.label === null) return `<span class="pill" title="${esc(c.error)}" style="outline:1px dashed var(--neg)">✕</span>`;
+  if (c.label === "n/a") return `<span class="pill muted">n/a</span>`;
+  return `<span class="pill" style="background:${divColour(c.label * LIMIT / 2)}">${sgn(c.label, 0)}</span>`;
+}
+function renderPairs() {
+  const fo = $("fout").value, fc = $("fcamp").value, fe = $("fent").value.toLowerCase();
+  const rows = D.pairs.filter((r) => (!fo || r.outlet === fo) && (!fc || r.camp === fc) && (!fe || (r.label || "").toLowerCase().includes(fe)));
+  $("fcount").textContent = `${rows.length} pairs`;
+  const M = D.meta.models;
+  $("pairs").tHead.innerHTML = `<tr><th>outlet</th><th>entity</th><th>camp</th>${M.map((m) => `<th>${m}<br><span class="muted">u / m</span></th>`).join("")}
+    <th class="num">u med</th><th class="num">m med</th><th class="num">Δ</th><th>article and quotes</th></tr>`;
+  $("pairs").tBodies[0].innerHTML = rows.slice(0, shown).map((r) => {
+    const cu = r.calls.unmasked || {}, cm = r.calls.masked || {};
+    const det = ["unmasked", "masked"].map((cond) => M.map((m) => { const c = (r.calls[cond] || {})[m]; if (!c) return "";
+      return `<div><b>${cond} · ${m}</b> ${labPill(c)} <span class="muted">${(c.cues || []).join(", ")}${c.error ? " · " + esc(c.error) : ""}</span>${(c.quotes || []).map((q) => `<blockquote>${esc(q)}</blockquote>`).join("")}</div>`; }).join("")).join("");
+    return `<tr><td>${r.outlet}</td><td>${esc(r.label)}<br><span class="muted">${r.kind || ""}</span></td><td>${r.camp}</td>
+      ${M.map((m) => `<td>${labPill(cu[m])} ${labPill(cm[m])}</td>`).join("")}
+      <td class="num">${fmt(r.u_median, 1)}</td><td class="num">${fmt(r.m_median, 1)}</td><td class="num">${sgn(r.delta_median, 1)}</td>
+      <td><details><summary>${esc(r.head)}${r.spread >= 2 ? ` <b>· spread ${r.spread}</b>` : ""}</summary>${det}${r.m_leak_count ? `<div class="muted">leak_count ${r.m_leak_count}</div>` : ""}</details></td></tr>`;
+  }).join("");
+  $("more").style.display = rows.length > shown ? "" : "none";
+}
+
+// ------------------------------------------------------------ per outlet ---
+const PO_CAMPS = { yes: "--c-yes", no: "--c-no", neutral: "--c-neutral" };
+function renderPerOutlet() {
+  const code = $("poOutlet").value, cond = $("poCond").value, withNone = $("poNone").checked;
+  const rows = (D.per_outlet[cond] || []).filter((r) => r.outlet === code && (withNone || r.camp in PO_CAMPS));
+  $("poCount").textContent = `${rows.length} entities`;
+  const w = 1000, pad = 40, axisY = 0, r = (n) => 3 + 2.2 * Math.sqrt(n);
+  const x = (v) => pad + (v + 2) / 4 * (w - 2 * pad);
+  // Beeswarm: place each point at the smallest |dy| that does not overlap one already placed.
+  const placed = [], sorted = [...rows].sort((a, b) => b.n_articles - a.n_articles);
+  for (const d of sorted) {
+    const cx = x(d.score), rad = r(d.n_articles);
+    for (let k = 0; k < 400; k++) {
+      const dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 2;
+      if (placed.every((p) => Math.hypot(p.cx - cx, p.dy - dy) >= p.rad + rad + 1)) { placed.push({ d, cx, dy, rad }); break; }
+    }
+  }
+  const half = Math.max(40, ...placed.map((p) => Math.abs(p.dy) + p.rad)) + 8, h = 2 * half + 60;
+  const s = svg(w, h), mid = half + 10;
+  for (let t = -2; t <= 2; t++) {
+    el("line", { x1: x(t), x2: x(t), y1: 10, y2: mid + half, class: "axis", "stroke-dasharray": t ? "2 4" : "" }, s);
+    el("text", { x: x(t), y: mid + half + 16, "text-anchor": "middle", class: "sub" }, s, (t > 0 ? "+" : "") + t);
+  }
+  el("text", { x: x(-2), y: mid + half + 34, class: "sub" }, s, "← depicted negatively");
+  el("text", { x: x(2), y: mid + half + 34, "text-anchor": "end", class: "sub" }, s, "depicted positively →");
+  // Camp means.
+  for (const [camp, v] of Object.entries(PO_CAMPS)) {
+    const g = rows.filter((r) => r.camp === camp); if (!g.length) continue;
+    const m = g.reduce((a, b) => a + b.score, 0) / g.length;
+    el("line", { x1: x(m), x2: x(m), y1: mid + half - 6, y2: mid + half + 4, stroke: css(v), "stroke-width": 3 }, s);
+  }
+  const label = el("text", { class: "sub", style: "font-weight:600;pointer-events:none", "text-anchor": "middle" }, null);
+  for (const p of placed) {
+    const camp = p.d.camp in PO_CAMPS ? p.d.camp : null, col = camp ? css(PO_CAMPS[camp]) : css("--c-neutral");
+    const c = el("circle", { cx: p.cx, cy: mid + p.dy, r: p.rad, fill: camp ? col : "none", stroke: camp ? css("--surface") : col,
+      "stroke-width": camp ? 1 : 1.5, "fill-opacity": 0.85, "pointer-events": "all", style: "cursor:pointer" }, s);
+    c.addEventListener("mousemove", (e) => {
+      c.setAttribute("stroke", css("--text")); c.setAttribute("stroke-width", 2);
+      label.textContent = p.d.label; label.setAttribute("x", p.cx); label.setAttribute("y", mid + p.dy - p.rad - 5); label.style.fill = css("--text");
+      s.appendChild(label);
+      showTip(e, `<b>${esc(p.d.label)}</b>${p.d.kind ? `<br>${p.d.kind}` : ""}<br>camp: ${p.d.camp}<br>score ${sgn(p.d.score)} over ${p.d.n_articles} article${p.d.n_articles > 1 ? "s" : ""}`);
+    });
+    c.addEventListener("mouseleave", () => { hideTip(); label.remove();
+      c.setAttribute("stroke", camp ? css("--surface") : col); c.setAttribute("stroke-width", camp ? 1 : 1.5); });
+  }
+  $("po").replaceChildren(s);
+  const n = (c) => rows.filter((r) => r.camp === c).length;
+  $("poLegend").innerHTML = [["yes", "yes"], ["no", "no"], ["neutral", "neutral"]].map(([c, t]) =>
+    `<span><span class="sw" style="background:var(--c-${c});border-radius:50%"></span>${t} camp (${n(c)})</span>`).join("")
+    + (withNone ? `<span><span class="sw" style="border:1.5px solid var(--c-neutral);background:none;border-radius:50%"></span>without a camp (${rows.filter((r) => !(r.camp in PO_CAMPS)).length})</span>` : "")
+    + `<span>ticks: camp means</span>`;
+}
+
+function showTab(name) {
+  document.querySelectorAll("nav.tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name));
+  $("tab-overview").hidden = name !== "overview"; $("tab-outlet").hidden = name !== "outlet";
+  if (name === "outlet") renderPerOutlet();
+  try { localStorage.setItem("toneTab", name); } catch (e) { /* storage unavailable */ }
+}
+
+// ---------------------------------------------------------------- boot -----
+fetch("data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+  D = d; LIMIT = d.meta.colour_limit || 1;
+  const g = d.diagnostics.go;
+  $("meta").textContent = `A-631 (Begrenzungsinitiative), German articles · models ${d.meta.models.join(", ")} · codebook ${d.meta.codebook_sha.slice(0, 12)} · generated ${d.meta.generated}`;
+  $("banner").innerHTML = `<div class="banner">${d.meta.exploratory
+    ? `<b>Exploratory.</b> The pre-set bars failed (agreement ${g.agreement_bar ? "passes" : "fails"}, name-effect slope ${g.slope_bar ? "passes" : "fails"}): tone does not weight the graph.`
+    : "The agreement and name-effect bars pass."} No human annotators: three agreeing models may share a bias. A gap between outlets is a difference in depiction, never evidence of intent or influence.</div>`;
+  $("v1score").innerHTML = d.meta.scores.map((s) => `<option>${s}</option>`).join("");
+  $("fout").innerHTML += d.outlets.map((o) => `<option value="${o.code}">${esc(o.name)}</option>`).join("");
+  $("fcamp").innerHTML += [...new Set(d.pairs.map((p) => p.camp))].sort().map((c) => `<option>${c}</option>`).join("");
+  renderInstrument(); renderV1(); renderV2(); renderPairs();
+  const byCount = {}; (d.per_outlet.unmasked || []).forEach((r) => byCount[r.outlet] = (byCount[r.outlet] || 0) + 1);
+  $("poOutlet").innerHTML = d.outlets.map((o) => `<option value="${o.code}">${esc(o.name)} (${byCount[o.code] || 0})</option>`).join("");
+  ["poOutlet", "poCond", "poNone"].forEach((id) => $(id).onchange = renderPerOutlet);
+  document.querySelectorAll("nav.tabs button").forEach((b) => b.onclick = () => showTab(b.dataset.tab));
+  let saved = null; try { saved = localStorage.getItem("toneTab"); } catch (e) { /* storage unavailable */ }
+  showTab(saved === "outlet" ? "outlet" : "overview");
+  $("v1cond").onchange = () => { renderV1(); renderV2(); }; $("v1score").onchange = renderV1;
+  ["fout", "fcamp"].forEach((id) => $(id).onchange = () => { shown = 50; renderPairs(); });
+  $("fent").oninput = () => { shown = 50; renderPairs(); };
+  $("more").onclick = () => { shown += 50; renderPairs(); };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { renderInstrument(); renderV1(); renderV2(); renderPairs(); renderPerOutlet(); });
+}).catch((e) => { $("meta").textContent = "Could not load /data.json (" + e.message + "). Run scripts/11_serve_tone_viz.py."; });
+</script>
+</body>
+</html>

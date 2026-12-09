@@ -1,0 +1,622 @@
+entity,camp,source
+O:allianz für die bilateralen,none,unassigned
+O:arbeitsamt,none,unassigned
+O:aussenpolitischen kommission,none,unassigned
+O:aussenpolitischen kommission der kleinen kammer,none,unassigned
+O:avenir 50plus,none,unassigned
+O:bak economics,none,unassigned
+O:bgi,none,unassigned
+O:bildungsdepartementes,none,unassigned
+O:blick tv,none,unassigned
+O:cvp die mitte aarau regio,none,unassigned
+O:dienststelle für statistik,none,unassigned
+O:europe economics,none,unassigned
+O:fabbrica di zurigo,none,unassigned
+O:fdp toggenburg,none,unassigned
+O:filtex ag,none,unassigned
+O:fög,none,unassigned
+O:gemeinderat,none,unassigned
+O:gemeinderatsparole,none,unassigned
+O:gewerkschaft,none,unassigned
+O:gewerkschaften,none,unassigned
+O:gewerkschaftsverbund arbeit aargau,none,unassigned
+O:giezendanner transporte ag,none,unassigned
+O:grosser rat,none,unassigned
+O:handwerkskammern,none,unassigned
+O:heimatschutzes,none,unassigned
+O:heimatschutzes st. gallen/appenzell innerrhoden,none,unassigned
+O:ihk st.gallen appenzell,none,unassigned
+O:ihz,none,unassigned
+O:industrie und handelskammer,none,unassigned
+O:inside paradeplatz,none,unassigned
+O:jcvp,none,unassigned
+O:jglp st. gallen,none,unassigned
+O:jsvp,none,unassigned
+O:kmu und gewerbeverband kanton luzern,none,unassigned
+O:knecht brugg holding ag,none,unassigned
+O:knecht mühle,none,unassigned
+O:landgasthof sonne,none,unassigned
+O:nebs ostschweiz,none,unassigned
+O:nordwestschweizer regierungskonferenz,none,unassigned
+O:oberaargauer jugendparlament,none,unassigned
+O:peka metall ag,none,unassigned
+O:rav,none,unassigned
+O:regierungsrates,none,unassigned
+O:rod,none,unassigned
+O:schurter holding ag,none,unassigned
+O:schweizerische metzgermeisterverband,none,unassigned
+O:sp frauen aargau,none,unassigned
+O:spital rorschach,none,unassigned
+O:staatsrat,none,unassigned
+O:stadtparlament,none,unassigned
+O:stadtpolizei lausanne,none,unassigned
+O:stiftung für bürgerliche politik,none,unassigned
+O:stiftung für landschaftsschutz,none,unassigned
+O:stimmvolk,none,unassigned
+O:svp aargau,none,unassigned
+O:svp stadt bern,none,unassigned
+O:tessiner regierung,none,unassigned
+O:tessiner statistikamtes,none,unassigned
+O:verband der schweizerischen kantonalbanken,none,unassigned
+O:vereint,none,unassigned
+O:volkswirtschaftsdepartements,none,unassigned
+O:zentralen arbeitsmarkt kontrolle,none,unassigned
+O:zentralen arbeitsmarkt kontrolle (zak),none,unassigned
+P:adrian junker,none,unassigned
+P:adrian vögele,none,unassigned
+P:albert hugenmatter,none,unassigned
+P:aliénor nina burghartz,none,unassigned
+P:andi brunner,none,unassigned
+P:andrea gehri,none,unassigned
+P:andrea sommer,none,unassigned
+P:andy honegger,none,unassigned
+P:anne käthi kremer,none,unassigned
+P:arthur zwyssig,none,unassigned
+P:birgit wyss,none,unassigned
+P:bruno fischbacher,none,unassigned
+P:bruno jans,none,unassigned
+P:bruno nett,none,unassigned
+P:cedric gmür,none,unassigned
+P:cedric röschli,none,unassigned
+P:chiara alt,none,unassigned
+P:christa vögeli,none,unassigned
+P:cristian cardoso,none,unassigned
+P:céline huber,none,unassigned
+P:daniel knecht,none,unassigned
+P:daniel maerki,none,unassigned
+P:daniel sager,none,unassigned
+P:daniel trüssel,none,unassigned
+P:david schärer,none,unassigned
+P:dieter dubach,none,unassigned
+P:dori tarelli,none,unassigned
+P:doris knoflach,none,unassigned
+P:elias meyer,none,unassigned
+P:elisabeth sauter frey,none,unassigned
+P:emanuel waeber,none,unassigned
+P:ernst dittmar,none,unassigned
+P:esther suppiger,none,unassigned
+P:felix schönle,none,unassigned
+P:florian bachmann,none,unassigned
+P:francesca rossi,none,unassigned
+P:fredy lüchinger,none,unassigned
+P:fredy oettli,none,unassigned
+P:gaia restivo,none,unassigned
+P:gaudenz wacker,none,unassigned
+P:georg lutz,none,unassigned
+P:giangiorgio gargantini,none,unassigned
+P:gido m. karges,none,unassigned
+P:guido balmer,none,unassigned
+P:guido waldispühl,none,unassigned
+P:hannes müller,none,unassigned
+P:hans peter weber,none,unassigned
+P:hansruedi kurmann,none,unassigned
+P:hansruedi täschler,none,unassigned
+P:heinz stoehr,none,unassigned
+P:heinz thommen,none,unassigned
+P:hugo e. götz,none,unassigned
+P:hugo vonlaufen,none,unassigned
+P:inge lichtsteiner,none,unassigned
+P:jan atteslander,none,unassigned
+P:jan keller berg,none,unassigned
+P:josef danielli,none,unassigned
+P:josef gradwohl,none,unassigned
+P:jános heé,none,unassigned
+P:jérôme martinu,none,unassigned
+P:jörg ilg,none,unassigned
+P:jürg w.lanz,none,unassigned
+P:kari kälin,none,unassigned
+P:karin bert schi,none,unassigned
+P:karin bertschi,none,unassigned
+P:karl rietmann,none,unassigned
+P:klaus odermatt geyger,none,unassigned
+P:klemens furrer,none,unassigned
+P:ladina frey,none,unassigned
+P:liz jucker,none,unassigned
+P:lorenz dreyer,none,unassigned
+P:lukas golder,none,unassigned
+P:marcel rohrer,none,unassigned
+P:marco hanhart,none,unassigned
+P:marco meroni,none,unassigned
+P:maria rueda maurer,none,unassigned
+P:mario carnevale,none,unassigned
+P:markus winterberger,none,unassigned
+P:martin arnold,none,unassigned
+P:mathias küng,none,unassigned
+P:michael arnold,none,unassigned
+P:michael lauper,none,unassigned
+P:michael schoenenberger,none,unassigned
+P:michael wiesner,none,unassigned
+P:mike stauner,none,unassigned
+P:milli54,none,unassigned
+P:máximo líder,none,unassigned
+P:nathalie ramel,none,unassigned
+P:oliver wick,none,unassigned
+P:oskar b. camenzind,none,unassigned
+P:othmar von matt,none,unassigned
+P:patrik frik,none,unassigned
+P:patrik planzer,none,unassigned
+P:peter aufdermauer,none,unassigned
+P:peter beyer,none,unassigned
+P:peter feller,none,unassigned
+P:peter sphler,none,unassigned
+P:petros mavromichalis,none,unassigned
+P:philippe rossier,none,unassigned
+P:pius müller,none,unassigned
+P:reto föllmi,none,unassigned
+P:reto schmidt,none,unassigned
+P:rimoldi,none,unassigned
+P:roland müller aebi,none,unassigned
+P:roman meyer,none,unassigned
+P:ronald wild,none,unassigned
+P:sandra ardizzone,none,unassigned
+P:sandro senn,none,unassigned
+P:sepp doppmann,none,unassigned
+P:sepp geisseler,none,unassigned
+P:shitsetsang,none,unassigned
+P:silvan gisler,none,unassigned
+P:silvio bonzanigo,none,unassigned
+P:stefan hänggi,none,unassigned
+P:susi meer,none,unassigned
+P:sven thomann,none,unassigned
+P:thomas bösch,none,unassigned
+P:thomas stucki,none,unassigned
+P:till burckhardt,none,unassigned
+P:till burgherr,none,unassigned
+P:tino waldmann,none,unassigned
+P:tobias gafafer,none,unassigned
+P:toni lenz,none,unassigned
+P:ueli fisch,none,unassigned
+P:ueli stückelberger,none,unassigned
+P:urs hemm,none,unassigned
+P:urs salvisberg,none,unassigned
+P:ursina schaede,none,unassigned
+P:vreni müllener,none,unassigned
+P:walter brunner,none,unassigned
+P:walter gartenmann,none,unassigned
+P:walter meier,none,unassigned
+P:walter neuenschwander,none,unassigned
+P:werner streich,none,unassigned
+P:willi schwarz,none,unassigned
+P:ximena florez,none,unassigned
+P:zum beispiel,none,unassigned
+Q1005448,none,unassigned
+Q1005466,none,unassigned
+Q1005485,none,unassigned
+Q1005498,none,unassigned
+Q100728218,none,unassigned
+Q1010409,none,unassigned
+Q101360018,none,unassigned
+Q101529032,none,unassigned
+Q101882119,none,unassigned
+Q1029622,no,wikidata_p102
+Q104819347,none,unassigned
+Q105074295,none,unassigned
+Q105306020,none,unassigned
+Q105353,none,unassigned
+Q1055449,none,unassigned
+Q1065,none,unassigned
+Q10701291,none,unassigned
+Q1071031,none,unassigned
+Q107588349,none,unassigned
+Q1078215,none,unassigned
+Q1083152,none,unassigned
+Q108321875,none,unassigned
+Q108697784,none,unassigned
+Q1096889,no,wikidata_p102
+Q110391306,none,unassigned
+Q110830552,none,unassigned
+Q111342310,no,wikidata_p102
+Q11148,none,unassigned
+Q112132620,none,unassigned
+Q112403055,none,unassigned
+Q112817078,none,unassigned
+Q113156723,none,unassigned
+Q113769306,none,unassigned
+Q113775575,none,unassigned
+Q113777200,none,unassigned
+Q114794,none,unassigned
+Q115215758,no,wikidata_p102
+Q115442,no,wikidata_p102
+Q115483,none,unassigned
+Q115540,no,wikidata_p102
+Q115614,yes,wikidata_p102
+Q115736026,none,unassigned
+Q115793335,none,unassigned
+Q115881,no,wikidata_p102
+Q115895,none,unassigned
+Q116541,none,unassigned
+Q116886,none,unassigned
+Q116891,yes,wikidata_p102
+Q116923,no,wikidata_p102
+Q1169710,none,unassigned
+Q117007,none,unassigned
+Q117039,no,wikidata_p102
+Q117254,no,wikidata_p102
+Q117269,none,unassigned
+Q117289,none,unassigned
+Q117845,no,wikidata_p102
+Q117904,no,wikidata_p102
+Q118078,none,unassigned
+Q118349,yes,wikidata_p102
+Q118359,no,wikidata_p102
+Q118502,yes,wikidata_p102
+Q118535,no,wikidata_p102
+Q118541,yes,wikidata_p102
+Q118558,yes,wikidata_p102
+Q118814616,none,unassigned
+Q119388,yes,wikidata_p102
+Q119406,no,wikidata_p102
+Q119410,yes,wikidata_p102
+Q11942,none,unassigned
+Q119424,yes,wikidata_p102
+Q119440,no,wikidata_p102
+Q119816,yes,wikidata_p102
+Q120013,no,wikidata_p102
+Q120689,no,wikidata_p102
+Q120724,no,wikidata_p102
+Q120883,yes,wikidata_p102
+Q120917,no,wikidata_p102
+Q121160,yes,wikidata_p102
+Q121170,no,wikidata_p102
+Q121470,no,wikidata_p102
+Q121853,no,wikidata_p102
+Q121862,yes,wikidata_p102
+Q122432328,none,unassigned
+Q122432331,none,unassigned
+Q122842,no,wikidata_p102
+Q122853108,none,unassigned
+Q122991,no,wikidata_p102
+Q123165436,no,wikidata_p102
+Q123485381,yes,wikidata_p102
+Q123857,yes,wikidata_p102
+Q123979,yes,wikidata_p102
+Q124382405,none,unassigned
+Q1251273,none,unassigned
+Q1254802,none,unassigned
+Q126368845,none,unassigned
+Q1283628,none,unassigned
+Q12908,none,unassigned
+Q130444012,none,unassigned
+Q1307140,no,wikidata_p102
+Q1307186,no,wikidata_p102
+Q130787916,none,unassigned
+Q1307956,none,unassigned
+Q1310225,none,unassigned
+Q131316265,none,unassigned
+Q131755819,none,unassigned
+Q131774478,none,unassigned
+Q131938303,no,wikidata_p102
+Q131939858,none,unassigned
+Q132104032,none,unassigned
+Q132473299,none,unassigned
+Q132916940,none,unassigned
+Q133325434,none,unassigned
+Q133354077,none,unassigned
+Q133511387,none,unassigned
+Q133566402,none,unassigned
+Q133687037,none,unassigned
+Q1339621,none,unassigned
+Q1347268,yes,wikidata_p102
+Q1351504,no,wikidata_p102
+Q135415634,none,unassigned
+Q1358187,no,wikidata_p102
+Q136640509,none,unassigned
+Q137109267,none,unassigned
+Q137289544,none,unassigned
+Q1376496,none,unassigned
+Q1386196,none,unassigned
+Q1387808,no,wikidata_p102
+Q138870238,none,unassigned
+Q1390577,none,unassigned
+Q139217256,none,unassigned
+Q139274240,none,unassigned
+Q139343774,none,unassigned
+Q139542012,none,unassigned
+Q1407844,none,unassigned
+Q1412012,none,unassigned
+Q141621969,yes,wikidata_p102
+Q1416853,no,wikidata_p102
+Q1417673,yes,wikidata_p102
+Q1421083,none,unassigned
+Q1431512,none,unassigned
+Q1441462,none,unassigned
+Q1441972,none,unassigned
+Q1469738,none,unassigned
+Q14774144,none,unassigned
+Q1486902,yes,wikidata_p102
+Q1516515,no,wikidata_p102
+Q151768,no,swissvotes
+Q1518827,none,unassigned
+Q1520507,none,unassigned
+Q152503,none,unassigned
+Q15430694,none,unassigned
+Q1544556,none,unassigned
+Q15449744,none,unassigned
+Q15453089,none,unassigned
+Q156776,none,unassigned
+Q15783678,no,wikidata_p102
+Q15790137,none,unassigned
+Q15805663,yes,wikidata_p102
+Q15812211,none,unassigned
+Q15814933,none,unassigned
+Q15819575,no,wikidata_p102
+Q1582824,none,unassigned
+Q15846878,none,unassigned
+Q15857615,none,unassigned
+Q1633003,none,unassigned
+Q163938,none,unassigned
+Q16572,none,unassigned
+Q166546,none,unassigned
+Q1684758,none,unassigned
+Q169339,none,unassigned
+Q16937712,none,unassigned
+Q16937946,none,unassigned
+Q1713344,none,unassigned
+Q1718872,none,unassigned
+Q1728095,none,unassigned
+Q1728461,none,unassigned
+Q17305571,yes,wikidata_p102
+Q1735237,none,unassigned
+Q1758245,none,unassigned
+Q1791686,none,unassigned
+Q18020671,no,wikidata_p102
+Q1805272,none,unassigned
+Q180589,none,unassigned
+Q18630717,no,wikidata_p102
+Q1883801,yes,wikidata_p102
+Q189671,none,unassigned
+Q1901812,no,wikidata_p102
+Q190944,none,unassigned
+Q1913329,none,unassigned
+Q193199,none,unassigned
+Q1933122,yes,wikidata_p102
+Q20012632,no,swissvotes
+Q202638,no,swissvotes
+Q203640,none,unassigned
+Q2038696,no,wikidata_p102
+Q206702,none,unassigned
+Q2074000,no,wikidata_p102
+Q21170951,yes,wikidata_p102
+Q21180030,yes,wikidata_p102
+Q21180065,yes,wikidata_p102
+Q21180915,yes,wikidata_p102
+Q212646,none,unassigned
+Q21268698,yes,wikidata_p102
+Q21269511,yes,wikidata_p102
+Q212855,none,unassigned
+Q21294488,yes,wikidata_p102
+Q21294587,yes,wikidata_p102
+Q21294613,yes,wikidata_p102
+Q21294826,yes,wikidata_p102
+Q2138172,none,unassigned
+Q2140410,none,unassigned
+Q214564,none,unassigned
+Q2153257,none,unassigned
+Q21693665,no,wikidata_p102
+Q217659,none,unassigned
+Q2221105,yes,wikidata_p102
+Q22211598,no,wikidata_p102
+Q2256552,none,unassigned
+Q2256616,no,swissvotes
+Q2256617,neutral,swissvotes
+Q2256649,none,unassigned
+Q22686,none,unassigned
+Q22928799,none,unassigned
+Q23020257,none,unassigned
+Q2302165,none,unassigned
+Q23059253,no,wikidata_p102
+Q23060196,no,wikidata_p102
+Q2325276,none,unassigned
+Q233479,none,unassigned
+Q23498127,none,unassigned
+Q2431095,no,wikidata_p102
+Q24706368,no,wikidata_p102
+Q2543985,no,wikidata_p102
+Q2545052,no,wikidata_p102
+Q2563203,none,unassigned
+Q2605554,none,unassigned
+Q266280,none,unassigned
+Q26697099,none,unassigned
+Q269300,none,unassigned
+Q27468237,no,wikidata_p102
+Q275490,no,wikidata_p102
+Q27642858,no,wikidata_p102
+Q281001,none,unassigned
+Q285453,none,unassigned
+Q28736419,yes,wikidata_p102
+Q28846129,yes,wikidata_p102
+Q29048674,none,unassigned
+Q30068931,none,unassigned
+Q30075761,none,unassigned
+Q301273,none,unassigned
+Q301609,none,unassigned
+Q30256532,none,unassigned
+Q30319197,no,wikidata_p102
+Q303745,no,swissvotes
+Q309084,none,unassigned
+Q30917,no,manual
+Q3109740,none,unassigned
+Q317555,none,unassigned
+Q31841186,none,unassigned
+Q3205768,none,unassigned
+Q324555,none,unassigned
+Q3295867,none,unassigned
+Q33121237,none,unassigned
+Q332844,none,unassigned
+Q3349627,none,unassigned
+Q3416973,none,unassigned
+Q353975,yes,swissvotes
+Q355,none,unassigned
+Q356534,none,unassigned
+Q360337,none,unassigned
+Q361776,none,unassigned
+Q364949,none,unassigned
+Q369347,none,unassigned
+Q37160210,none,unassigned
+Q372608,none,unassigned
+Q372657,none,unassigned
+Q376619,none,unassigned
+Q380063,no,wikidata_p102
+Q385258,yes,swissvotes
+Q385302,none,unassigned
+Q39,none,manual
+Q39259,none,unassigned
+Q40025907,none,unassigned
+Q42264623,none,unassigned
+Q42306971,yes,wikidata_p102
+Q432448,none,unassigned
+Q438864,none,unassigned
+Q44455462,none,unassigned
+Q45275,none,unassigned
+Q453009,none,unassigned
+Q458,none,manual
+Q4710873,none,unassigned
+Q47426,none,unassigned
+Q491748,none,unassigned
+Q4951,none,unassigned
+Q497462,yes,wikidata_p102
+Q49762,none,unassigned
+Q499102,no,swissvotes
+Q50134852,none,unassigned
+Q503473,none,unassigned
+Q50359616,no,wikidata_p102
+Q5266289,none,unassigned
+Q52825,none,unassigned
+Q52892396,none,unassigned
+Q5349717,none,unassigned
+Q54078,none,unassigned
+Q545900,no,swissvotes
+Q55503412,none,unassigned
+Q55669433,no,wikidata_p102
+Q55673963,none,unassigned
+Q567460,none,unassigned
+Q57015954,none,unassigned
+Q57400967,none,unassigned
+Q57641,none,unassigned
+Q57661,none,unassigned
+Q57759417,none,unassigned
+Q58206029,none,unassigned
+Q59183972,none,unassigned
+Q59618089,none,unassigned
+Q597394,none,unassigned
+Q605565,none,unassigned
+Q60772,none,unassigned
+Q609037,no,manual
+Q61196213,yes,wikidata_p102
+Q61819807,none,unassigned
+Q62476872,none,unassigned
+Q6279,none,unassigned
+Q64142682,none,unassigned
+Q64617510,yes,wikidata_p102
+Q64689,none,unassigned
+Q65013035,none,unassigned
+Q65122335,none,unassigned
+Q651410,none,unassigned
+Q65176327,none,unassigned
+Q6527,none,unassigned
+Q658945,none,unassigned
+Q658975,none,unassigned
+Q659080,none,unassigned
+Q659461,no,swissvotes
+Q659739,no,swissvotes
+Q661385,no,swissvotes
+Q661834,none,unassigned
+Q664357,none,unassigned
+Q66500771,yes,wikidata_p102
+Q666703,none,unassigned
+Q667718,no,swissvotes
+Q667785,none,unassigned
+Q667836,yes,swissvotes
+Q667868,none,unassigned
+Q668101,none,unassigned
+Q668213,none,unassigned
+Q668944,no,swissvotes
+Q67199743,none,unassigned
+Q6721203,none,unassigned
+Q673308,none,unassigned
+Q673354,none,unassigned
+Q675983,none,unassigned
+Q676078,no,manual
+Q676553,none,unassigned
+Q677683,none,unassigned
+Q677774,yes,wikidata_p102
+Q678586,none,unassigned
+Q680436,none,unassigned
+Q680727,none,unassigned
+Q680738,no,swissvotes
+Q683440,none,unassigned
+Q684719,no,manual
+Q684726,none,unassigned
+Q685596,none,unassigned
+Q693069,none,unassigned
+Q693891,no,swissvotes
+Q694098,none,unassigned
+Q70,none,unassigned
+Q7184,none,unassigned
+Q71934847,yes,wikidata_p102
+Q71957069,no,wikidata_p102
+Q72065036,no,wikidata_p102
+Q73417223,yes,wikidata_p102
+Q73746500,yes,wikidata_p102
+Q73883,no,wikidata_p102
+Q74519,no,wikidata_p102
+Q747059,none,unassigned
+Q76,none,unassigned
+Q76468675,yes,wikidata_p102
+Q77073233,yes,wikidata_p102
+Q77074847,yes,wikidata_p102
+Q7747,none,unassigned
+Q7817,none,unassigned
+Q7825,none,unassigned
+Q78647,none,unassigned
+Q805606,no,wikidata_p102
+Q81230,none,unassigned
+Q813059,no,wikidata_p102
+Q817011,no,wikidata_p102
+Q825146,no,wikidata_p102
+Q830106,none,unassigned
+Q835440,none,unassigned
+Q83835,none,unassigned
+Q84557658,none,unassigned
+Q8682,none,unassigned
+Q86914282,yes,wikidata_p102
+Q870066,yes,wikidata_p102
+Q87933407,none,unassigned
+Q88193,none,unassigned
+Q88556542,none,unassigned
+Q8880,none,unassigned
+Q8889,none,unassigned
+Q8932,none,unassigned
+Q90604858,none,unassigned
+Q917096,none,unassigned
+Q92858740,none,unassigned
+Q950958,none,unassigned
+Q95246477,none,unassigned
+Q95321462,none,unassigned
+Q95337567,none,unassigned
+Q97690631,none,unassigned
+Q98496807,no,swissvotes
+Q98496851,none,unassigned
+Q98508482,yes,wikidata_p102
+Q99373171,none,unassigned
+Q99761052,none,unassigned

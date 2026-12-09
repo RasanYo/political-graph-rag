@@ -1,0 +1,78 @@
+[project]
+name = "mediapos"
+version = "0.1.0"
+description = "Political positioning of Swiss news media from outlet-actor visibility"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.32",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "openpyxl>=3.1.5",
+    "pandas>=3.0.5",
+    "pyarrow>=25.0.1",
+    "anthropic>=2.3.0",
+    "torch>=2.15.0",
+    "gliner>=0.2.29",
+    "spacy>=3.8.18",
+    "de-core-news-lg",
+    "sentencepiece>=0.2.2",
+    "protobuf>=7.36.2",
+    "supabase>=2.34.1",
+    "psycopg[binary]>=3.3.9",
+    "openai>=3.62.2",
+    "krippendorff>=0.9.0",
+    "sentence-transformers>=6.3.0",
+    "scikit-learn>=1.9.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.6",
+    "pytest>=8.0",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mediapos"]
+
+[tool.ruff]
+line-length = 88
+src = ["src", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# This file embeds notebook markdown -- its long lines are prose and table rows,
+# and wrapping them would break the rendered tables.
+"scripts/make_explore_notebook.py" = ["E501"]
+"scripts/make_coverage_notebook.py" = ["E501"]
+"scripts/make_camp_notebook.py" = ["E501"]
+# Prompts must stay byte-exact: they are part of the Haiku cache keys, so rewrapping
+# one would change the key and pay for new answers.
+"src/mediapos/relevance.py" = ["E501"]
+"src/mediapos/ner.py" = ["E501"]
+"src/mediapos/linking.py" = ["E501"]
+# Report printers and plotters: long f-strings and plot calls read better unsplit.
+"scripts/10_tone_diagnostics.py" = ["E501"]
+"scripts/12_tone_figures.py" = ["E501"]
+"scripts/16_relevance_method_test.py" = ["E501"]
+"scripts/23_depiction.py" = ["E501"]
+"scripts/24_depiction_figures.py" = ["E501"]
+
+# No GPU on the dev machine: take torch from the CPU-only index, so a dependency
+# that pulls torch (gliner) does not swap in the multi-GB CUDA build.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+de-core-news-lg = { url = "https://github.com/explosion/spacy-models/releases/download/de_core_news_lg-3.8.0/de_core_news_lg-3.8.0-py3-none-any.whl" }

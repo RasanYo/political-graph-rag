@@ -1,0 +1,712 @@
+{
+  "generated_at": "2026-12-04T12:08:40+00:00",
+  "git_commit": "76ac520ce94bf95dcc355d5e7b44290d5d1b9f00",
+  "script": "scripts/25_vote_coverage_profile.py",
+  "inputs": {
+    "corpus_manifest": "data/out/continuous_pull_manifest.json",
+    "corpus_manifest_sha256": "7989a298f26e7f26135fc4f3ae8fbc9e416f9d2dcce55fa2875081f035b1a405",
+    "parquet_checked": {
+      "2017Q4": "0531e86eac3a7473",
+      "2018Q1": "b1f35cf6c4452279",
+      "2018Q2": "048e6ec6df56f834",
+      "2018Q3": "e4b8ea63524f2005",
+      "2018Q4": "add7e7b050004437",
+      "2019Q1": "b27c862fa4b12f5c",
+      "2019Q2": "a6437f19e176df57",
+      "2019Q3": "d996a70aa063be48",
+      "2019Q4": "b8bfe29622e79ffa",
+      "2020Q1": "0a98abd4d33ba17c",
+      "2020Q2": "e21a6fc72ccbf974",
+      "2020Q3": "03ac163d782183cb",
+      "2020Q4": "577757477a7bf923",
+      "2021Q1": "4727aa3eae5251df",
+      "2021Q2": "a7969aa9eae37285",
+      "2021Q3": "b9b025655fc280b1",
+      "2021Q4": "7145097c7730e815",
+      "2022Q1": "4acdfe01790b7982",
+      "2022Q2": "0bb11dbe3f3887a7",
+      "2022Q3": "436b735531a7ac63",
+      "2022Q4": "571233f5bc5405d1",
+      "2023Q1": "b297225b7d1dc370",
+      "2023Q2": "cf59f8303f4631d4",
+      "2023Q3": "5363f9dc0b99aa6e",
+      "2023Q4": "c5696ac31ad15a1b",
+      "2024Q1": "63260d74d46230fc",
+      "2024Q2": "8592ba8de6a4bf69",
+      "2024Q3": "2f86be16fb1bfc68",
+      "2024Q4": "abc4381c9bc545f9",
+      "2025Q1": "7b7a65edac8c398d",
+      "2025Q2": "d6570fbfb93e8885",
+      "2025Q3": "e9e4bccd6fe78003",
+      "2025Q4": "d7d4f31cbea853ad",
+      "2026Q1": "20afb8dae5a849d4",
+      "2026Q2": "f8a739286ec3a18c",
+      "2026Q3": "db9d73666bb381bc",
+      "2026Q4": "6397075047362550"
+    },
+    "keywords_sha256": "be1b73c0c8fdbc96d469787966d2c792cfecaea8a6a266221b7d48c52d1255df",
+    "outlets_sha256": "d8528d352f4560911fad1434d3e3be2e3d349f871b8c6f80ce13bcf40ca17d34",
+    "swissvotes_sha256": "5c32d0d6e61e9ce90e393852248806f2a0769350a7e8c07b8b4d36765164be75"
+  },
+  "window_weeks": [
+    -20,
+    5
+  ],
+  "week_definition": "week w = days J+7w .. J+7w+6, J the voting Sunday, local date of pubtime (Europe/Zurich)",
+  "match": "vote_filter.keyword_pattern on normalised text; n_any on head+subhead+body, n_head on head+subhead",
+  "pull_until": "2026-12-02",
+  "outlet_codes": {
+    "20 Minuten": [
+      "ZWA",
+      "ZWAO"
+    ],
+    "20 minutes": [
+      "ZWAS",
+      "ZWSO"
+    ],
+    "24 heures": [
+      "HEU"
+    ],
+    "Aargauer Zeitung": [
+      "AZM"
+    ],
+    "Basler Zeitung": [
+      "BAZ"
+    ],
+    "Blick": [
+      "BLI"
+    ],
+    "Die Weltwoche": [
+      "WEW"
+    ],
+    "Le Matin": [
+      "NNTLM",
+      "TLM"
+    ],
+    "Le Temps": [
+      "TPS"
+    ],
+    "Neue Zürcher Zeitung": [
+      "NZZ"
+    ],
+    "RTS": [
+      "RTS"
+    ],
+    "SRF": [
+      "SRF"
+    ],
+    "Tages-Anzeiger": [
+      "TA"
+    ],
+    "Tribune de Genève": [
+      "TDG"
+    ],
+    "WOZ Die Wochenzeitung": [
+      "WOZ"
+    ]
+  },
+  "voting_days": [
+    "2018-03-04",
+    "2018-06-10",
+    "2018-09-23",
+    "2018-11-25",
+    "2019-02-10",
+    "2019-05-19",
+    "2020-02-09",
+    "2020-09-27",
+    "2020-11-29",
+    "2021-03-07",
+    "2021-06-13",
+    "2021-09-26",
+    "2021-11-28",
+    "2022-02-13",
+    "2022-05-15",
+    "2022-09-25",
+    "2023-06-18",
+    "2024-03-03",
+    "2024-06-09",
+    "2024-09-22",
+    "2024-11-24",
+    "2025-02-09",
+    "2025-09-28",
+    "2025-11-30",
+    "2026-03-08",
+    "2026-06-14",
+    "2026-09-27",
+    "2026-11-29"
+  ],
+  "proposals": [
+    {
+      "voting_day": "2018-03-04",
+      "anr": "616",
+      "title_de": "Neue Finanzordnung 2021",
+      "title_fr": "Nouveau régime financier 2021"
+    },
+    {
+      "voting_day": "2018-03-04",
+      "anr": "617",
+      "title_de": "Initiative «Abschaffung der Billag-Gebühren»",
+      "title_fr": "Initiative «suppression des redevances Billag»"
+    },
+    {
+      "voting_day": "2018-06-10",
+      "anr": "618",
+      "title_de": "Vollgeld-Initiative",
+      "title_fr": "Initiative Monnaie pleine"
+    },
+    {
+      "voting_day": "2018-06-10",
+      "anr": "619",
+      "title_de": "Geldspielgesetz",
+      "title_fr": "Loi sur les jeux d'argent"
+    },
+    {
+      "voting_day": "2018-09-23",
+      "anr": "620",
+      "title_de": "Bundesbeschluss über die Velowege sowie die Fuss- und Wanderwege",
+      "title_fr": "Arrêté fédéral concernant les voies cyclables et les chemins et sentiers pédestres"
+    },
+    {
+      "voting_day": "2018-09-23",
+      "anr": "621",
+      "title_de": "Fair-Food-Initiative",
+      "title_fr": "Initiative pour des aliments équitables"
+    },
+    {
+      "voting_day": "2018-09-23",
+      "anr": "622",
+      "title_de": "Initiative «Für Ernährungssouveränität»",
+      "title_fr": "Initiative «Pour la souveraineté alimentaire»"
+    },
+    {
+      "voting_day": "2018-11-25",
+      "anr": "623",
+      "title_de": "Hornkuh-Initiative",
+      "title_fr": "Initiative pour les vaches à cornes"
+    },
+    {
+      "voting_day": "2018-11-25",
+      "anr": "624",
+      "title_de": "Selbstbestimmungsinitiative",
+      "title_fr": "Initiative pour l’autodétermination"
+    },
+    {
+      "voting_day": "2018-11-25",
+      "anr": "625",
+      "title_de": "Gesetzliche Grundlage für die Überwachung von Versicherten",
+      "title_fr": "Base légale pour la surveillance des assurés"
+    },
+    {
+      "voting_day": "2019-02-10",
+      "anr": "626",
+      "title_de": "Zersiedelungsinitiative",
+      "title_fr": "Initiative contre le mitage"
+    },
+    {
+      "voting_day": "2019-05-19",
+      "anr": "627",
+      "title_de": "Steuerreform und AHV-Finanzierung (STAF)",
+      "title_fr": "Réforme fiscale et financement de l'AVS (RFFA)"
+    },
+    {
+      "voting_day": "2019-05-19",
+      "anr": "628",
+      "title_de": "Umsetzung der EU-Waffenrichtlinie",
+      "title_fr": "Mise en oeuvre de la directive de l’UE sur les armes"
+    },
+    {
+      "voting_day": "2020-02-09",
+      "anr": "629",
+      "title_de": "Initiative «Mehr bezahlbare Wohnungen»",
+      "title_fr": "Initiative «Davantage de logements abordables»"
+    },
+    {
+      "voting_day": "2020-02-09",
+      "anr": "630",
+      "title_de": "Verbot der Diskriminierung aufgrund der sexuellen Orientierung",
+      "title_fr": "Interdiction de la discrimination en raison de l’orientation sexuelle"
+    },
+    {
+      "voting_day": "2020-09-27",
+      "anr": "631",
+      "title_de": "Begrenzungsinitiative",
+      "title_fr": "Initiative de limitation"
+    },
+    {
+      "voting_day": "2020-09-27",
+      "anr": "632",
+      "title_de": "Jagdgesetz",
+      "title_fr": "Loi sur la chasse"
+    },
+    {
+      "voting_day": "2020-09-27",
+      "anr": "633",
+      "title_de": "Erhöhung der steuerlichen Kinderabzüge",
+      "title_fr": "Relèvement des déductions fiscales pour enfants"
+    },
+    {
+      "voting_day": "2020-09-27",
+      "anr": "634",
+      "title_de": "Vaterschaftsurlaub",
+      "title_fr": "Congé de paternité"
+    },
+    {
+      "voting_day": "2020-09-27",
+      "anr": "635",
+      "title_de": "Beschaffung neuer Kampfflugzeuge",
+      "title_fr": "Acquisition de nouveaux avions de combat"
+    },
+    {
+      "voting_day": "2020-11-29",
+      "anr": "636",
+      "title_de": "Konzernverantwortungsinitiative",
+      "title_fr": "Initiative «Entreprises responsables»"
+    },
+    {
+      "voting_day": "2020-11-29",
+      "anr": "637",
+      "title_de": "«Kriegsgeschäfte-Initiative»",
+      "title_fr": "Initiative «Contre le commerce de guerre»"
+    },
+    {
+      "voting_day": "2021-03-07",
+      "anr": "638",
+      "title_de": "Initiative für ein Verhüllungsverbot",
+      "title_fr": "Initiative pour l’interdiction de se dissimuler le visage"
+    },
+    {
+      "voting_day": "2021-03-07",
+      "anr": "639",
+      "title_de": "Gesetz über elektronische Identifizierungsdienste",
+      "title_fr": "Loi sur les services d’identification électronique"
+    },
+    {
+      "voting_day": "2021-03-07",
+      "anr": "640",
+      "title_de": "Freihandelsabkommen mit Indonesien",
+      "title_fr": "Accord de libre-échange avec l'Indonésie"
+    },
+    {
+      "voting_day": "2021-06-13",
+      "anr": "641",
+      "title_de": "Trinkwasserinitiative",
+      "title_fr": "Initiative pour une eau potable propre"
+    },
+    {
+      "voting_day": "2021-06-13",
+      "anr": "642",
+      "title_de": "Pestizidinitiative",
+      "title_fr": "Initiative sur les pesticides"
+    },
+    {
+      "voting_day": "2021-06-13",
+      "anr": "643",
+      "title_de": "Covid-19-Gesetz",
+      "title_fr": "Loi COVID-19"
+    },
+    {
+      "voting_day": "2021-06-13",
+      "anr": "644",
+      "title_de": "CO2-Gesetz",
+      "title_fr": "Loi sur le CO2"
+    },
+    {
+      "voting_day": "2021-06-13",
+      "anr": "645",
+      "title_de": "Gesetz über polizeiliche Massnahmen gegen Terrorismus",
+      "title_fr": "Loi sur les mesures policières contre le terrorisme"
+    },
+    {
+      "voting_day": "2021-09-26",
+      "anr": "646",
+      "title_de": "«99%-Initiative»",
+      "title_fr": "«Initiative 99%»"
+    },
+    {
+      "voting_day": "2021-09-26",
+      "anr": "647",
+      "title_de": "Ehe für alle",
+      "title_fr": "Mariage pour tous"
+    },
+    {
+      "voting_day": "2021-11-28",
+      "anr": "648",
+      "title_de": "Pflegeinitiative",
+      "title_fr": "Initiative sur les soins infirmiers"
+    },
+    {
+      "voting_day": "2021-11-28",
+      "anr": "649",
+      "title_de": "Justizinitiative",
+      "title_fr": "Initiative sur la justice"
+    },
+    {
+      "voting_day": "2021-11-28",
+      "anr": "650",
+      "title_de": "Änderung des Covid-19-Gesetzes (2. Revision)",
+      "title_fr": "Modification de la loi COVID-19 (2e révision)"
+    },
+    {
+      "voting_day": "2022-02-13",
+      "anr": "651",
+      "title_de": "Initiative für ein Verbot von Tier- und Menschenversuchen",
+      "title_fr": "Initiative pour l'interdiction de l'expérimentation animale et humaine"
+    },
+    {
+      "voting_day": "2022-02-13",
+      "anr": "652",
+      "title_de": "Initiative «Kinder und Jugendliche ohne Tabakwerbung»",
+      "title_fr": "Initiative «Enfants et jeunes sans publicité pour le tabac»"
+    },
+    {
+      "voting_day": "2022-02-13",
+      "anr": "653",
+      "title_de": "Gesetz über die Stempelabgaben",
+      "title_fr": "Loi sur les droits de timbre"
+    },
+    {
+      "voting_day": "2022-02-13",
+      "anr": "654",
+      "title_de": "Medienpaket",
+      "title_fr": "Train de mesures en faveur des médias"
+    },
+    {
+      "voting_day": "2022-05-15",
+      "anr": "655",
+      "title_de": "Änderung des Filmgesetzes",
+      "title_fr": "Modification de la loi sur le cinéma"
+    },
+    {
+      "voting_day": "2022-05-15",
+      "anr": "656",
+      "title_de": "Widerspruchsregelung bei der Organspende",
+      "title_fr": "Principe du consentement présumé pour le don d’organes"
+    },
+    {
+      "voting_day": "2022-05-15",
+      "anr": "657",
+      "title_de": "Beteiligung an der europäischen Grenz- und Küstenwache Frontex",
+      "title_fr": "Contribution au corps européen de garde-frontières et de garde-côtes Frontex"
+    },
+    {
+      "voting_day": "2022-09-25",
+      "anr": "658",
+      "title_de": "Massentierhaltungsinitiative",
+      "title_fr": "Initiative sur l’élevage intensif"
+    },
+    {
+      "voting_day": "2022-09-25",
+      "anr": "659",
+      "title_de": "Erhöhung der Mehrwertsteuer zugunsten der AHV",
+      "title_fr": "Relèvement de la TVA pour un financement additionnel de l’AVS"
+    },
+    {
+      "voting_day": "2022-09-25",
+      "anr": "660",
+      "title_de": "AHV-Gesetz (AHV 21)",
+      "title_fr": "Loi sur l’AVS (AVS 21)"
+    },
+    {
+      "voting_day": "2022-09-25",
+      "anr": "661",
+      "title_de": "Verrechnungssteuergesetz",
+      "title_fr": "Loi sur l’impôt anticipé"
+    },
+    {
+      "voting_day": "2023-06-18",
+      "anr": "662",
+      "title_de": "OECD-Mindeststeuer für Unternehmen",
+      "title_fr": "Imposition minimale de l'OCDE"
+    },
+    {
+      "voting_day": "2023-06-18",
+      "anr": "663",
+      "title_de": "Klimagesetz",
+      "title_fr": "Loi sur le climat"
+    },
+    {
+      "voting_day": "2023-06-18",
+      "anr": "664",
+      "title_de": "Änderung des Covid-19-Gesetzes (5. Revision)",
+      "title_fr": "Modification de la loi COVID-19 (5e révision)"
+    },
+    {
+      "voting_day": "2024-03-03",
+      "anr": "665",
+      "title_de": "Initiative für eine 13. AHV-Rente",
+      "title_fr": "Initiative pour une 13e rente AVS"
+    },
+    {
+      "voting_day": "2024-03-03",
+      "anr": "666",
+      "title_de": "Renteninitiative",
+      "title_fr": "Initiative sur les rentes"
+    },
+    {
+      "voting_day": "2024-06-09",
+      "anr": "667",
+      "title_de": "Prämien-Entlastungs-Initiative",
+      "title_fr": "Initiative d’allègement des primes"
+    },
+    {
+      "voting_day": "2024-06-09",
+      "anr": "668",
+      "title_de": "Initiative für eine Kostenbremse im Gesundheitswesen",
+      "title_fr": "Initiative pour un frein aux coûts dans le système de santé"
+    },
+    {
+      "voting_day": "2024-06-09",
+      "anr": "669",
+      "title_de": "Initiative «Für Freiheit und körperliche Unversehrtheit»",
+      "title_fr": "Initiative «Pour la liberté et l’intégrité physique»"
+    },
+    {
+      "voting_day": "2024-06-09",
+      "anr": "670",
+      "title_de": "Stromgesetz (Mantelerlass Energie)",
+      "title_fr": "Loi sur les énergies renouvelables (acte modificateur unique)"
+    },
+    {
+      "voting_day": "2024-09-22",
+      "anr": "671",
+      "title_de": "Biodiversitäts-Initiative",
+      "title_fr": "Initiative biodiversité"
+    },
+    {
+      "voting_day": "2024-09-22",
+      "anr": "672",
+      "title_de": "Reform der beruflichen Vorsorge",
+      "title_fr": "Réforme de la prévoyance professionnelle"
+    },
+    {
+      "voting_day": "2024-11-24",
+      "anr": "673",
+      "title_de": "Ausbau des Autobahnnetzes",
+      "title_fr": "Extension du réseau autoroutier"
+    },
+    {
+      "voting_day": "2024-11-24",
+      "anr": "674",
+      "title_de": "Bedingungen für Untermiete",
+      "title_fr": "Conditions pour la sous-location"
+    },
+    {
+      "voting_day": "2024-11-24",
+      "anr": "675",
+      "title_de": "Kündigung wegen Eigenbedarfs (Mietrecht)",
+      "title_fr": "Résiliation pour besoin propre (droit du bail)"
+    },
+    {
+      "voting_day": "2024-11-24",
+      "anr": "676",
+      "title_de": "Einheitliche Finanzierung ambulanter und stationärer Leistungen (EFAS)",
+      "title_fr": "Financement uniforme des prestations ambulatoires et stationnaires"
+    },
+    {
+      "voting_day": "2025-02-09",
+      "anr": "677",
+      "title_de": "«Umweltverantwortungsinitiative»",
+      "title_fr": "Initiative «pour la responsabilité environnementale»"
+    },
+    {
+      "voting_day": "2025-09-28",
+      "anr": "678",
+      "title_de": "Kantonale Besteuerung von Zweitliegenschaften",
+      "title_fr": "Impôts cantonaux sur les résidences secondaires"
+    },
+    {
+      "voting_day": "2025-09-28",
+      "anr": "679",
+      "title_de": "E-ID-Gesetz",
+      "title_fr": "Loi sur l’e-ID"
+    },
+    {
+      "voting_day": "2025-11-30",
+      "anr": "680",
+      "title_de": "«Service-Citoyen-Initiative»",
+      "title_fr": "« Initiative service citoyen »"
+    },
+    {
+      "voting_day": "2025-11-30",
+      "anr": "681",
+      "title_de": "«Initiative für eine Zukunft»",
+      "title_fr": "« Initiative pour l’avenir »"
+    },
+    {
+      "voting_day": "2026-03-08",
+      "anr": "682.1",
+      "title_de": "Bargeld-Initiative",
+      "title_fr": "Initiative sur l'argent liquide"
+    },
+    {
+      "voting_day": "2026-03-08",
+      "anr": "682.2",
+      "title_de": "Bundesbeschluss über Währung und Bargeldversorgung",
+      "title_fr": "Arrêté sur la monnaie et l’approvisionnement en numéraire"
+    },
+    {
+      "voting_day": "2026-03-08",
+      "anr": "682.3",
+      "title_de": "Stichfrage zu Bargeld-Initiative und Gegenentwurf",
+      "title_fr": "Question subsidiaire sur l'initiative sur l'argent liquide et le contre-projet"
+    },
+    {
+      "voting_day": "2026-03-08",
+      "anr": "683",
+      "title_de": "SRG-Initiative «200 Franken sind genug!»",
+      "title_fr": "Initiative SSR « 200 francs, ça suffit ! »"
+    },
+    {
+      "voting_day": "2026-03-08",
+      "anr": "684",
+      "title_de": "Klimafonds-Initiative",
+      "title_fr": "Initiative pour un fonds climat"
+    },
+    {
+      "voting_day": "2026-03-08",
+      "anr": "685",
+      "title_de": "Gesetz über die Individualbesteuerung",
+      "title_fr": "Loi sur l'imposition individuelle"
+    },
+    {
+      "voting_day": "2026-06-14",
+      "anr": "686",
+      "title_de": "«Nachhaltigkeitsinitiative»",
+      "title_fr": "« Initiative pour la durabilité »"
+    },
+    {
+      "voting_day": "2026-06-14",
+      "anr": "687",
+      "title_de": "Zivildienstgesetz",
+      "title_fr": "Loi sur le service civil"
+    },
+    {
+      "voting_day": "2026-09-27",
+      "anr": "688",
+      "title_de": "Neutralitätsinitiative",
+      "title_fr": "Initiative sur la neutralité"
+    },
+    {
+      "voting_day": "2026-09-27",
+      "anr": "689",
+      "title_de": "Ernährungsinitiative",
+      "title_fr": "Initiative sur l’alimentation"
+    },
+    {
+      "voting_day": "2026-11-29",
+      "anr": "690",
+      "title_de": "Erhöhung der Mehrwertsteuer zugunsten der AHV",
+      "title_fr": "Relèvement de la TVA pour un financement additionnel de l’AVS"
+    },
+    {
+      "voting_day": "2026-11-29",
+      "anr": "691",
+      "title_de": "Feuerwerksinitiative",
+      "title_fr": "Initiative sur les feux d'artifice"
+    },
+    {
+      "voting_day": "2026-11-29",
+      "anr": "692",
+      "title_de": "Initiative zur Besteuerung von Ehepaaren",
+      "title_fr": "Initiative sur l'imposition des couples mariés"
+    },
+    {
+      "voting_day": "2026-11-29",
+      "anr": "693",
+      "title_de": "Änderung des Kriegsmaterialgesetzes",
+      "title_fr": "Modification de la loi sur le matériel de guerre"
+    }
+  ],
+  "rows": 42120,
+  "output_sha256": "20b99b302adff7a797bd389f448dd6ae62324324af226acb2b740a7e55541ded",
+  "checks": {
+    "head_le_any": true,
+    "any_le_total": true,
+    "all_between_max_and_sum": true,
+    "outlet_weeks_without_any_article": {
+      "Die Weltwoche 2018-03-04 w-10": 0,
+      "WOZ Die Wochenzeitung 2018-03-04 w-10": 0,
+      "Die Weltwoche 2018-09-23 w-8": 0,
+      "WOZ Die Wochenzeitung 2018-09-23 w-9": 0,
+      "WOZ Die Wochenzeitung 2018-09-23 w-8": 0,
+      "Die Weltwoche 2018-11-25 w-17": 0,
+      "Die Weltwoche 2018-11-25 w4": 0,
+      "WOZ Die Wochenzeitung 2018-11-25 w-18": 0,
+      "WOZ Die Wochenzeitung 2018-11-25 w-17": 0,
+      "WOZ Die Wochenzeitung 2018-11-25 w4": 0,
+      "WOZ Die Wochenzeitung 2018-11-25 w5": 0,
+      "Die Weltwoche 2019-02-10 w-7": 0,
+      "WOZ Die Wochenzeitung 2019-02-10 w-7": 0,
+      "WOZ Die Wochenzeitung 2019-02-10 w-6": 0,
+      "WOZ Die Wochenzeitung 2019-05-19 w-20": 0,
+      "Die Weltwoche 2020-02-09 w-7": 0,
+      "Die Weltwoche 2020-02-09 w-6": 0,
+      "WOZ Die Wochenzeitung 2020-02-09 w-7": 0,
+      "WOZ Die Wochenzeitung 2020-02-09 w-6": 0,
+      "Die Weltwoche 2020-09-27 w-8": 0,
+      "WOZ Die Wochenzeitung 2020-09-27 w-10": 0,
+      "WOZ Die Wochenzeitung 2020-09-27 w-9": 0,
+      "Die Weltwoche 2020-11-29 w-17": 0,
+      "Die Weltwoche 2020-11-29 w4": 0,
+      "WOZ Die Wochenzeitung 2020-11-29 w-19": 0,
+      "WOZ Die Wochenzeitung 2020-11-29 w-18": 0,
+      "WOZ Die Wochenzeitung 2020-11-29 w4": 0,
+      "Die Weltwoche 2021-03-07 w-10": 0,
+      "WOZ Die Wochenzeitung 2021-03-07 w-10": 0,
+      "WOZ Die Wochenzeitung 2021-06-13 w5": 0,
+      "Die Weltwoche 2021-09-26 w-8": 0,
+      "WOZ Die Wochenzeitung 2021-09-26 w-10": 0,
+      "WOZ Die Wochenzeitung 2021-09-26 w-9": 0,
+      "Die Weltwoche 2021-11-28 w-17": 0,
+      "Die Weltwoche 2021-11-28 w4": 0,
+      "WOZ Die Wochenzeitung 2021-11-28 w-19": 0,
+      "WOZ Die Wochenzeitung 2021-11-28 w-18": 0,
+      "WOZ Die Wochenzeitung 2021-11-28 w4": 0,
+      "Die Weltwoche 2022-02-13 w-7": 0,
+      "WOZ Die Wochenzeitung 2022-02-13 w-7": 0,
+      "Die Weltwoche 2022-05-15 w-20": 0,
+      "WOZ Die Wochenzeitung 2022-05-15 w-20": 0,
+      "Die Weltwoche 2022-09-25 w-8": 0,
+      "WOZ Die Wochenzeitung 2022-09-25 w-10": 0,
+      "WOZ Die Wochenzeitung 2022-09-25 w-9": 0,
+      "WOZ Die Wochenzeitung 2023-06-18 w4": 0,
+      "WOZ Die Wochenzeitung 2023-06-18 w5": 0,
+      "Die Weltwoche 2024-03-03 w-10": 0,
+      "WOZ Die Wochenzeitung 2024-03-03 w-10": 0,
+      "Die Weltwoche 2024-09-22 w-8": 0,
+      "WOZ Die Wochenzeitung 2024-09-22 w-9": 0,
+      "WOZ Die Wochenzeitung 2024-09-22 w-8": 0,
+      "Die Weltwoche 2024-11-24 w-17": 0,
+      "Die Weltwoche 2024-11-24 w4": 0,
+      "Die Weltwoche 2024-11-24 w5": 0,
+      "WOZ Die Wochenzeitung 2024-11-24 w-18": 0,
+      "WOZ Die Wochenzeitung 2024-11-24 w-17": 0,
+      "WOZ Die Wochenzeitung 2024-11-24 w4": 0,
+      "WOZ Die Wochenzeitung 2024-11-24 w5": 0,
+      "Die Weltwoche 2025-02-09 w-7": 0,
+      "Die Weltwoche 2025-02-09 w-6": 0,
+      "WOZ Die Wochenzeitung 2025-02-09 w-7": 0,
+      "WOZ Die Wochenzeitung 2025-02-09 w-6": 0,
+      "Die Weltwoche 2025-09-28 w-8": 0,
+      "WOZ Die Wochenzeitung 2025-09-28 w-10": 0,
+      "WOZ Die Wochenzeitung 2025-09-28 w-9": 0,
+      "Die Weltwoche 2025-11-30 w-17": 0,
+      "Die Weltwoche 2025-11-30 w4": 0,
+      "WOZ Die Wochenzeitung 2025-11-30 w-19": 0,
+      "WOZ Die Wochenzeitung 2025-11-30 w-18": 0,
+      "WOZ Die Wochenzeitung 2025-11-30 w3": 0,
+      "WOZ Die Wochenzeitung 2025-11-30 w4": 0,
+      "Die Weltwoche 2026-03-08 w-10": 0,
+      "WOZ Die Wochenzeitung 2026-03-08 w-11": 0,
+      "WOZ Die Wochenzeitung 2026-03-08 w-10": 0,
+      "WOZ Die Wochenzeitung 2026-06-14 w5": 0,
+      "Die Weltwoche 2026-09-27 w-8": 0,
+      "WOZ Die Wochenzeitung 2026-09-27 w-10": 0,
+      "WOZ Die Wochenzeitung 2026-09-27 w-9": 0,
+      "Die Weltwoche 2026-11-29 w-17": 0,
+      "WOZ Die Wochenzeitung 2026-11-29 w-19": 0,
+      "WOZ Die Wochenzeitung 2026-11-29 w-18": 0
+    }
+  },
+  "seconds": 568.4
+}
