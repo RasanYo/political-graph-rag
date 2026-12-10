@@ -55,31 +55,50 @@ def misaligned_spans(articles: pd.DataFrame, mentions: pd.DataFrame) -> pd.DataF
     return mentions[pd.Series(found, index=mentions.index) != mentions["mention"]]
 
 
-def fetch_tone_inputs(dest: Path) -> dict:
-    """Download the inputs into `dest`, check them, and return the manifest.
+def ensure_private_bucket(bucket: str) -> None:
+    """Create `bucket` private if missing, make it private if it is public."""
+    sb = client()
+    existing = {b.id: b for b in sb.storage.list_buckets()}
+    if bucket not in existing:
+        sb.storage.create_bucket(bucket, options={"public": False})
+    elif existing[bucket].public:
+        sb.storage.update_bucket(bucket, options={"public": False})
+    if sb.storage.get_bucket(bucket).public is not False:
+        raise InputMismatchError(f"bucket {bucket!r} is not private")
 
-    Raises InputMismatchError on a hash, row-count or span mismatch.
+
+def fetch_inputs(bucket: str, prefix: str, files: tuple[str, ...], dest: Path) -> dict:
+    """Download `prefix/manifest.json` and `files` from `bucket` into `dest`.
+
+    Every file must match the manifest's sha256 and, for a parquet file, its
+    row count. Returns the manifest. Raises InputMismatchError otherwise.
     """
     dest.mkdir(parents=True, exist_ok=True)
-    storage = client().storage.from_(BUCKET)
-
-    (dest / MANIFEST_FILE).write_bytes(storage.download(object_path(MANIFEST_FILE)))
+    storage = client().storage.from_(bucket)
+    (dest / MANIFEST_FILE).write_bytes(storage.download(f"{prefix}/{MANIFEST_FILE}"))
     manifest = json.loads((dest / MANIFEST_FILE).read_text())
-
-    for name in DATA_FILES:
+    for name in files:
         path = dest / name
-        path.write_bytes(storage.download(object_path(name)))
+        path.write_bytes(storage.download(f"{prefix}/{name}"))
         expected = manifest["files"][name]["sha256"]
         actual = sha256_file(path)
         if actual != expected:
             raise InputMismatchError(f"{name}: sha256 {actual} != manifest {expected}")
+        if name.endswith(".parquet"):
+            rows = len(pd.read_parquet(path))
+            if rows != manifest["files"][name]["rows"]:
+                raise InputMismatchError(f"{name}: {rows} rows != manifest")
+    return manifest
 
+
+def fetch_tone_inputs(dest: Path) -> dict:
+    """Download the A-631 tone inputs into `dest`, check them, and return the manifest.
+
+    Raises InputMismatchError on a hash, row-count or span mismatch.
+    """
+    manifest = fetch_inputs(BUCKET, PREFIX, DATA_FILES, dest)
     articles = pd.read_parquet(dest / "articles.parquet")
     mentions = pd.read_parquet(dest / "mentions.parquet")
-    for name, frame in (("articles.parquet", articles), ("mentions.parquet", mentions)):
-        if len(frame) != manifest["files"][name]["rows"]:
-            raise InputMismatchError(f"{name}: {len(frame)} rows != manifest")
-
     bad = misaligned_spans(articles, mentions)
     if len(bad):
         raise InputMismatchError(f"{len(bad)} mention spans do not match their text")
