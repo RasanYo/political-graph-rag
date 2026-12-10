@@ -38,6 +38,7 @@ def _load(name: str):
         name, REPO_ROOT / "scripts" / f"{name}.py"
     )
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod  # dataclasses look their module up there
     spec.loader.exec_module(mod)
     return mod
 
@@ -55,7 +56,7 @@ def axes_job(state: dict, slot: str, vote: dict, key: str | None = None):
         vs.CODEBOOK["axes_system"],
         vs.axes_prompt(vote),
         vs.AXES_SCHEMA,
-        vs.MAX_TOKENS_AXES,
+        state.get("max_tokens_axes", vs.MAX_TOKENS_AXES),
     )
 
 
