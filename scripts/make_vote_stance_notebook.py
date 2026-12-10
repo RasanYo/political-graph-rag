@@ -80,6 +80,10 @@ def tag(lang):
     return "result" if GATE[lang] == "result" else "EXPLORATORY"
 
 
+def n3(x):
+    return "—" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:.3f}"
+
+
 def fmt(x, nd=2):
     return "—" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:+.{nd}f}"
 
@@ -104,38 +108,38 @@ rows = []
 for lang in ("de", "fr"):
     a = ag[lang]
     rows.append([f"Article agreement, gate ({lang})", "α nominal, 4 classes",
-                 f"{a['alpha_4class_nominal']:.3f} [{a['alpha_4class_ci95'][0]:.3f}, "
-                 f"{a['alpha_4class_ci95'][1]:.3f}]", "≥ 0.667 use, ≥ 0.80 reliable",
+                 f"{n3(a['alpha_4class_nominal'])} [{n3(a['alpha_4class_ci95'][0])}, "
+                 f"{n3(a['alpha_4class_ci95'][1])}]", "≥ 0.667 use, ≥ 0.80 reliable",
                  "reliable" if a["reliable"] else ("pass" if a["gate_passes"] else "FAIL")])
 for lang in ("de", "fr"):
     a = ag[lang]
     rows.append([f"Article agreement, detail ({lang})", "α nominal 5 labels / α ordinal value",
-                 f"{a['alpha_5label_nominal']:.3f} / {a['alpha_value_ordinal']:.3f}",
+                 f"{n3(a['alpha_5label_nominal'])} / {n3(a['alpha_value_ordinal'])}",
                  "reported", "—"])
 for lang, c in cc["by_language"].items():
     rows.append([f"Consensus coverage ({lang})", "share split + incomplete",
-                 f"{c['share_split_incomplete']:.3f}", "> 0.15 flagged",
+                 f"{n3(c['share_split_incomplete'])}", "> 0.15 flagged",
                  "FLAGGED" if c["flagged"] else "ok"])
 va = CHK["vote_axis_agreement"]
 rows.append(["Vote-axis agreement", "unanimous / majority / split, left_right",
              f"{va['left_right']['unanimous']} / {va['left_right']['majority']} / "
              f"{va['left_right']['split']}", "reported", "—"])
 rows.append(["Left–right external check", f"agreement with party rule, n = {lr['n']}",
-             f"{lr['share']:.3f} ({lr['agree']}/{lr['n']})", "≥ 0.80",
+             f"{n3(lr['share'])} ({lr['agree']}/{lr['n']})", "≥ 0.80",
              "pass" if lr["passes"] else "FAIL"])
 for lang in ("de", "fr"):
     f = fog[lang]
     rows.append([f"fög check ({lang})", f"Spearman ρ, pooled B vs mediaton, n = {f['n']}",
-                 f"ρ = {f['rho']:+.3f}, exact p = {f['p_exact_two_sided']:.3f}",
+                 f"ρ = {f['rho']:+.3f}, exact p = {n3(f['p_exact_two_sided'])}",
                  "reported, not a gate", "—"])
 for s in REPORT["active"]:
     rows.append([f"Stability ({s})", f"identical label, replicate 1, n = {st[s]['n_compared']}",
-                 f"{st[s]['share_identical']:.3f}", "< 0.90 flagged",
+                 f"{n3(st[s]['share_identical'])}", "< 0.90 flagged",
                  "FLAGGED" if st[s]["flagged"] else "ok"])
 for s in REPORT["active"]:
     h = hl[s]
     rows.append([f"Health ({s})", "invalid rate / evidence-failure rate",
-                 f"{h['invalid_rate']:.3f} / {h['quote_fail_rate']:.3f}",
+                 f"{n3(h['invalid_rate'])} / {n3(h['quote_fail_rate'])}",
                  "invalid > 0.10 replaced; evidence > 0.10 flagged",
                  ("OVER BAR" if h["invalid_over_bar"] else "ok") + " / " +
                  ("FLAGGED" if h["quote_fail_flagged"] else "ok")])
@@ -252,13 +256,13 @@ not an estimate of a stable outlet position.
 """)
 
 code("""
-hm = IDX.pivot_table(index=["language", "outlet"], columns="vote_id", values="bstar_lr",
-                     dropna=False).reindex(columns=ORDER)
-thin = IDX.pivot_table(index=["language", "outlet"], columns="vote_id", values="thin",
-                       aggfunc="first", dropna=False).reindex(columns=ORDER)
+rows_order = [f"{r.outlet} ({r.language})" for r in OUTLETS.itertuples()]
+lab = IDX.assign(row=IDX["outlet"] + " (" + IDX["language"] + ")")
+hm = lab.pivot(index="row", columns="vote_id", values="bstar_lr").reindex(index=rows_order, columns=ORDER)
+thin = lab.pivot(index="row", columns="vote_id", values="thin").reindex(index=rows_order, columns=ORDER)
 fig, ax = plt.subplots(figsize=(11, 6.5))
 m = np.ma.masked_invalid(hm.to_numpy(dtype=float))
-im = ax.imshow(m, cmap="RdBu", vmin=-1, vmax=1, aspect="auto")
+im = ax.imshow(m, cmap="PuOr_r", vmin=-1, vmax=1, aspect="auto")
 for i in range(hm.shape[0]):
     for j in range(hm.shape[1]):
         val = hm.iat[i, j]
@@ -268,12 +272,13 @@ for i in range(hm.shape[0]):
         if bool(thin.iat[i, j]):
             ax.add_patch(plt.Rectangle((j - .5, i - .5), 1, 1, fill=False, hatch="///",
                                        edgecolor="#888", lw=0))
-        ax.text(j, i, f"{val:+.2f}", ha="center", va="center", fontsize=7)
+        ax.text(j, i, f"{val:+.2f}", ha="center", va="center", fontsize=7,
+                color="white" if abs(val) > 0.55 else "black")
 ax.set_xticks(range(len(ORDER)))
 ax.set_xticklabels([f"{v}\\n{VOTES[v]['title_en'][:18]}" for v in ORDER], fontsize=6.5,
                    rotation=60, ha="right")
 ax.set_yticks(range(hm.shape[0]))
-ax.set_yticklabels([f"{o} ({l})" for l, o in hm.index], fontsize=8)
+ax.set_yticklabels(hm.index, fontsize=8)
 fig.colorbar(im, ax=ax, shrink=0.7, label="left–right B* (+: toward the left's position)")
 ax.set_title("Left–right push of the coverage, outlet × vote — 13 votes, descriptive · "
              + " · ".join(f"{l}: {tag(l)}" for l in ("de", "fr")), fontsize=10)

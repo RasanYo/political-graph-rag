@@ -432,7 +432,7 @@ def b_star(b: float | None, axis_value: int | None) -> float | None:
     """B × the axis value. None when B is None or the axis is n/a or split; 0 counts."""
     if b is None or axis_value is None:
         return None
-    return b * axis_value
+    return b * axis_value + 0.0  # + 0.0: no negative zero when the value is 0
 
 
 def bootstrap_b(
@@ -471,7 +471,7 @@ def scale_interval(
     """The B interval times the axis value (bounds swapped when it is −1)."""
     if lo is None or hi is None or axis_value is None:
         return None, None
-    a, b = lo * axis_value, hi * axis_value
+    a, b = lo * axis_value + 0.0, hi * axis_value + 0.0
     return (min(a, b), max(a, b))
 
 

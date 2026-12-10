@@ -202,6 +202,7 @@ def test_b_worked_examples():
 def test_b_star_zero_na_split():
     assert vs.b_star(0.5, -1) == -0.5
     assert vs.b_star(0.5, 0) == 0.0  # 0 counts
+    assert str(vs.b_star(-0.5, 0)) == "0.0"  # no negative zero
     assert vs.b_star(0.5, vs.axis_number("n/a")) is None
     assert vs.b_star(0.5, vs.axis_number(None)) is None  # split
     assert vs.b_star(None, 1) is None
