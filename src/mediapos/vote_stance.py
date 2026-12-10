@@ -391,8 +391,10 @@ def label_value(label: str | None) -> int | None:
 
 
 def axis_number(value: str | None) -> int | None:
-    """'-1' | '0' | '1' -> int; 'n/a' or None (split) -> None."""
-    return None if value in (None, NA) else int(value)
+    """'-1' | '0' | '1' -> int; 'n/a', None or NaN (split) -> None."""
+    if value is None or (isinstance(value, float) and math.isnan(value)) or value == NA:
+        return None
+    return int(value)
 
 
 # ---------------------------------------------------------------- indices ----

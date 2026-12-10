@@ -164,6 +164,7 @@ def test_majority_axis(values, expected):
 def test_value_mapping():
     assert [vs.label_value(x) for x in vs.LABELS] == [1, -1, 0, 0, None]
     assert vs.label_value(None) is None
+    assert vs.axis_number(float("nan")) is None  # an all-split pandas column
     assert [vs.axis_number(x) for x in ("-1", "0", "1", "n/a", None)] == [
         -1,
         0,

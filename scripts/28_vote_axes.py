@@ -287,7 +287,9 @@ async def phase_run(state: dict) -> None:
         "answered": calls.groupby("model").size().to_dict(),
         "invalid": invalid,
         "errors": {
-            f"{r.model}/{r.vote_id}": r.error for r in calls.itertuples() if r.error
+            f"{r.model}/{r.vote_id}": r.error
+            for r in calls.itertuples()
+            if isinstance(r.error, str)
         },
         "status_counts": {
             a: table[f"{a}_status"].value_counts().to_dict() for a in vs.AXES
