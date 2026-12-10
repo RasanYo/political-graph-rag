@@ -354,7 +354,9 @@ async def run_jobs(state: dict, jobs: dict[str, list[Job]], label: str) -> dict:
                 job = queue.get_nowait()
             except asyncio.QueueEmpty:
                 return
-            if job.key in model.rows:
+            if job.key in model.rows and not model.cut_short(
+                model.rows[job.key], job.max_tokens
+            ):
                 tracker.tick(slot, new=False)
                 continue
             try:
@@ -719,7 +721,9 @@ async def phase_pilot(state: dict) -> None:
         n429 = run["retries_by_status"].get(slot, {}).get("429", 0)
         rate = n429 / max(1, run["new_calls"].get(slot, 0))
         conc = concurrency_from_429(rate)
-        state.setdefault("slots", {}).setdefault(slot, {})["concurrency"] = conc
+        if run["new_calls"].get(slot, 0) >= 30:  # a rerun with a few calls keeps it
+            state.setdefault("slots", {}).setdefault(slot, {})["concurrency"] = conc
+        conc = slot_config(state, slot)["concurrency"]
         gate[slot]["rate_429"] = rate
         gate[slot]["concurrency_set"] = conc
         print(

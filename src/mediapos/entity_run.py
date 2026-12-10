@@ -462,7 +462,7 @@ class Model:
         """`key` replaces the request hash as the cache key (the depiction run's
         spec key); the default keeps the NER behaviour unchanged."""
         k = key or sha([self.name, system, user, schema, max_tokens, attempt])
-        if k not in self.rows:
+        if k not in self.rows or self.cut_short(self.rows[k], max_tokens):
             async with self.gate:
                 self.budget.hold()
                 try:
@@ -480,6 +480,18 @@ class Model:
                     sink.flush()
         r = self.rows[k]
         return Reply(r["text"], r["finished"], r["cost"], r["input_tokens"], r["output_tokens"])
+
+    def cut_short(self, row: dict, max_tokens: int) -> bool:
+        """An endpoint answer cut off by a lower token cap than `max_tokens`.
+
+        It holds no answer, so it is asked again; the new row is appended under
+        the same key and wins on reload. Never true outside `endpoint`.
+        """
+        return (
+            self.endpoint is not None
+            and row.get("finish_reason") == "length"
+            and row.get("output_tokens", 0) < max_tokens
+        )
 
     async def _call(self, system: str, user: str, schema: dict | None, max_tokens: int) -> dict:
         if self.endpoint is not None:

@@ -440,3 +440,42 @@ def test_rate_limiter_spaces_requests_across_models():
 
     s = asyncio.run(go())
     assert all(b - a >= 0.095 for a, b in zip(s, s[1:], strict=False))
+
+
+def test_call_cut_by_a_lower_cap_is_asked_again(tmp_path):
+    import asyncio
+
+    import httpx
+
+    n = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        n.append(1)
+        body = json.loads(request.content)
+        cut = body["max_tokens"] < 100
+        usage = {
+            "prompt_tokens": 1,
+            "completion_tokens": body["max_tokens"] if cut else 20,
+        }
+        content = "" if cut else '{"label": "con"}'
+        choice = {
+            "finish_reason": "length" if cut else "stop",
+            "message": {"content": content},
+        }
+        return httpx.Response(
+            200, json={"model": "m", "usage": usage, "choices": [choice]}
+        )
+
+    m = _model_with(tmp_path, handler)
+    asyncio.run(m.ask("s", "u", max_tokens=50, key="k"))
+    assert m.rows["k"]["finish_reason"] == "length"
+    asyncio.run(m.ask("s", "u", max_tokens=50, key="k"))  # same cap: cached
+    assert len(n) == 1
+    asyncio.run(m.ask("s", "u", max_tokens=500, key="k"))  # higher cap: asked again
+    assert len(n) == 2 and m.rows["k"]["finish_reason"] == "stop"
+    from mediapos.entity_run import read_cache
+
+    rows, _ = read_cache(m.path)
+    assert (
+        len(rows) == 2 and {r["key"]: r for r in rows}["k"]["finish_reason"] == "stop"
+    )
