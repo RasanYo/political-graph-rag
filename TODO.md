@@ -4,6 +4,7 @@
 
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
 - [ ] Analyse the yes/no depiction gap per outlet, census the other entities, then decide on Q2/Q3
+- [.] Code the 2021 votes on six axes and label each vote article pro / con / mixed / neutral / no argument with three LLMs, then compute B and B* per outlet × vote — spec in `docs/vote_stance_spec.md`
 
 ## Done
 
