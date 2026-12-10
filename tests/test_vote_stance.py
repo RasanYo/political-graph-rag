@@ -418,3 +418,25 @@ def test_endpoint_failure_is_not_written(tmp_path):
     with pytest.raises(RuntimeError, match="refused"):
         asyncio.run(m.ask("sys", "user", key="k3"))
     assert m.retry_status == {"400": 1}
+
+
+def test_rate_limiter_spaces_requests_across_models():
+    import asyncio
+    import time
+
+    from mediapos.entity_run import RateLimiter
+
+    lim = RateLimiter(rpm=600)  # 0.1 s apart
+
+    async def go():
+        starts = []
+
+        async def one():
+            await lim.wait()
+            starts.append(time.monotonic())
+
+        await asyncio.gather(*(one() for _ in range(4)))
+        return sorted(starts)
+
+    s = asyncio.run(go())
+    assert all(b - a >= 0.095 for a, b in zip(s, s[1:], strict=False))

@@ -27,7 +27,7 @@ import os
 import re
 import time
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -351,6 +351,27 @@ class Reply:
     output_tokens: int
 
 
+class RateLimiter:
+    """Spaces request starts at least `60 / rpm` seconds apart, across every
+    model that shares it (a per-key limit counts all models together)."""
+
+    def __init__(self, rpm: float):
+        self.interval = 60.0 / rpm
+        self.next = 0.0
+        self.lock = asyncio.Lock()
+
+    async def wait(self) -> None:
+        async with self.lock:
+            t = time.monotonic()
+            if self.next > t:
+                await asyncio.sleep(self.next - t)
+            self.next = max(t, self.next) + self.interval
+
+    def pause(self, seconds: float) -> None:
+        """Hold every request for `seconds` (a 429 with retry-after)."""
+        self.next = max(self.next, time.monotonic() + seconds)
+
+
 @dataclass(frozen=True)
 class Endpoint:
     """An OpenAI-compatible chat endpoint other than OpenRouter.
@@ -368,6 +389,7 @@ class Endpoint:
     timeout: float = 300.0
     retries: int = 6
     backoff: float = 5.0
+    limiter: RateLimiter | None = field(default=None, compare=False)
 
 
 class Model:
@@ -571,11 +593,16 @@ class Model:
                 "json_schema": {"name": "answer", "strict": True, "schema": schema},
             }
         for attempt in range(ep.retries + 1):
+            if ep.limiter is not None:
+                await ep.limiter.wait()
             t0 = time.monotonic()
             status: int | str | None = None
+            retry_after = 0.0
             try:
                 resp = await self.http.post(ep.url, json=body)
                 status = resp.status_code
+                with contextlib.suppress(ValueError):
+                    retry_after = float(resp.headers.get("retry-after", 0) or 0)
                 data = resp.json() if resp.content else {}
             except httpx.TimeoutException:
                 status, data = "timeout", {}
@@ -594,7 +621,9 @@ class Model:
                 raise RuntimeError(f"endpoint refused the request: HTTP {status}")
             if attempt == ep.retries:
                 raise RuntimeError(f"endpoint kept failing: {status}")
-            await asyncio.sleep(min(300, ep.backoff * 2**attempt))
+            if status == 429 and ep.limiter is not None:
+                ep.limiter.pause(retry_after + 1)
+            await asyncio.sleep(max(retry_after, min(300, ep.backoff * 2**attempt)))
         choice = data["choices"][0]
         usage = data.get("usage") or {}
         details = usage.get("completion_tokens_details") or {}

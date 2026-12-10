@@ -228,9 +228,24 @@ class Job:
     max_tokens: int
 
 
+# The API allows 15 requests a minute per key, all models together (measured
+# 2026-12-10: x-ratelimit-limit 15). One pacer per process, under that limit.
+RPM = 14.0
+_LIMITER: er.RateLimiter | None = None
+
+
+def limiter() -> er.RateLimiter:
+    global _LIMITER
+    if _LIMITER is None:
+        _LIMITER = er.RateLimiter(RPM)
+    return _LIMITER
+
+
 def make_model(state: dict, slot: str) -> er.Model:
     cfg = slot_config(state, slot)
-    ep = er.Endpoint(vs.API_URL, vs.API_KEY_ENV, structured=cfg["structured"])
+    ep = er.Endpoint(
+        vs.API_URL, vs.API_KEY_ENV, structured=cfg["structured"], limiter=limiter()
+    )
     return er.Model(
         cfg["model_id"],
         er.Budget(float("inf"), 0.0),
