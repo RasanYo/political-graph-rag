@@ -4,11 +4,11 @@ vote_id,date,title_en,left_right_gptoss,left_right_glm,left_right_kimi,left_righ
 640,2021-03-07,Economic partnership agreement with Indonesia,-1,-1,-1,-1,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,-1,n/a,n/a,majority,1,1,1,1,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous
 641,2021-06-13,Initiative «For clean drinking water and healthy food»,1,1,1,1,unanimous,n/a,n/a,n/a,n/a,unanimous,1,1,1,1,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous
 642,2021-06-13,Initiative «For a Switzerland without artificial pesticides»,1,1,1,1,unanimous,n/a,n/a,n/a,n/a,unanimous,1,1,1,1,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous
-643,2021-06-13,COVID-19 Act,1,,0,,split,n/a,,1,,split,n/a,,n/a,n/a,majority,n/a,,n/a,n/a,majority,n/a,,n/a,n/a,majority,n/a,,1,,split
+643,2021-06-13,COVID-19 Act,1,0,0,0,majority,n/a,1,1,1,majority,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,1,1,1,majority
 644,2021-06-13,CO2 Act,1,1,1,1,unanimous,n/a,n/a,n/a,n/a,unanimous,1,1,1,1,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous
 645,2021-06-13,Act on police measures to combat terrorism,-1,-1,-1,-1,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous
 646,2021-09-26,"«99% Initiative» (Initiative «Reduce tax on salaries, tax capital fairly»)",1,1,1,1,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,1,1,1,1,unanimous
 647,2021-09-26,Marriage for all,1,1,1,1,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous
-648,2021-11-28,Nursing initiative,1,,1,1,majority,1,,1,1,majority,n/a,,n/a,n/a,majority,n/a,,n/a,n/a,majority,n/a,,n/a,n/a,majority,1,,1,1,majority
+648,2021-11-28,Nursing initiative,1,1,1,1,unanimous,1,1,1,1,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,1,n/a,1,1,majority
 649,2021-11-28,Justice initiative,1,0,0,0,majority,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous
-650,2021-11-28,Amendment to the COVID-19 Act (2nd revision),1,,0,,split,1,,1,1,majority,n/a,,n/a,n/a,majority,n/a,,n/a,n/a,majority,n/a,,n/a,n/a,majority,n/a,,1,,split
+650,2021-11-28,Amendment to the COVID-19 Act (2nd revision),1,0,0,0,majority,1,1,1,1,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,n/a,n/a,n/a,unanimous,n/a,1,1,1,majority

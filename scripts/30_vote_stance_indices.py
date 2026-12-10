@@ -102,13 +102,9 @@ def labels_table(state: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
             out[f"label_{s}"].astype(object).where(out[f"label_{s}"].notna(), None)
         )
     r0 = calls[(calls["replicate"] == 0) & calls["model"].isin(active)]
-    q = r0.pivot_table(
-        index=["article_id", "vote_id"],
-        columns="model",
-        values="quote_ok",
-        aggfunc="first",
-        dropna=False,
-    )
+    # Only the pairs that exist (a two-level pivot with dropna=False would cross
+    # every article with every vote).
+    q = r0.set_index(["article_id", "vote_id", "model"])["quote_ok"].unstack("model")
     q = q.reindex(columns=active)
     q.columns = [f"quote_ok_{s}" for s in q.columns]
     out = out.merge(q.reset_index(), on=["article_id", "vote_id"], how="left")

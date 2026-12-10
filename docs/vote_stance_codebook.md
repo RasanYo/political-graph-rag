@@ -1,6 +1,6 @@
 # Codebook — vote axes and article stance
 
-Version 1.0-draft, 2026-12-10. Spec: `docs/vote_stance_spec.md`. Measures:
+Version 1.0, frozen 2026-12-10 after the pilot (P5). Spec: `docs/vote_stance_spec.md`. Measures:
 `docs/vote_bias_measures.md`.
 
 Two prompts live in this file. The system prompt of each part is the text

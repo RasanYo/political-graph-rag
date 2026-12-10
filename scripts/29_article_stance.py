@@ -531,26 +531,28 @@ def health(calls: pd.DataFrame, expected: dict[str, int] | None = None) -> dict:
 def pair_table(
     calls: pd.DataFrame, slots: list[str], replicate: int = 0
 ) -> pd.DataFrame:
-    """One row per (article, vote): three labels, kept label, value, status (§ 4.2)."""
+    """One row per (article, vote) with a call: three labels, kept label, value,
+    status (§ 4.2). Invalid calls count as no label.
+
+    Built from the pairs that exist: a pivot over two index levels with
+    dropna=False would cross every article with every vote.
+    """
     c = calls[calls["replicate"] == replicate]
-    wide = c.pivot_table(
-        index=["article_id", "vote_id"],
-        columns="model",
-        values="label",
-        aggfunc="first",
-        dropna=False,
-    )
-    wide = wide.reindex(columns=slots)
+    labels: dict[tuple[str, str], dict[str, str | None]] = {}
+    for aid, vid, model, label in zip(
+        c["article_id"], c["vote_id"], c["model"], c["label"], strict=True
+    ):
+        labels.setdefault((aid, vid), {})[model] = None if pd.isna(label) else label
     out = []
-    for (aid, vid), row in wide.iterrows():
-        labels = [None if pd.isna(x) else x for x in row.tolist()]
-        kept, status = vs.majority_label(labels)
+    for (aid, vid), by_model in sorted(labels.items()):
+        row = [by_model.get(s) for s in slots]
+        kept, status = vs.majority_label(row)
         out.append(
             {
                 "article_id": aid,
                 "vote_id": vid,
-                **{f"label_{s}": lab for s, lab in zip(slots, labels, strict=True)},
-                "n_valid": sum(x is not None for x in labels),
+                **{f"label_{s}": lab for s, lab in zip(slots, row, strict=True)},
+                "n_valid": sum(x is not None for x in row),
                 "label": kept,
                 "value": vs.label_value(kept),
                 "status": status,
