@@ -4,12 +4,17 @@
 
 - [ ] Select well-covered votes against criteria fixed beforehand, then collect articles by outlet and month
 - [ ] Analyse the yes/no depiction gap per outlet, census the other entities, then decide on Q2/Q3
-- [.] Code the 2021 votes on six axes and label each vote article pro / con / mixed / neutral / no argument with three LLMs, then compute B and B* per outlet × vote — spec in `docs/vote_stance_spec.md`
 
 ## Done
 
 *Cut off at 3 months. Anything older lives in `DEVLOG.md`.*
 
+- [x] 2026-12-11 — Code the 2021 votes on six axes and label each vote
+      article pro / con / mixed / neutral / no argument with three LLMs, then
+      compute B and B* per outlet × vote — spec in `docs/vote_stance_spec.md`;
+      notebook 06. 3,024 pairs, 9,522 calls. Gate fails (α 0.606 de / 0.657
+      fr < 0.667): B is exploratory. Left–right check passes (9/11); fög
+      ρ 0.90 in both languages; evidence check fails for gpt-oss and GLM.
 - [x] 2026-12-04 — Draw how each outlet depicts the yes and no camps of each
       2021 vote — organisations only, `overall` sign, three figures in
       notebook 05; spec in `docs/depiction_camp_figures_spec.md`. Exploratory.
