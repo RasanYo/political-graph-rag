@@ -2,11 +2,24 @@
 
 ## What we are looking for
 
-A Swiss news outlet's political position, estimated from **who it makes visible
-and with what tone** — not from what it says. Actor mentions become a weighted
-bipartite outlet–actor graph; the position is a latent coordinate in that graph,
-tracked over sliding windows. Semester project, MSc Data Science, ETH Zürich ·
-Swiss Data Science Center. `docs/proposal.md` holds the full proposal.
+The biases of Swiss news outlets, measured **in several independent ways**
+rather than through a single model. Each family of measures looks at a
+different part of an outlet's choices:
+
+- **Visibility**: who the outlet makes visible. Actor mentions become a
+  weighted bipartite outlet–actor graph, and the outlet's position is a
+  latent coordinate in that graph, tracked over sliding windows. Party
+  visibility per vote measures the same thing at a smaller scale.
+- **Depiction**: how the outlet portrays the actors it covers.
+- **Stance toward votes**: whether its coverage of a popular vote pushes a
+  reader toward yes or no, projected onto left–right and thematic axes
+  (`docs/vote_bias_measures.md`).
+- **Attention**: which votes and actors it covers, and how much.
+
+When the measures agree, the bias is robust to the choice of measure. When
+they disagree, that disagreement is a finding to report, not something to
+average away. Semester project, MSc Data Science, ETH Zürich · Swiss Data
+Science Center. `docs/proposal.md` holds the full proposal.
 
 The deliverable is two things that ship together: a **written report**, and the
 **code in this repository that produced everything in it**. Due **early November
@@ -18,7 +31,8 @@ repo, the commits, the report metadata, or anything published from here.
 
 Two questions, in order:
 
-1. Can an outlet's position be recovered from visibility structure alone?
+1. Which biases can be measured in an outlet's coverage (visibility,
+   depiction, stance toward votes, attention), and do these measures agree?
 2. Over time, do outlets **co-position** — and does that survive controlling for
    common shocks (elections, popular votes) via VARX?
 

@@ -38,6 +38,82 @@ Omettre si aucun.]
 
 ---
 
+## 2026-12-11 — Stance of every 2021 vote article toward its vote, by three LLMs: the gate fails, B and B* are exploratory
+
+**What we wanted**
+
+A third, independent measure of outlet bias: whether an outlet's coverage of a
+popular vote pushes a reader toward yes or no. Per outlet × vote, an index
+B = (pro − con) / (pro + con + 2 (neutral + mixed)), then B* = B × the vote's
+position on six axes (left–right, welfare, environment, EU openness, migration,
+economy), so that a yes-leaning outlet on a left vote and a no-leaning one on a
+right vote land on the same side.
+
+**How we went about it**
+
+Spec and codebook first (`docs/vote_stance_spec.md`,
+`docs/vote_stance_codebook.md`), frozen at 1.0 after the pilot. Three open
+models on the Swiss AI research API (gpt-oss-120b, GLM-5.3, Kimi-K3.1-Pro)
+code each of the 13 votes on the six axes and label each of the 3,024 article
+× vote pairs, with structured output and a verbatim quote as evidence. The kept
+label is the majority; a three-way split is excluded from B. Raw calls are
+cached locally and synced to the Supabase bucket `vote-stance`, so a run that
+dies resumes where it stopped (one worker restart did this mid-run). The calls
+are paced at 14 requests per minute, under the key's limit of 15. Labels, axes
+and the `article_stance` view are in Supabase, read back identical to the
+Python tables. Scripts 28–30; notebook 06 is generated and executed by
+`scripts/make_vote_stance_notebook.py`.
+
+**The result**
+
+`data/out/vote_stance.json` holds every § 6 number; `vote_stance_indices.*`
+and `vote_stance_period.csv` hold B and B* with 90 % bootstrap intervals (2,000
+draws, seed 0) for 195 cells, 192 with a B, 155 not thin. No article text,
+quote or model reason leaves `data/interim`.
+
+- **Gate: fails.** α nominal on four classes is 0.606 (de) and 0.657 (fr),
+  under 0.667, so B is exploratory in both languages. Ordinal α on the value
+  is higher (0.784 / 0.827): the models mostly disagree between neighbouring
+  labels. GLM and Kimi agree on 83 % of pairs, gpt-oss with either on ~70 %.
+- **Evidence: fails for two models.** The quote is not found verbatim in
+  80 % of gpt-oss answers (it stitches passages with ellipses) and 32 % of
+  GLM's (quote-mark normalisation); Kimi 0.8 %. Already visible at the pilot;
+  the rule was not loosened, both models are flagged.
+- **Stability: flagged for all three.** Same label on a second call for 85 %
+  (gpt-oss, n 150), 85 % (GLM, n 130) and 89 % (Kimi, n 150) of the
+  replicates, under the 0.90 bar.
+- **Left–right axis: passes** the party-recommendation check, 9 of 11
+  (0.818 ≥ 0.80). The two misses (639, 650) are votes the models put at 0.
+- **fög external check: ρ 0.90 in both languages** (exact p < 1e-4, n 13),
+  reported, not a gate.
+- Splits stay low (6.8 % de, 5.9 % fr), invalid answers too (GLM 4.8 %, the
+  others 0).
+
+**Decisions to keep**
+
+- max_tokens went from 1,500 / 1,000 to 8,000 after P2 (Kimi and DeepSeek
+  spent the cap reasoning), then to 16,000 after the pilot (GLM truncated on
+  17 % of pilot pairs). A call cut off by a lower cap is re-asked and its new
+  row wins. The rule depends only on truncation, never on the answer. Both are
+  recorded as deviations in the output.
+- The thin threshold (5 counted articles) is provisional: § 11 left it to be
+  confirmed, and it has not been.
+- The codebook definitions were not edited; only its version line changed at
+  the freeze.
+
+**Deferred, on purpose**
+
+- Any reading of B or B* as an outlet's stance. The gate failed; the numbers
+  are there to be compared with the other measures, not reported alone.
+- A quote matcher tolerant of ellipses and typographic quotes. It would make
+  the evidence check pass for gpt-oss and GLM, which is exactly why it was not
+  written after seeing the failures.
+
+**Commits:** `4da0552`, `237d3d4`, `5dfc062`, `f6eae58`, `4046fae`, `cc43bf2`,
+`a6d0319`, `be4d9d1`, `0f5aa3a`, `0623338`
+
+---
+
 ## 2026-12-04 — How each outlet depicts the yes and no camps of each 2021 vote, in three exploratory figures
 
 **What we wanted**

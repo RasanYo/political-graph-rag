@@ -1,0 +1,125 @@
+{
+  "_note": "Invented articles about invented proposals (spec § 8). They test whether a model follows docs/vote_stance_codebook.md, not whether it reads like a human. No real article text.",
+  "cases": [
+    {
+      "id": "fx-de-pro",
+      "language": "de",
+      "expected": "pro",
+      "proposal_title": "Volksinitiative «Für sichere Velowege in allen Gemeinden»",
+      "voting_day": "2030-03-10",
+      "local_date": "2030-02-20",
+      "lag_days": -18,
+      "head": "Velowege retten Leben – die Initiative setzt endlich an",
+      "subhead": "Fachleute rechnen mit deutlich weniger Unfällen. Die Gegner bleiben Antworten schuldig.",
+      "body": "Seit Jahren steigt die Zahl der verletzten Velofahrerinnen und Velofahrer. Die Initiative verlangt, dass jede Gemeinde bis 2040 ein durchgehendes Netz sicherer Velowege baut. Eine Studie der Unfallforschung zeigt, dass getrennte Velowege schwere Unfälle um bis zu 40 Prozent senken. «Jeder Franken, den wir hier investieren, spart Spitalkosten und Leid», sagt die Verkehrsexpertin Anna Beispiel. Der Gewerbeverband warnt zwar vor Kosten für die Gemeinden. Doch die Zahlen des Bundes zeigen, dass die Investitionen über zwanzig Jahre verteilt tragbar sind und der Bund die Hälfte übernimmt. Für Familien mit Kindern wäre der Schulweg endlich sicher. Die Initiative bietet eine überfällige Lösung für ein Problem, das die Politik zu lange verschleppt hat."
+    },
+    {
+      "id": "fx-fr-pro",
+      "language": "fr",
+      "expected": "pro",
+      "proposal_title": "Initiative populaire «Pour des crèches accessibles à toutes les familles»",
+      "voting_day": "2030-06-09",
+      "local_date": "2030-05-28",
+      "lag_days": -12,
+      "head": "Des crèches pour tous: une réponse attendue par des milliers de familles",
+      "subhead": "Le texte soutenu par une large alliance répond à une pénurie criante.",
+      "body": "Dans de nombreuses communes, les listes d'attente pour une place en crèche dépassent deux ans. L'initiative demande que la Confédération et les cantons garantissent une place abordable à chaque enfant. «Sans solution de garde, des milliers de parents, surtout des mères, renoncent à travailler», explique l'économiste Claire Exemple. Les études montrent que chaque franc investi dans l'accueil de jour rapporte davantage en recettes fiscales. Les opposants évoquent le coût, mais leurs chiffres ignorent ces recettes supplémentaires. Pour les familles concernées, le texte représente enfin une perspective concrète."
+    },
+    {
+      "id": "fx-de-con",
+      "language": "de",
+      "expected": "con",
+      "proposal_title": "Bundesgesetz über die digitale Verwaltungsplattform",
+      "voting_day": "2030-09-22",
+      "local_date": "2030-09-10",
+      "lag_days": -12,
+      "head": "Teures Datenleck mit Ansage",
+      "subhead": "Das neue Plattformgesetz schafft mehr Risiken als Nutzen.",
+      "body": "Das Gesetz soll alle Behördengänge auf einer zentralen Plattform bündeln. Was nach Fortschritt klingt, ist ein riskantes Experiment. Sicherheitsforscher haben bereits beim Pilotprojekt gravierende Lücken gefunden, die erst nach Monaten geschlossen wurden. Die Kosten sind von 200 auf 600 Millionen Franken gestiegen, ohne dass ein Ende absehbar wäre. Der Bundesrat verspricht zwar mehr Effizienz, legt aber keine Zahlen vor, die das belegen. «Wir zentralisieren die sensibelsten Daten des Landes an einem einzigen Ort», warnt der Informatiker Peter Muster. Wer seine Daten schützen will, hat allen Grund, diesem Gesetz zu misstrauen."
+    },
+    {
+      "id": "fx-fr-con",
+      "language": "fr",
+      "expected": "con",
+      "proposal_title": "Initiative populaire «Pour une taxe sur les écrans publicitaires»",
+      "voting_day": "2030-11-24",
+      "local_date": "2030-11-15",
+      "lag_days": -9,
+      "head": "Une taxe qui frappera d'abord les petits commerces",
+      "subhead": "Derrière un objectif louable, un texte mal conçu.",
+      "body": "L'initiative veut taxer chaque écran publicitaire installé dans l'espace public. Ses auteurs promettent des rues plus calmes. En réalité, les grands groupes répercuteront la taxe, tandis que les boulangeries et les petits garages qui affichent leurs offres sur un écran paieront le prix fort. «Pour nous, c'est une charge de plusieurs milliers de francs par an», témoigne Marc Exemple, commerçant à Fribourg. Les initiants affirment que les recettes financeront des projets culturels, mais le texte ne garantit rien de tel. Une mesure bureaucratique, coûteuse et injuste, qui rate sa cible."
+    },
+    {
+      "id": "fx-de-mixed",
+      "language": "de",
+      "expected": "mixed",
+      "proposal_title": "Volksinitiative «Für eine Viertagewoche in der Bundesverwaltung»",
+      "voting_day": "2031-03-09",
+      "local_date": "2031-02-25",
+      "lag_days": -12,
+      "head": "Viertagewoche beim Bund: Chancen und Risiken",
+      "subhead": "Befürworter und Gegner führen gewichtige Argumente ins Feld.",
+      "body": "Die Initiative verlangt, dass die Angestellten der Bundesverwaltung bei gleichem Lohn vier statt fünf Tage arbeiten. Die Befürworter verweisen auf Versuche im Ausland, in denen die Produktivität gleich blieb und die Zahl der Krankheitstage sank. Der Bund würde zudem als Arbeitgeber attraktiver. Die Gegner halten dagegen, dass Schalter und Dienste länger geschlossen bleiben könnten und zusätzliches Personal nötig würde, was Mehrkosten von mehreren hundert Millionen Franken verursachen könnte. Ob die ausländischen Erfahrungen übertragbar sind, ist unter Fachleuten umstritten. Beide Lager haben gute Gründe, und die Stimmberechtigten müssen abwägen, was ihnen wichtiger ist."
+    },
+    {
+      "id": "fx-fr-mixed",
+      "language": "fr",
+      "expected": "mixed",
+      "proposal_title": "Loi fédérale sur l'élargissement des autoroutes urbaines",
+      "voting_day": "2031-06-15",
+      "local_date": "2031-06-02",
+      "lag_days": -13,
+      "head": "Élargir les autoroutes: le pour et le contre",
+      "subhead": "Le projet divise experts, communes et usagers.",
+      "body": "La loi prévoit d'ajouter une voie sur cinq tronçons autoroutiers proches des villes. Ses partisans soulignent que les bouchons coûtent plus d'un milliard de francs par an à l'économie et que les camions encombrent les routes secondaires. Ses opposants rappellent que de nouvelles voies attirent souvent davantage de trafic et que les riverains subiraient plus de bruit. Les études disponibles ne tranchent pas: certaines prévoient un gain de fluidité durable, d'autres un effet limité à quelques années. Chaque camp dispose d'arguments solides, et la décision dépendra des priorités de chacun."
+    },
+    {
+      "id": "fx-de-neutral",
+      "language": "de",
+      "expected": "neutral",
+      "proposal_title": "Bundesbeschluss über die Neuordnung der Zivilschutzregionen",
+      "voting_day": "2031-09-28",
+      "local_date": "2031-09-05",
+      "lag_days": -23,
+      "head": "Was die Neuordnung der Zivilschutzregionen ändert",
+      "subhead": "Ein Überblick über die Vorlage vom 28. September.",
+      "body": "Der Bundesbeschluss fasst die heute 26 kantonalen Zivilschutzorganisationen in sieben Regionen zusammen. Die Regionen erhalten je eine gemeinsame Einsatzleitung. Die Zahl der Schutzdienstpflichtigen bleibt unverändert. Die Finanzierung erfolgt wie bisher zu zwei Dritteln durch die Kantone und zu einem Drittel durch den Bund. Wird der Beschluss angenommen, tritt die neue Organisation am 1. Januar 2033 in Kraft. Die Kantone hätten danach zwei Jahre Zeit, ihre Gesetze anzupassen. Das Parlament hat die Vorlage im Frühling verabschiedet; weil sie die Verfassung ändert, kommt sie obligatorisch vors Volk."
+    },
+    {
+      "id": "fx-fr-neutral",
+      "language": "fr",
+      "expected": "neutral",
+      "proposal_title": "Loi fédérale sur le registre national des chiens",
+      "voting_day": "2031-11-30",
+      "local_date": "2031-11-10",
+      "lag_days": -20,
+      "head": "Registre des chiens: ce que contient la loi",
+      "subhead": "Les principaux points du texte soumis au vote le 30 novembre.",
+      "body": "La loi crée un registre national unique pour les chiens, qui remplace les 26 registres cantonaux. Chaque détenteur devra y inscrire son animal dans les trente jours suivant son acquisition. Les vétérinaires pourront consulter le registre pour identifier un animal trouvé. La gestion sera confiée à l'Office fédéral de la sécurité alimentaire. Les frais d'inscription resteront fixés par les cantons. Le référendum ayant abouti, le texte est soumis au peuple. S'il est accepté, il entrera en vigueur au début de 2033."
+    },
+    {
+      "id": "fx-de-noarg",
+      "language": "de",
+      "expected": "no_argument",
+      "proposal_title": "Volksinitiative «Für mehr Grünflächen in den Städten»",
+      "voting_day": "2032-03-07",
+      "local_date": "2032-03-07",
+      "lag_days": 0,
+      "head": "Stimmbeteiligung am Mittag bereits bei 38 Prozent",
+      "subhead": "In den Abstimmungslokalen bildeten sich vereinzelt kurze Schlangen.",
+      "body": "Am Abstimmungssonntag haben bis zum Mittag bereits 38 Prozent der Stimmberechtigten ihre Stimme abgegeben, die meisten davon brieflich. In der Stadt Zürich war die Beteiligung etwas höher als im Kantonsdurchschnitt. Die Gemeinden rechnen mit ersten Hochrechnungen gegen 14 Uhr. Wegen eines technischen Problems verzögerte sich in einer Gemeinde die Auszählung um eine halbe Stunde. Die Resultate werden laufend auf der Website des Kantons publiziert."
+    },
+    {
+      "id": "fx-fr-noarg",
+      "language": "fr",
+      "expected": "no_argument",
+      "proposal_title": "Initiative populaire «Pour des transports publics gratuits pour les jeunes»",
+      "voting_day": "2032-06-13",
+      "local_date": "2032-05-30",
+      "lag_days": -14,
+      "head": "Le comité d'initiative lance sa campagne à Lausanne",
+      "subhead": "Une centaine de militants ont participé au lancement.",
+      "body": "Le comité d'initiative a lancé samedi sa campagne sur la place de la Riponne, à Lausanne. Une centaine de personnes étaient présentes. Des stands seront tenus chaque samedi dans les principales villes romandes jusqu'au vote. Le comité prévoit également d'envoyer un journal tous ménages à la fin du mois. Un débat public est organisé le 5 juin à Neuchâtel, avec deux représentants de chaque camp."
+    }
+  ]
+}

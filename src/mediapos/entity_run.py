@@ -27,7 +27,7 @@ import os
 import re
 import time
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -351,6 +351,47 @@ class Reply:
     output_tokens: int
 
 
+class RateLimiter:
+    """Spaces request starts at least `60 / rpm` seconds apart, across every
+    model that shares it (a per-key limit counts all models together)."""
+
+    def __init__(self, rpm: float):
+        self.interval = 60.0 / rpm
+        self.next = 0.0
+        self.lock = asyncio.Lock()
+
+    async def wait(self) -> None:
+        async with self.lock:
+            t = time.monotonic()
+            if self.next > t:
+                await asyncio.sleep(self.next - t)
+            self.next = max(t, self.next) + self.interval
+
+    def pause(self, seconds: float) -> None:
+        """Hold every request for `seconds` (a 429 with retry-after)."""
+        self.next = max(self.next, time.monotonic() + seconds)
+
+
+@dataclass(frozen=True)
+class Endpoint:
+    """An OpenAI-compatible chat endpoint other than OpenRouter.
+
+    No provider routing, no reasoning switch, cost 0 (the API reports none).
+    `structured` False sends no `response_format`; the caller then parses the
+    first JSON object of the answer. A request still failing after `retries`
+    retries raises RuntimeError and is not written to the cache. The answer's
+    reasoning text is never stored; its token count is.
+    """
+
+    url: str
+    key_env: str
+    structured: bool = True
+    timeout: float = 300.0
+    retries: int = 6
+    backoff: float = 5.0
+    limiter: RateLimiter | None = field(default=None, compare=False)
+
+
 class Model:
     """One chat model behind a disk cache, a concurrency gate and the budget.
 
@@ -365,11 +406,17 @@ class Model:
         work: Path = WORK,
         concurrency: int | None = None,
         temperature: float | None = 0,
+        endpoint: Endpoint | None = None,
     ):
-        """`temperature` None omits the field (models that refuse it)."""
+        """`temperature` None omits the field (models that refuse it).
+
+        `endpoint` None keeps the OpenRouter / Anthropic behaviour unchanged.
+        """
         load_dotenv(REPO_ROOT / ".env")
         self.name, self.budget = name, budget
         self.temperature = temperature
+        self.endpoint = endpoint
+        self.retry_status: collections.Counter = collections.Counter()
         self.gate = asyncio.Semaphore(concurrency or CONCURRENCY[name])
         self.path = cache_path(name, work)
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -384,7 +431,12 @@ class Model:
             self.rows[row["key"]] = row
         self.lock = asyncio.Lock()
         self.calls = 0
-        if name == HAIKU:
+        if endpoint is not None:
+            self.http = httpx.AsyncClient(
+                timeout=httpx.Timeout(endpoint.timeout, connect=30),
+                headers={"Authorization": f"Bearer {os.environ[endpoint.key_env]}"},
+            )
+        elif name == HAIKU:
             self.anthropic = anthropic.AsyncAnthropic()
         else:
             self.http = httpx.AsyncClient(
@@ -393,7 +445,7 @@ class Model:
             )
 
     async def close(self) -> None:
-        if self.name == HAIKU:
+        if self.endpoint is None and self.name == HAIKU:
             await self.anthropic.close()
         else:
             await self.http.aclose()
@@ -410,7 +462,7 @@ class Model:
         """`key` replaces the request hash as the cache key (the depiction run's
         spec key); the default keeps the NER behaviour unchanged."""
         k = key or sha([self.name, system, user, schema, max_tokens, attempt])
-        if k not in self.rows:
+        if k not in self.rows or self.cut_short(self.rows[k], max_tokens):
             async with self.gate:
                 self.budget.hold()
                 try:
@@ -429,7 +481,21 @@ class Model:
         r = self.rows[k]
         return Reply(r["text"], r["finished"], r["cost"], r["input_tokens"], r["output_tokens"])
 
+    def cut_short(self, row: dict, max_tokens: int) -> bool:
+        """An endpoint answer cut off by a lower token cap than `max_tokens`.
+
+        It holds no answer, so it is asked again; the new row is appended under
+        the same key and wins on reload. Never true outside `endpoint`.
+        """
+        return (
+            self.endpoint is not None
+            and row.get("finish_reason") == "length"
+            and row.get("output_tokens", 0) < max_tokens
+        )
+
     async def _call(self, system: str, user: str, schema: dict | None, max_tokens: int) -> dict:
+        if self.endpoint is not None:
+            return await self._endpoint(system, user, schema, max_tokens)
         if self.name == HAIKU:
             return await self._anthropic(system, user, schema, max_tokens)
         return await self._openrouter(system, user, schema, max_tokens)
@@ -518,6 +584,74 @@ class Model:
             "cost": float(data["usage"].get("cost") or 0.0),
             "input_tokens": data["usage"].get("prompt_tokens", 0),
             "output_tokens": data["usage"].get("completion_tokens", 0),
+        }
+
+
+    async def _endpoint(self, system, user, schema, max_tokens) -> dict:
+        ep = self.endpoint
+        body: dict[str, Any] = {
+            "model": self.name,
+            "max_tokens": max_tokens,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+        }
+        if self.temperature is not None:
+            body["temperature"] = self.temperature
+        if schema is not None and ep.structured:
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "answer", "strict": True, "schema": schema},
+            }
+        for attempt in range(ep.retries + 1):
+            if ep.limiter is not None:
+                await ep.limiter.wait()
+            t0 = time.monotonic()
+            status: int | str | None = None
+            retry_after = 0.0
+            try:
+                resp = await self.http.post(ep.url, json=body)
+                status = resp.status_code
+                with contextlib.suppress(ValueError):
+                    retry_after = float(resp.headers.get("retry-after", 0) or 0)
+                data = resp.json() if resp.content else {}
+            except httpx.TimeoutException:
+                status, data = "timeout", {}
+            except (httpx.TransportError, json.JSONDecodeError):
+                status, data = "network", {}
+            latency = time.monotonic() - t0
+            if status == 200 and isinstance(data, dict) and data.get("choices"):
+                break
+            retryable = status in ("timeout", "network") or (
+                isinstance(status, int) and (status == 429 or status >= 500)
+            )
+            if status == 200:
+                retryable = True  # a 200 without choices: treat as a server fault
+            self.retry_status[str(status)] += 1
+            if not retryable:
+                raise RuntimeError(f"endpoint refused the request: HTTP {status}")
+            if attempt == ep.retries:
+                raise RuntimeError(f"endpoint kept failing: {status}")
+            if status == 429 and ep.limiter is not None:
+                ep.limiter.pause(retry_after + 1)
+            await asyncio.sleep(max(retry_after, min(300, ep.backoff * 2**attempt)))
+        choice = data["choices"][0]
+        usage = data.get("usage") or {}
+        details = usage.get("completion_tokens_details") or {}
+        return {
+            "model": self.name,
+            "served_model": data.get("model"),
+            "provider": "endpoint",
+            "text": choice["message"].get("content") or "",
+            "finished": choice.get("finish_reason") == "stop",
+            "finish_reason": choice.get("finish_reason"),
+            "cost": 0.0,
+            "input_tokens": usage.get("prompt_tokens", 0),
+            "output_tokens": usage.get("completion_tokens", 0),
+            "reasoning_tokens": details.get("reasoning_tokens") or 0,
+            "latency_s": round(latency, 3),
+            "structured": schema is not None and ep.structured,
         }
 
 

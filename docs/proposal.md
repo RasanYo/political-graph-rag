@@ -10,11 +10,18 @@
 
 The literature on media bias detection is extensive but dominated by two limitations. First, it relies heavily on content-based sentiment analysis, even though recent work shows this approach is fragile on journalistic text and is outperformed by *stance*- or *actor-visibility*-based approaches. Second, it is almost entirely centered on the two-party, English-language U.S. system.
 
-This project adopts the **visibility** approach: instead of analyzing what a media outlet *says*, it measures *which political actors it makes visible and with what tone*. An outlet's ideological position then emerges from its editorial amplification choices, turning a noisy NLP problem into a graph and latent-position estimation problem that is more robust and statistically richer. The Swiss setting — multilingual and multi-party — is a largely unexplored testbed.
+This project does not rely on a single approach. It measures the possible biases of an outlet in **several independent ways**, each looking at a different part of its editorial choices:
+
+- **Visibility**: *which political actors it makes visible*. An outlet's ideological position emerges from its amplification choices, turning a noisy NLP problem into a graph and latent-position estimation problem. Party visibility is also measured vote by vote.
+- **Depiction**: *how it portrays the actors it covers*.
+- **Stance toward votes**: whether its coverage of a federal popular vote pushes a reader toward yes or no, projected onto left–right and thematic axes.
+- **Attention**: *which votes and actors it covers, and how much*.
+
+Agreement between these measures shows a bias that does not depend on how it is measured; disagreement is a result in its own right. The Swiss setting — multilingual, multi-party, with frequent popular votes — is a largely unexplored testbed.
 
 ## Research Questions
 
-1. Can the political position of a Swiss news outlet be quantified solely from the visibility structure of the actors it covers, without fine-grained content analysis?
+1. Which biases of a Swiss news outlet can be measured from its coverage (visibility, depiction, stance toward popular votes, attention), and do these measures agree?
 2. Applied over time windows, does this measure reveal **co-positioning** dynamics between outlets, and do these survive controlling for common external shocks (elections, popular votes)?
 
 ## Data
