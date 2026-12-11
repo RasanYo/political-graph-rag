@@ -927,11 +927,14 @@ def phase_store(state: dict) -> None:
     # The view holds only pairs with at least one valid call of an active model.
     lp = {}
     for r in pairs[pairs["n_valid"] > 0].to_dict("records"):
-        labels = {s: r[f"label_{s}"] for s in active if r[f"label_{s}"] is not None}
+        # clean(): pandas holds a missing label as NaN, the view as null.
+        labels = {
+            s: r[f"label_{s}"] for s in active if clean(r[f"label_{s}"]) is not None
+        }
         lp[(r["article_id"], r["vote_id"])] = (
             labels,
             int(r["n_valid"]),
-            r["label"],
+            clean(r["label"]),
             clean(r["value"]),
             r["status"],
         )

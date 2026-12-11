@@ -68,7 +68,10 @@ N_BOOT_ALPHA = 1_000
 
 
 def axes_table() -> pd.DataFrame:
-    t = pd.read_csv(AXES_CSV, dtype={"vote_id": str})
+    # keep_default_na=False: "n/a" is a value, not a missing cell.
+    t = pd.read_csv(
+        AXES_CSV, dtype={"vote_id": str}, keep_default_na=False, na_values=[""]
+    )
     for a in vs.AXES:
         t[a] = t[a].astype(object).where(t[a].notna(), None)
         t[a] = t[a].map(lambda x: None if x is None else str(x).replace(".0", ""))

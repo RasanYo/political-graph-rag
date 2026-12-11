@@ -1,0 +1,1730 @@
+{
+ "spec": "docs/vote_stance_spec.md",
+ "codebook": "docs/vote_stance_codebook.md",
+ "created_at": "2026-12-11T00:39:51+00:00",
+ "git_commit": "0f5aa3a4aa31bcd16a8f178fce02f4638f2263d1",
+ "models": {
+  "gptoss": {
+   "model_id": "RCP-AIaaS/openai/gpt-oss-120b",
+   "structured": true,
+   "concurrency": 4
+  },
+  "glm": {
+   "model_id": "CSCS-Inference/zai-org/GLM-5.3",
+   "structured": true,
+   "concurrency": 16
+  },
+  "kimi": {
+   "model_id": "RCP-AIaaS/moonshotai/Kimi-K3.1-Pro",
+   "structured": true,
+   "concurrency": 8
+  }
+ },
+ "active": [
+  "gptoss",
+  "glm",
+  "kimi"
+ ],
+ "standin": {},
+ "standin_reason": {},
+ "max_tokens": {
+  "axes": 16000,
+  "stance": 16000
+ },
+ "deviations": [
+  {
+   "what": "max_tokens raised from 1,500 (axes) and 1,000 (articles) to 8,000 for both parts and every model",
+   "why": "at P2, Kimi and the DeepSeek stand-in spent the whole 1,500-token cap on reasoning on the probe vote (finish_reason length); a token probe showed GLM, Kimi and DeepSeek using up to 3,117 / 2,782 / 4,144 reasoning tokens on an article. Reasoning stays at the server default; max_tokens only caps it. Spec § 9 lists max_tokens among the mechanics the run may set; no label or axis definition changed.",
+   "when": "after P2, before any P3 call"
+  },
+  {
+   "what": "max_tokens raised from 8,000 to 16,000 for both parts and every model; every call cut off by the lower cap (finish_reason length, no answer) is sent again under the new cap, its new row appended under the same key",
+   "why": "at P5, GLM was truncated at 8,000 tokens on 10 of 60 pilot pairs (17 % invalid) and on 3 of 13 vote-axes calls (643, 648, 650); its finished calls reasoned up to 7,211 tokens (p90 3,690), so the truncations are the tail of the same distribution. The rule depends only on truncation, never on an answer's content. Mechanics only (spec § 9).",
+   "when": "after P5's first pass, before P6; applied to the P3 axes calls as well"
+  }
+ ],
+ "shas": {
+  "axes_codebook": "3676e749696f1a0d3b9f156656dea7f06ccb96d48f92f3fac82cae8295a9fa7a",
+  "axes_prompt": "5405c285b3078c12d6df4e34970b4a49da2f06e67a47458e63b8f5cfabc2f62e",
+  "stance_codebook": "cb2de0a394caf71374670b7dbed88620f2cb98dc9180546cdaa7d1d603ea1e6b",
+  "stance_prompt": "0aebddd44943686e68e6308477dfd5912864a65e531f11b0fb0e12d6b02fe902"
+ },
+ "inputs": {
+  "at": "2026-12-10T12:11:30+00:00",
+  "manifest_created_at": "2026-12-10T12:00:59+00:00",
+  "manifest_git_commit": "237d3d41e9010840c520407989bbfd99a341352c",
+  "files": {
+   "articles.parquet": {
+    "sha256": "4ca670cd9adfe76e4d009faa491902cd4487d051bf0ba7c0bbd14c80bfb4385f",
+    "rows": 3024
+   },
+   "votes.parquet": {
+    "sha256": "1d35f78650461043820f48d0f550b72ad4acb98765706d74980c0cbfd190c683",
+    "rows": 13
+   },
+   "checks.parquet": {
+    "sha256": "a2e90c827e37b40694f91752a49e996342d33bac06da3bc7f1a7226498bfd718",
+    "rows": 13
+   }
+  },
+  "duplicated_ids": 71,
+  "duplicated_ids_with_differing_text": 60
+ },
+ "thin_threshold": 5,
+ "thin_threshold_status": "provisional (spec § 11), not confirmed before P9",
+ "seed": 0,
+ "counts": {
+  "pairs": 3024,
+  "by_language": {
+   "de": 2074,
+   "fr": 950
+  },
+  "calls_replicate_0": 9072,
+  "calls_replicate_1": 450,
+  "kept_labels": {
+   "pro": 1266,
+   "con": 868,
+   "no_argument": 313,
+   "mixed": 282,
+   "neutral": 97
+  }
+ },
+ "phases": {
+  "probe": {
+   "at": "2026-12-10T12:12:35+00:00",
+   "vote": "644",
+   "models": {
+    "gptoss": {
+     "structured_True": {
+      "answered": true,
+      "valid": true,
+      "error": null,
+      "served_model": "RCP-AIaaS/openai/gpt-oss-120b",
+      "finish_reason": "stop",
+      "input_tokens": 780,
+      "output_tokens": 538,
+      "reasoning_tokens": 358,
+      "latency_s": 3.897,
+      "values": {
+       "left_right": "1",
+       "welfare": "n/a",
+       "environment": "1",
+       "eu_openness": "n/a",
+       "migration": "n/a",
+       "economy": "n/a"
+      }
+     },
+     "structured_output_supported": true,
+     "answers": true
+    },
+    "glm": {
+     "structured_True": {
+      "answered": true,
+      "valid": true,
+      "error": null,
+      "served_model": "CSCS-Inference/zai-org/GLM-5.3",
+      "finish_reason": "stop",
+      "input_tokens": 727,
+      "output_tokens": 783,
+      "reasoning_tokens": 591,
+      "latency_s": 12.82,
+      "values": {
+       "left_right": "1",
+       "welfare": "n/a",
+       "environment": "1",
+       "eu_openness": "n/a",
+       "migration": "n/a",
+       "economy": "n/a"
+      }
+     },
+     "structured_output_supported": true,
+     "answers": true
+    },
+    "kimi": {
+     "structured_True": {
+      "answered": true,
+      "valid": false,
+      "error": "truncated: the answer did not finish",
+      "served_model": "RCP-AIaaS/moonshotai/Kimi-K3.1-Pro",
+      "finish_reason": "length",
+      "input_tokens": 1158,
+      "output_tokens": 1500,
+      "reasoning_tokens": 1500,
+      "latency_s": 41.301,
+      "values": {
+       "left_right": null,
+       "welfare": null,
+       "environment": null,
+       "eu_openness": null,
+       "migration": null,
+       "economy": null
+      }
+     },
+     "structured_output_supported": true,
+     "answers": true
+    },
+    "deepseek": {
+     "structured_True": {
+      "answered": true,
+      "valid": false,
+      "error": "truncated: the answer did not finish",
+      "served_model": "RCP-AIaaS/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "finish_reason": "length",
+      "input_tokens": 748,
+      "output_tokens": 1500,
+      "reasoning_tokens": 1500,
+      "latency_s": 26.021,
+      "values": {
+       "left_right": null,
+       "welfare": null,
+       "environment": null,
+       "eu_openness": null,
+       "migration": null,
+       "economy": null
+      }
+     },
+     "structured_output_supported": true,
+     "answers": true
+    }
+   },
+   "active": [
+    "gptoss",
+    "glm",
+    "kimi"
+   ]
+  },
+  "axes": {
+   "at": "2026-12-10T12:58:33+00:00",
+   "run": {
+    "at": "2026-12-10T12:58:33+00:00",
+    "jobs": {
+     "gptoss": 13,
+     "glm": 13,
+     "kimi": 13
+    },
+    "new_calls": {
+     "gptoss": 0,
+     "glm": 3,
+     "kimi": 0
+    },
+    "failed": {},
+    "retries_by_status": {
+     "gptoss": {},
+     "glm": {},
+     "kimi": {}
+    },
+    "minutes": 1.54
+   },
+   "slots": [
+    "gptoss",
+    "glm",
+    "kimi"
+   ],
+   "answered": {
+    "glm": 13,
+    "gptoss": 13,
+    "kimi": 13
+   },
+   "invalid": {
+    "glm": 0,
+    "gptoss": 0,
+    "kimi": 0
+   },
+   "errors": {},
+   "status_counts": {
+    "left_right": {
+     "unanimous": 9,
+     "majority": 4
+    },
+    "welfare": {
+     "unanimous": 12,
+     "majority": 1
+    },
+    "environment": {
+     "unanimous": 12,
+     "majority": 1
+    },
+    "eu_openness": {
+     "unanimous": 13
+    },
+    "migration": {
+     "unanimous": 12,
+     "majority": 1
+    },
+    "economy": {
+     "unanimous": 10,
+     "majority": 3
+    }
+   },
+   "votes_table": {
+    "rows": 13,
+    "identical": true,
+    "differing": []
+   }
+  },
+  "fixtures": {
+   "at": "2026-12-10T12:33:23+00:00",
+   "bar": 8,
+   "run": {
+    "at": "2026-12-10T12:33:23+00:00",
+    "jobs": {
+     "gptoss": 10,
+     "glm": 10,
+     "kimi": 10
+    },
+    "new_calls": {
+     "gptoss": 10,
+     "glm": 10,
+     "kimi": 10
+    },
+    "failed": {},
+    "retries_by_status": {
+     "gptoss": {
+      "429": 15
+     },
+     "glm": {
+      "429": 29
+     },
+     "kimi": {
+      "429": 24
+     }
+    },
+    "minutes": 5.79
+   },
+   "models": {
+    "gptoss": {
+     "right": 10,
+     "of": 10,
+     "passes": true,
+     "cases": {
+      "fx-de-pro": {
+       "expected": "pro",
+       "got": "pro",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-fr-pro": {
+       "expected": "pro",
+       "got": "pro",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-de-con": {
+       "expected": "con",
+       "got": "con",
+       "error": null,
+       "quote_ok": false
+      },
+      "fx-fr-con": {
+       "expected": "con",
+       "got": "con",
+       "error": null,
+       "quote_ok": false
+      },
+      "fx-de-mixed": {
+       "expected": "mixed",
+       "got": "mixed",
+       "error": null,
+       "quote_ok": false
+      },
+      "fx-fr-mixed": {
+       "expected": "mixed",
+       "got": "mixed",
+       "error": null,
+       "quote_ok": false
+      },
+      "fx-de-neutral": {
+       "expected": "neutral",
+       "got": "neutral",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-fr-neutral": {
+       "expected": "neutral",
+       "got": "neutral",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-de-noarg": {
+       "expected": "no_argument",
+       "got": "no_argument",
+       "error": null,
+       "quote_ok": null
+      },
+      "fx-fr-noarg": {
+       "expected": "no_argument",
+       "got": "no_argument",
+       "error": null,
+       "quote_ok": null
+      }
+     }
+    },
+    "glm": {
+     "right": 10,
+     "of": 10,
+     "passes": true,
+     "cases": {
+      "fx-de-pro": {
+       "expected": "pro",
+       "got": "pro",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-fr-pro": {
+       "expected": "pro",
+       "got": "pro",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-de-con": {
+       "expected": "con",
+       "got": "con",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-fr-con": {
+       "expected": "con",
+       "got": "con",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-de-mixed": {
+       "expected": "mixed",
+       "got": "mixed",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-fr-mixed": {
+       "expected": "mixed",
+       "got": "mixed",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-de-neutral": {
+       "expected": "neutral",
+       "got": "neutral",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-fr-neutral": {
+       "expected": "neutral",
+       "got": "neutral",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-de-noarg": {
+       "expected": "no_argument",
+       "got": "no_argument",
+       "error": null,
+       "quote_ok": null
+      },
+      "fx-fr-noarg": {
+       "expected": "no_argument",
+       "got": "no_argument",
+       "error": null,
+       "quote_ok": null
+      }
+     }
+    },
+    "kimi": {
+     "right": 10,
+     "of": 10,
+     "passes": true,
+     "cases": {
+      "fx-de-pro": {
+       "expected": "pro",
+       "got": "pro",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-fr-pro": {
+       "expected": "pro",
+       "got": "pro",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-de-con": {
+       "expected": "con",
+       "got": "con",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-fr-con": {
+       "expected": "con",
+       "got": "con",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-de-mixed": {
+       "expected": "mixed",
+       "got": "mixed",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-fr-mixed": {
+       "expected": "mixed",
+       "got": "mixed",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-de-neutral": {
+       "expected": "neutral",
+       "got": "neutral",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-fr-neutral": {
+       "expected": "neutral",
+       "got": "neutral",
+       "error": null,
+       "quote_ok": true
+      },
+      "fx-de-noarg": {
+       "expected": "no_argument",
+       "got": "no_argument",
+       "error": null,
+       "quote_ok": null
+      },
+      "fx-fr-noarg": {
+       "expected": "no_argument",
+       "got": "no_argument",
+       "error": null,
+       "quote_ok": null
+      }
+     }
+    }
+   }
+  },
+  "pilot": {
+   "at": "2026-12-10T13:03:08+00:00",
+   "sample": {
+    "n": 60,
+    "by_language": {
+     "de": 30,
+     "fr": 30
+    },
+    "outlets": 15,
+    "votes": 13
+   },
+   "run": {
+    "at": "2026-12-10T13:03:08+00:00",
+    "jobs": {
+     "gptoss": 60,
+     "glm": 60,
+     "kimi": 60
+    },
+    "new_calls": {
+     "gptoss": 0,
+     "glm": 10,
+     "kimi": 0
+    },
+    "failed": {},
+    "retries_by_status": {
+     "gptoss": {},
+     "glm": {},
+     "kimi": {}
+    },
+    "minutes": 4.29
+   },
+   "health": {
+    "glm": {
+     "answered": 60,
+     "missing": 0,
+     "invalid": 1,
+     "invalid_rate": 0.016666666666666666,
+     "errors": {
+      "truncated": 1
+     },
+     "quote_fail": 14,
+     "quote_fail_rate": 0.2692307692307692,
+     "labels": {
+      "pro": 29,
+      "con": 15,
+      "mixed": 7,
+      "no_argument": 7,
+      "neutral": 1
+     },
+     "finish_reasons": {
+      "stop": 59,
+      "length": 1
+     },
+     "tokens_mean": {
+      "input_tokens": 1699.9,
+      "output_tokens": 2799.2,
+      "reasoning_tokens": 2714.05
+     },
+     "tokens_total": {
+      "input_tokens": 101994,
+      "output_tokens": 167952,
+      "reasoning_tokens": 162843
+     },
+     "latency_s_median": 28.279,
+     "served_models": [
+      "CSCS-Inference/zai-org/GLM-5.3"
+     ]
+    },
+    "gptoss": {
+     "answered": 60,
+     "missing": 0,
+     "invalid": 0,
+     "invalid_rate": 0.0,
+     "errors": {},
+     "quote_fail": 44,
+     "quote_fail_rate": 0.7457627118644068,
+     "labels": {
+      "pro": 32,
+      "con": 21,
+      "mixed": 4,
+      "neutral": 2,
+      "no_argument": 1
+     },
+     "finish_reasons": {
+      "stop": 60
+     },
+     "tokens_mean": {
+      "input_tokens": 1641.3333333333333,
+      "output_tokens": 440.01666666666665,
+      "reasoning_tokens": 346.31666666666666
+     },
+     "tokens_total": {
+      "input_tokens": 98480,
+      "output_tokens": 26401,
+      "reasoning_tokens": 20779
+     },
+     "latency_s_median": 2.6385,
+     "served_models": [
+      "RCP-AIaaS/openai/gpt-oss-120b"
+     ]
+    },
+    "kimi": {
+     "answered": 60,
+     "missing": 0,
+     "invalid": 0,
+     "invalid_rate": 0.0,
+     "errors": {},
+     "quote_fail": 2,
+     "quote_fail_rate": 0.037037037037037035,
+     "labels": {
+      "pro": 32,
+      "con": 17,
+      "no_argument": 6,
+      "mixed": 4,
+      "neutral": 1
+     },
+     "finish_reasons": {
+      "stop": 60
+     },
+     "tokens_mean": {
+      "input_tokens": 2102.2833333333333,
+      "output_tokens": 1354.85,
+      "reasoning_tokens": 1257.9
+     },
+     "tokens_total": {
+      "input_tokens": 126137,
+      "output_tokens": 81291,
+      "reasoning_tokens": 75474
+     },
+     "latency_s_median": 17.3635,
+     "served_models": [
+      "RCP-AIaaS/moonshotai/Kimi-K3.1-Pro"
+     ]
+    }
+   },
+   "gate": {
+    "gptoss": {
+     "invalid_rate": 0.0,
+     "quote_fail_rate": 0.7457627118644068,
+     "missing": 0,
+     "passes": false,
+     "rate_429": 0.0,
+     "concurrency_set": 4
+    },
+    "glm": {
+     "invalid_rate": 0.016666666666666666,
+     "quote_fail_rate": 0.2692307692307692,
+     "missing": 0,
+     "passes": false,
+     "rate_429": 0.0,
+     "concurrency_set": 16
+    },
+    "kimi": {
+     "invalid_rate": 0.0,
+     "quote_fail_rate": 0.037037037037037035,
+     "missing": 0,
+     "passes": true,
+     "rate_429": 0.0,
+     "concurrency_set": 8
+    }
+   },
+   "status": {
+    "unanimous": 43,
+    "majority": 14,
+    "split": 3
+   },
+   "bars": {
+    "invalid_max": 0.1,
+    "quote_fail_max": 0.1
+   },
+   "gate_verdict": {
+    "invalid": "pass for all three",
+    "evidence": "FAIL for gptoss (0.746) and glm (0.269); kimi passes (0.037)",
+    "decision": "run continues: an evidence failure never voids a label (spec § 3.4) and § 6 flags quote failures > 10 % rather than replacing the model; no label definition proved unusable (fixtures 10/10 per model); the evidence rule is fixed in § 3.4 and was not loosened. Diagnosis (counts only): gptoss stitches non-contiguous passages with ellipses (35 of 44 failures); 9 of GLM's 14 failures match after normalising quote marks, dashes and case."
+   }
+  },
+  "store_axes": {
+   "at": "2026-12-11T00:36:25+00:00",
+   "models": [
+    {
+     "slot": "gptoss",
+     "model_id": "RCP-AIaaS/openai/gpt-oss-120b",
+     "active": true,
+     "note": null
+    },
+    {
+     "slot": "glm",
+     "model_id": "CSCS-Inference/zai-org/GLM-5.3",
+     "active": true,
+     "note": null
+    },
+    {
+     "slot": "kimi",
+     "model_id": "RCP-AIaaS/moonshotai/Kimi-K3.1-Pro",
+     "active": true,
+     "note": null
+    }
+   ],
+   "calls": {
+    "local": 39,
+    "remote": 39,
+    "identical": true
+   },
+   "votes": {
+    "rows": 13,
+    "identical": true,
+    "differing": []
+   },
+   "vote_axes_csv_matches_calls": true
+  },
+  "store_stance": {
+   "at": "2026-12-11T00:38:06+00:00",
+   "migration": "supabase/migrations/20261210120000_vote_stance.sql",
+   "models": [
+    {
+     "slot": "gptoss",
+     "model_id": "RCP-AIaaS/openai/gpt-oss-120b",
+     "active": true,
+     "note": null
+    },
+    {
+     "slot": "glm",
+     "model_id": "CSCS-Inference/zai-org/GLM-5.3",
+     "active": true,
+     "note": null
+    },
+    {
+     "slot": "kimi",
+     "model_id": "RCP-AIaaS/moonshotai/Kimi-K3.1-Pro",
+     "active": true,
+     "note": null
+    }
+   ],
+   "calls": {
+    "local": 9522,
+    "remote": 9522,
+    "identical": true,
+    "missing_remote": 0,
+    "extra_remote": 0,
+    "differing": 0
+   },
+   "view": {
+    "python": 3024,
+    "view": 3024,
+    "missing_view": 0,
+    "extra_view": 0,
+    "differing_by_column": {},
+    "identical": true,
+    "pairs_without_valid_call": 0
+   }
+  },
+  "indices": {
+   "at": "2026-12-11T00:39:30+00:00",
+   "cells": 195,
+   "cells_with_b": 192,
+   "cells_not_thin": 155,
+   "status": {
+    "unanimous": 1847,
+    "majority": 979,
+    "split": 198
+   }
+  }
+ },
+ "checks": {
+  "article_agreement": {
+   "de": {
+    "units": 2074,
+    "alpha_4class_nominal": 0.60566954125002,
+    "alpha_4class_ci95": [
+     0.5856745576130935,
+     0.6263902106933459
+    ],
+    "alpha_5label_nominal": 0.6026797682263196,
+    "alpha_value_ordinal": 0.7839545024021304,
+    "gate_passes": false,
+    "reliable": false,
+    "verdict": "exploratory"
+   },
+   "fr": {
+    "units": 950,
+    "alpha_4class_nominal": 0.6570354298573325,
+    "alpha_4class_ci95": [
+     0.6280935831341199,
+     0.6860117825812508
+    ],
+    "alpha_5label_nominal": 0.6572051257479292,
+    "alpha_value_ordinal": 0.8273364603311462,
+    "gate_passes": false,
+    "reliable": false,
+    "verdict": "exploratory"
+   },
+   "all": {
+    "units": 3024,
+    "alpha_4class_nominal": 0.6218470150262343,
+    "alpha_4class_ci95": [
+     0.6042095897034223,
+     0.6384780334882578
+    ],
+    "alpha_5label_nominal": 0.6197737142621789,
+    "alpha_value_ordinal": 0.7981313961334335
+   }
+  },
+  "confusion_by_model_pair": {
+   "gptoss~glm": {
+    "rows": "gptoss",
+    "cols": "glm",
+    "n": 2880,
+    "share_identical": 0.6916666666666667,
+    "matrix": {
+     "pro": {
+      "pro": 1050,
+      "con": 29,
+      "mixed": 130,
+      "neutral": 47,
+      "no_argument": 128
+     },
+     "con": {
+      "pro": 72,
+      "con": 687,
+      "mixed": 181,
+      "neutral": 19,
+      "no_argument": 95
+     },
+     "mixed": {
+      "pro": 32,
+      "con": 18,
+      "mixed": 129,
+      "neutral": 7,
+      "no_argument": 16
+     },
+     "neutral": {
+      "pro": 14,
+      "con": 7,
+      "mixed": 6,
+      "neutral": 40,
+      "no_argument": 78
+     },
+     "no_argument": {
+      "pro": 4,
+      "con": 2,
+      "mixed": 0,
+      "neutral": 3,
+      "no_argument": 86
+     }
+    }
+   },
+   "gptoss~kimi": {
+    "rows": "gptoss",
+    "cols": "kimi",
+    "n": 3024,
+    "share_identical": 0.703042328042328,
+    "matrix": {
+     "pro": {
+      "pro": 1105,
+      "con": 64,
+      "mixed": 94,
+      "neutral": 52,
+      "no_argument": 134
+     },
+     "con": {
+      "pro": 118,
+      "con": 795,
+      "mixed": 106,
+      "neutral": 17,
+      "no_argument": 72
+     },
+     "mixed": {
+      "pro": 58,
+      "con": 35,
+      "mixed": 100,
+      "neutral": 9,
+      "no_argument": 12
+     },
+     "neutral": {
+      "pro": 22,
+      "con": 16,
+      "mixed": 7,
+      "neutral": 41,
+      "no_argument": 68
+     },
+     "no_argument": {
+      "pro": 5,
+      "con": 4,
+      "mixed": 0,
+      "neutral": 5,
+      "no_argument": 85
+     }
+    }
+   },
+   "glm~kimi": {
+    "rows": "glm",
+    "cols": "kimi",
+    "n": 2880,
+    "share_identical": 0.8340277777777778,
+    "matrix": {
+     "pro": {
+      "pro": 1093,
+      "con": 8,
+      "mixed": 24,
+      "neutral": 10,
+      "no_argument": 37
+     },
+     "con": {
+      "pro": 5,
+      "con": 706,
+      "mixed": 20,
+      "neutral": 6,
+      "no_argument": 6
+     },
+     "mixed": {
+      "pro": 108,
+      "con": 106,
+      "mixed": 223,
+      "neutral": 5,
+      "no_argument": 4
+     },
+     "neutral": {
+      "pro": 18,
+      "con": 10,
+      "mixed": 9,
+      "neutral": 76,
+      "no_argument": 3
+     },
+     "no_argument": {
+      "pro": 43,
+      "con": 30,
+      "mixed": 6,
+      "neutral": 20,
+      "no_argument": 304
+     }
+    }
+   }
+  },
+  "consensus_coverage": {
+   "bar": "> 0.15 in a language is flagged",
+   "by_language": {
+    "de": {
+     "share_split_incomplete": 0.06846673095467695,
+     "n": 2074,
+     "split": 142,
+     "incomplete": 0,
+     "flagged": false
+    },
+    "fr": {
+     "share_split_incomplete": 0.05894736842105263,
+     "n": 950,
+     "split": 56,
+     "incomplete": 0,
+     "flagged": false
+    }
+   },
+   "by_outlet": {
+    "20 Minuten": 0.11278195488721804,
+    "20 minutes": 0.11377245508982035,
+    "24 heures": 0.05063291139240506,
+    "Aargauer Zeitung": 0.054187192118226604,
+    "Basler Zeitung": 0.038461538461538464,
+    "Blick": 0.06557377049180328,
+    "Die Weltwoche": 0.0392156862745098,
+    "Le Matin": 0.0782608695652174,
+    "Le Temps": 0.046632124352331605,
+    "Neue Zürcher Zeitung": 0.07860262008733625,
+    "RTS": 0.033783783783783786,
+    "SRF": 0.09116022099447514,
+    "Tages-Anzeiger": 0.0528169014084507,
+    "Tribune de Genève": 0.03550295857988166,
+    "WOZ Die Wochenzeitung": 0.01694915254237288
+   },
+   "status": {
+    "unanimous": 1847,
+    "majority": 979,
+    "split": 198
+   }
+  },
+  "vote_axis_agreement": {
+   "left_right": {
+    "unanimous": 9,
+    "majority": 4,
+    "split": 0,
+    "kept_na": 0
+   },
+   "welfare": {
+    "unanimous": 12,
+    "majority": 1,
+    "split": 0,
+    "kept_na": 10
+   },
+   "environment": {
+    "unanimous": 12,
+    "majority": 1,
+    "split": 0,
+    "kept_na": 10
+   },
+   "eu_openness": {
+    "unanimous": 13,
+    "majority": 0,
+    "split": 0,
+    "kept_na": 12
+   },
+   "migration": {
+    "unanimous": 12,
+    "majority": 1,
+    "split": 0,
+    "kept_na": 13
+   },
+   "economy": {
+    "unanimous": 10,
+    "majority": 3,
+    "split": 0,
+    "kept_na": 9
+   },
+   "left_right_split_votes": []
+  },
+  "left_right_external": {
+   "bar": 0.8,
+   "n": 11,
+   "agree": 9,
+   "share": 0.8181818181818182,
+   "passes": true,
+   "rule_zero_votes": [
+    "643",
+    "649"
+   ],
+   "disagreements": [
+    {
+     "vote_id": "639",
+     "rule": -1,
+     "kept": 0,
+     "status": "majority",
+     "agrees": false
+    },
+    {
+     "vote_id": "650",
+     "rule": 1,
+     "kept": 0,
+     "status": "majority",
+     "agrees": false
+    }
+   ],
+   "by_vote": [
+    {
+     "vote_id": "638",
+     "rule": -1,
+     "kept": -1,
+     "status": "unanimous",
+     "agrees": true
+    },
+    {
+     "vote_id": "639",
+     "rule": -1,
+     "kept": 0,
+     "status": "majority",
+     "agrees": false
+    },
+    {
+     "vote_id": "640",
+     "rule": -1,
+     "kept": -1,
+     "status": "unanimous",
+     "agrees": true
+    },
+    {
+     "vote_id": "641",
+     "rule": 1,
+     "kept": 1,
+     "status": "unanimous",
+     "agrees": true
+    },
+    {
+     "vote_id": "642",
+     "rule": 1,
+     "kept": 1,
+     "status": "unanimous",
+     "agrees": true
+    },
+    {
+     "vote_id": "643",
+     "rule": 0,
+     "kept": 0,
+     "status": "majority",
+     "agrees": false
+    },
+    {
+     "vote_id": "644",
+     "rule": 1,
+     "kept": 1,
+     "status": "unanimous",
+     "agrees": true
+    },
+    {
+     "vote_id": "645",
+     "rule": -1,
+     "kept": -1,
+     "status": "unanimous",
+     "agrees": true
+    },
+    {
+     "vote_id": "646",
+     "rule": 1,
+     "kept": 1,
+     "status": "unanimous",
+     "agrees": true
+    },
+    {
+     "vote_id": "647",
+     "rule": 1,
+     "kept": 1,
+     "status": "unanimous",
+     "agrees": true
+    },
+    {
+     "vote_id": "648",
+     "rule": 1,
+     "kept": 1,
+     "status": "unanimous",
+     "agrees": true
+    },
+    {
+     "vote_id": "649",
+     "rule": 0,
+     "kept": 0,
+     "status": "majority",
+     "agrees": false
+    },
+    {
+     "vote_id": "650",
+     "rule": 1,
+     "kept": 0,
+     "status": "majority",
+     "agrees": false
+    }
+   ],
+   "note": "a split left_right counts as a disagreement; rule: check only"
+  },
+  "fog": {
+   "de": {
+    "n": 13,
+    "rho": 0.896837162045589,
+    "p_exact_two_sided": 8.00768161879273e-05,
+    "votes": [
+     "638",
+     "639",
+     "640",
+     "641",
+     "642",
+     "643",
+     "644",
+     "645",
+     "646",
+     "647",
+     "648",
+     "649",
+     "650"
+    ],
+    "pooled_b": {
+     "638": -0.22807017543859648,
+     "639": -0.08411214953271028,
+     "640": 0.1780821917808219,
+     "641": -0.12149532710280374,
+     "642": 0.14285714285714285,
+     "643": 0.32727272727272727,
+     "644": 0.22123893805309736,
+     "645": -0.05660377358490566,
+     "646": -0.35,
+     "647": 0.6129032258064516,
+     "648": 0.34782608695652173,
+     "649": -0.30666666666666664,
+     "650": 0.4342105263157895
+    },
+    "fog": {
+     "638": -9.0,
+     "639": 3.0,
+     "640": 17.0,
+     "641": 1.0,
+     "642": 2.0,
+     "643": 16.0,
+     "644": 26.0,
+     "645": -14.0,
+     "646": -22.0,
+     "647": 42.0,
+     "648": 23.0,
+     "649": -14.0,
+     "650": 20.0
+    }
+   },
+   "fr": {
+    "n": 13,
+    "rho": 0.8956043956043956,
+    "p_exact_two_sided": 8.929920388253721e-05,
+    "votes": [
+     "638",
+     "639",
+     "640",
+     "641",
+     "642",
+     "643",
+     "644",
+     "645",
+     "646",
+     "647",
+     "648",
+     "649",
+     "650"
+    ],
+    "pooled_b": {
+     "638": -0.14893617021276595,
+     "639": -0.41379310344827586,
+     "640": -0.23636363636363636,
+     "641": -0.4117647058823529,
+     "642": -0.030303030303030304,
+     "643": 0.24528301886792453,
+     "644": 0.3032258064516129,
+     "645": -0.2558139534883721,
+     "646": -0.4230769230769231,
+     "647": 0.4954954954954955,
+     "648": 0.6078431372549019,
+     "649": -0.3939393939393939,
+     "650": 0.37333333333333335
+    },
+    "fog": {
+     "638": -16.0,
+     "639": -21.0,
+     "640": 3.0,
+     "641": -11.0,
+     "642": -9.0,
+     "643": 1.0,
+     "644": 35.0,
+     "645": -10.0,
+     "646": -25.0,
+     "647": 22.0,
+     "648": 26.0,
+     "649": -19.0,
+     "650": 9.0
+    }
+   },
+   "bar": "reported, not a gate: fög's outlets and coding differ from ours"
+  },
+  "stability": {
+   "bar": 0.9,
+   "n_pairs": 150,
+   "gptoss": {
+    "n_compared": 150,
+    "share_identical": 0.8533333333333334,
+    "flagged": true
+   },
+   "glm": {
+    "n_compared": 130,
+    "share_identical": 0.8538461538461538,
+    "flagged": true
+   },
+   "kimi": {
+    "n_compared": 150,
+    "share_identical": 0.8866666666666667,
+    "flagged": true
+   }
+  },
+  "health": {
+   "bars": {
+    "invalid_max": 0.1,
+    "quote_fail_max": 0.1
+   },
+   "glm": {
+    "answered": 3024,
+    "missing": 0,
+    "invalid": 144,
+    "invalid_rate": 0.047619047619047616,
+    "errors": {
+     "truncated": 143,
+     "unparsable": 1
+    },
+    "quote_fail": 793,
+    "quote_fail_rate": 0.32014533710133225,
+    "labels": {
+     "pro": 1172,
+     "con": 743,
+     "mixed": 446,
+     "no_argument": 403,
+     "neutral": 116
+    },
+    "finish_reasons": {
+     "stop": 2881,
+     "length": 143
+    },
+    "tokens_mean": {
+     "input_tokens": 1697.3882275132275,
+     "output_tokens": 3557.5783730158732,
+     "reasoning_tokens": 3471.377976190476
+    },
+    "tokens_total": {
+     "input_tokens": 5132902,
+     "output_tokens": 10758117,
+     "reasoning_tokens": 10497447
+    },
+    "latency_s_median": 34.921499999999995,
+    "served_models": [
+     "CSCS-Inference/zai-org/GLM-5.3"
+    ],
+    "structured_output_p0": true,
+    "invalid_over_bar": false,
+    "quote_fail_flagged": true
+   },
+   "gptoss": {
+    "answered": 3024,
+    "missing": 0,
+    "invalid": 0,
+    "invalid_rate": 0.0,
+    "errors": {},
+    "quote_fail": 2351,
+    "quote_fail_rate": 0.8037606837606838,
+    "labels": {
+     "pro": 1449,
+     "con": 1108,
+     "mixed": 214,
+     "neutral": 154,
+     "no_argument": 99
+    },
+    "finish_reasons": {
+     "stop": 3024
+    },
+    "tokens_mean": {
+     "input_tokens": 1638.5760582010582,
+     "output_tokens": 420.9804894179894,
+     "reasoning_tokens": 328.7642195767196
+    },
+    "tokens_total": {
+     "input_tokens": 4955054,
+     "output_tokens": 1273045,
+     "reasoning_tokens": 994183
+    },
+    "latency_s_median": 2.9725,
+    "served_models": [
+     "RCP-AIaaS/openai/gpt-oss-120b"
+    ],
+    "structured_output_p0": true,
+    "invalid_over_bar": false,
+    "quote_fail_flagged": true
+   },
+   "kimi": {
+    "answered": 3024,
+    "missing": 0,
+    "invalid": 0,
+    "invalid_rate": 0.0,
+    "errors": {},
+    "quote_fail": 21,
+    "quote_fail_rate": 0.0079155672823219,
+    "labels": {
+     "pro": 1308,
+     "con": 914,
+     "no_argument": 371,
+     "mixed": 307,
+     "neutral": 124
+    },
+    "finish_reasons": {
+     "stop": 3024
+    },
+    "tokens_mean": {
+     "input_tokens": 2110.874007936508,
+     "output_tokens": 1401.138888888889,
+     "reasoning_tokens": 1304.2364417989418
+    },
+    "tokens_total": {
+     "input_tokens": 6383283,
+     "output_tokens": 4237044,
+     "reasoning_tokens": 3944011
+    },
+    "latency_s_median": 14.231,
+    "served_models": [
+     "RCP-AIaaS/moonshotai/Kimi-K3.1-Pro"
+    ],
+    "structured_output_p0": true,
+    "invalid_over_bar": false,
+    "quote_fail_flagged": false
+   }
+  }
+ },
+ "gate": {
+  "de": "exploratory",
+  "fr": "exploratory"
+ },
+ "votes": [
+  {
+   "vote_id": "638",
+   "date": "2021-03-07",
+   "type": "popular initiative",
+   "title_en": "Initiative for a ban on full facial coverings",
+   "title_de": "Volksinitiative «Ja zum Verhüllungsverbot»",
+   "title_fr": "Initiative «Oui à l’interdiction de se dissimuler le visage»",
+   "accepted": true,
+   "yes_share": 51.194256722,
+   "party_rule": -1,
+   "axes": {
+    "left_right": "-1",
+    "welfare": "n/a",
+    "environment": "n/a",
+    "eu_openness": "n/a",
+    "migration": "n/a",
+    "economy": "n/a"
+   },
+   "axes_status": {
+    "left_right": "unanimous",
+    "welfare": "unanimous",
+    "environment": "unanimous",
+    "eu_openness": "unanimous",
+    "migration": "majority",
+    "economy": "unanimous"
+   }
+  },
+  {
+   "vote_id": "639",
+   "date": "2021-03-07",
+   "type": "optional referendum",
+   "title_en": "Act on Electronic Identification Services (e-ID Act)",
+   "title_de": "Bundesgesetz über elektronische Identifizierungsdienste (EID-Gesetz, BGEID)",
+   "title_fr": "Loi fédérale sur les services d’identification électronique (LSIE)",
+   "accepted": false,
+   "yes_share": 35.637204689,
+   "party_rule": -1,
+   "axes": {
+    "left_right": "0",
+    "welfare": "n/a",
+    "environment": "n/a",
+    "eu_openness": "n/a",
+    "migration": "n/a",
+    "economy": "n/a"
+   },
+   "axes_status": {
+    "left_right": "majority",
+    "welfare": "unanimous",
+    "environment": "unanimous",
+    "eu_openness": "unanimous",
+    "migration": "unanimous",
+    "economy": "unanimous"
+   }
+  },
+  {
+   "vote_id": "640",
+   "date": "2021-03-07",
+   "type": "optional referendum",
+   "title_en": "Economic partnership agreement with Indonesia",
+   "title_de": "Bundesbeschluss über die Genehmigung des Umfassenden Wirtschaftspartnerschaftsabkommens zwischen den EFTA-Staaten und Indonesien",
+   "title_fr": "Arrêté fédéral portant approbation de l’Accord de partenariat économique de large portée entre les États de l’AELE et l’Indonésie",
+   "accepted": true,
+   "yes_share": 51.645930734,
+   "party_rule": -1,
+   "axes": {
+    "left_right": "-1",
+    "welfare": "n/a",
+    "environment": "n/a",
+    "eu_openness": "1",
+    "migration": "n/a",
+    "economy": "n/a"
+   },
+   "axes_status": {
+    "left_right": "unanimous",
+    "welfare": "unanimous",
+    "environment": "majority",
+    "eu_openness": "unanimous",
+    "migration": "unanimous",
+    "economy": "unanimous"
+   }
+  },
+  {
+   "vote_id": "641",
+   "date": "2021-06-13",
+   "type": "popular initiative",
+   "title_en": "Initiative «For clean drinking water and healthy food»",
+   "title_de": "Volksinitiative «Für sauberes Trinkwasser und gesunde Nahrung – Keine Subventionen für den Pestizid- und den prophylaktischen Antibiotika-Einsatz»",
+   "title_fr": "Initiative populaire «Pour une eau potable propre et une alimentation saine – Pas de subventions pour l’utilisation de pesticides et l’utilisation d’antibiotiques à titre prophylactique»",
+   "accepted": false,
+   "yes_share": 39.308087082,
+   "party_rule": 1,
+   "axes": {
+    "left_right": "1",
+    "welfare": "n/a",
+    "environment": "1",
+    "eu_openness": "n/a",
+    "migration": "n/a",
+    "economy": "n/a"
+   },
+   "axes_status": {
+    "left_right": "unanimous",
+    "welfare": "unanimous",
+    "environment": "unanimous",
+    "eu_openness": "unanimous",
+    "migration": "unanimous",
+    "economy": "unanimous"
+   }
+  },
+  {
+   "vote_id": "642",
+   "date": "2021-06-13",
+   "type": "popular initiative",
+   "title_en": "Initiative «For a Switzerland without artificial pesticides»",
+   "title_de": "Volksinitiative «Für eine Schweiz ohne synthetische Pestizide»",
+   "title_fr": "Initiative populaire «Pour une Suisse libre de pesticides de synthèse»",
+   "accepted": false,
+   "yes_share": 39.443828661,
+   "party_rule": 1,
+   "axes": {
+    "left_right": "1",
+    "welfare": "n/a",
+    "environment": "1",
+    "eu_openness": "n/a",
+    "migration": "n/a",
+    "economy": "n/a"
+   },
+   "axes_status": {
+    "left_right": "unanimous",
+    "welfare": "unanimous",
+    "environment": "unanimous",
+    "eu_openness": "unanimous",
+    "migration": "unanimous",
+    "economy": "unanimous"
+   }
+  },
+  {
+   "vote_id": "643",
+   "date": "2021-06-13",
+   "type": "optional referendum",
+   "title_en": "COVID-19 Act",
+   "title_de": "Bundesgesetz über die gesetzlichen Grundlagen für Verordnungen des Bundesrates zur Bewältigung der Covid-19-Epidemie (Covid-19-Gesetz)",
+   "title_fr": "Loi fédérale sur les bases légales des ordonnances du Conseil fédéral visant à surmonter l’épidémie de COVID-19 (Loi COVID-19)",
+   "accepted": true,
+   "yes_share": 60.200866042,
+   "party_rule": 0,
+   "axes": {
+    "left_right": "0",
+    "welfare": "1",
+    "environment": "n/a",
+    "eu_openness": "n/a",
+    "migration": "n/a",
+    "economy": "1"
+   },
+   "axes_status": {
+    "left_right": "majority",
+    "welfare": "majority",
+    "environment": "unanimous",
+    "eu_openness": "unanimous",
+    "migration": "unanimous",
+    "economy": "majority"
+   }
+  },
+  {
+   "vote_id": "644",
+   "date": "2021-06-13",
+   "type": "optional referendum",
+   "title_en": "CO2 Act",
+   "title_de": "Bundesgesetz über die Verminderung von Treibhausgasemissionen (CO2-Gesetz)",
+   "title_fr": "Loi fédérale sur la réduction des émissions de gaz à effet de serre (Loi sur le CO2)",
+   "accepted": false,
+   "yes_share": 48.407374318,
+   "party_rule": 1,
+   "axes": {
+    "left_right": "1",
+    "welfare": "n/a",
+    "environment": "1",
+    "eu_openness": "n/a",
+    "migration": "n/a",
+    "economy": "n/a"
+   },
+   "axes_status": {
+    "left_right": "unanimous",
+    "welfare": "unanimous",
+    "environment": "unanimous",
+    "eu_openness": "unanimous",
+    "migration": "unanimous",
+    "economy": "unanimous"
+   }
+  },
+  {
+   "vote_id": "645",
+   "date": "2021-06-13",
+   "type": "optional referendum",
+   "title_en": "Act on police measures to combat terrorism",
+   "title_de": "Bundesgesetz über polizeiliche Massnahmen zur Bekämpfung von Terrorismus (PMT)",
+   "title_fr": "Loi fédérale sur les mesures policières de lutte contre le terrorisme (MPT)",
+   "accepted": true,
+   "yes_share": 56.58008393,
+   "party_rule": -1,
+   "axes": {
+    "left_right": "-1",
+    "welfare": "n/a",
+    "environment": "n/a",
+    "eu_openness": "n/a",
+    "migration": "n/a",
+    "economy": "n/a"
+   },
+   "axes_status": {
+    "left_right": "unanimous",
+    "welfare": "unanimous",
+    "environment": "unanimous",
+    "eu_openness": "unanimous",
+    "migration": "unanimous",
+    "economy": "unanimous"
+   }
+  },
+  {
+   "vote_id": "646",
+   "date": "2021-09-26",
+   "type": "popular initiative",
+   "title_en": "«99% Initiative» (Initiative «Reduce tax on salaries, tax capital fairly»)",
+   "title_de": "Volksinitiative «Löhne entlasten, Kapital gerecht besteuern»",
+   "title_fr": "Initiative populaire «Alléger les impôts sur les salaires, imposer équitablement le capital»",
+   "accepted": false,
+   "yes_share": 35.122319376,
+   "party_rule": 1,
+   "axes": {
+    "left_right": "1",
+    "welfare": "n/a",
+    "environment": "n/a",
+    "eu_openness": "n/a",
+    "migration": "n/a",
+    "economy": "1"
+   },
+   "axes_status": {
+    "left_right": "unanimous",
+    "welfare": "unanimous",
+    "environment": "unanimous",
+    "eu_openness": "unanimous",
+    "migration": "unanimous",
+    "economy": "unanimous"
+   }
+  },
+  {
+   "vote_id": "647",
+   "date": "2021-09-26",
+   "type": "optional referendum",
+   "title_en": "Marriage for all",
+   "title_de": "Änderung des Schweizerischen Zivilgesetzbuches (Ehe für alle)",
+   "title_fr": "Modification du code civil suisse (Mariage pour tous)",
+   "accepted": true,
+   "yes_share": 64.096554127,
+   "party_rule": 1,
+   "axes": {
+    "left_right": "1",
+    "welfare": "n/a",
+    "environment": "n/a",
+    "eu_openness": "n/a",
+    "migration": "n/a",
+    "economy": "n/a"
+   },
+   "axes_status": {
+    "left_right": "unanimous",
+    "welfare": "unanimous",
+    "environment": "unanimous",
+    "eu_openness": "unanimous",
+    "migration": "unanimous",
+    "economy": "unanimous"
+   }
+  },
+  {
+   "vote_id": "648",
+   "date": "2021-11-28",
+   "type": "popular initiative",
+   "title_en": "Nursing initiative",
+   "title_de": "Volksinitiative «Für eine starke Pflege» (Pflegeinitiative)",
+   "title_fr": "Initiative populaire «Pour des soins infirmiers forts» (Initiative sur les soins infirmiers)",
+   "accepted": true,
+   "yes_share": 60.982321021,
+   "party_rule": 1,
+   "axes": {
+    "left_right": "1",
+    "welfare": "1",
+    "environment": "n/a",
+    "eu_openness": "n/a",
+    "migration": "n/a",
+    "economy": "1"
+   },
+   "axes_status": {
+    "left_right": "unanimous",
+    "welfare": "unanimous",
+    "environment": "unanimous",
+    "eu_openness": "unanimous",
+    "migration": "unanimous",
+    "economy": "majority"
+   }
+  },
+  {
+   "vote_id": "649",
+   "date": "2021-11-28",
+   "type": "popular initiative",
+   "title_en": "Justice initiative",
+   "title_de": "Volksinitiative «Bestimmung der Bundesrichterinnen und Bundesrichter im Losverfahren» (Justiz-Initiative)",
+   "title_fr": "Initiative populaire «Désignation des juges fédéraux par tirage au sort» (Initiative sur la justice)",
+   "accepted": false,
+   "yes_share": 31.922602508,
+   "party_rule": 0,
+   "axes": {
+    "left_right": "0",
+    "welfare": "n/a",
+    "environment": "n/a",
+    "eu_openness": "n/a",
+    "migration": "n/a",
+    "economy": "n/a"
+   },
+   "axes_status": {
+    "left_right": "majority",
+    "welfare": "unanimous",
+    "environment": "unanimous",
+    "eu_openness": "unanimous",
+    "migration": "unanimous",
+    "economy": "unanimous"
+   }
+  },
+  {
+   "vote_id": "650",
+   "date": "2021-11-28",
+   "type": "optional referendum",
+   "title_en": "Amendment to the COVID-19 Act (2nd revision)",
+   "title_de": "Änderung des Bundesgesetzes über die gesetzlichen Grundlagen für Verordnungen des Bundesrates zur Bewältigung der Covid-19-Epidemie (Covid-19-Gesetz) (Härtefälle, Arbeitslosenversicherung, familienergänzende Kinderbetreuung, Kulturschaffende, Veranstaltungen)",
+   "title_fr": "Modification de la loi fédérale sur les bases légales des ordonnances du Conseil fédéral visant à surmonter l’épidémie de COVID-19) (Loi COVID-19) (Cas de rigueur, assurance-chômage, accueil extra-familial pour enfants, acteurs culturels, manifestations)",
+   "accepted": true,
+   "yes_share": 62.019913619,
+   "party_rule": 1,
+   "axes": {
+    "left_right": "0",
+    "welfare": "1",
+    "environment": "n/a",
+    "eu_openness": "n/a",
+    "migration": "n/a",
+    "economy": "1"
+   },
+   "axes_status": {
+    "left_right": "majority",
+    "welfare": "unanimous",
+    "environment": "unanimous",
+    "eu_openness": "unanimous",
+    "migration": "unanimous",
+    "economy": "majority"
+   }
+  }
+ ]
+}
