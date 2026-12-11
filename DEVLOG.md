@@ -80,7 +80,8 @@ quote or model reason leaves `data/interim`.
   GLM's (quote-mark normalisation); Kimi 0.8 %. Already visible at the pilot;
   the rule was not loosened, both models are flagged.
 - **Stability: flagged for all three.** Same label on a second call for 85 %
-  (gpt-oss), 85 % (GLM) and 89 % (Kimi) of 150 replicates, under the 0.90 bar.
+  (gpt-oss, n 150), 85 % (GLM, n 130) and 89 % (Kimi, n 150) of the
+  replicates, under the 0.90 bar.
 - **Left–right axis: passes** the party-recommendation check, 9 of 11
   (0.818 ≥ 0.80). The two misses (639, 650) are votes the models put at 0.
 - **fög external check: ρ 0.90 in both languages** (exact p < 1e-4, n 13),
